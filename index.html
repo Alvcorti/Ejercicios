@@ -3,66 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exercise Library · Firebirds SC</title>
-<meta name="description" content="Firebirds SC training exercise library: diagrams, descriptions and videos.">
+<title>Coaching Platform · Firebirds SC</title>
+<meta name="description" content="Firebirds SC coaching platform: exercise library, club methodology and learning path.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Home: the clubhouse front door. Club black and red, crest at the centre. */
+.home{min-height:calc(100vh - 67px);background:radial-gradient(90% 70% at 50% 0%,#3a0604 0%,var(--black) 62%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:clamp(36px,6vw,80px) max(5vw,16px) 48px;text-align:center}
+.crest{width:clamp(130px,18vw,190px);height:auto;filter:drop-shadow(0 18px 40px rgba(225,6,0,.35))}
+.home .club{font:600 16px Oswald,sans-serif;letter-spacing:2px;color:#ff5a52;margin:22px 0 6px}
+.home h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:.5px}
+.home .lede{color:#cfcfcf;font-size:18px;max-width:52ch;margin:0 auto 36px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:1180px;text-align:left}
+@media(max-width:1000px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.door{background:#161617;border:1px solid #2c2c2e;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
+.door:hover{border-color:var(--red);transform:translateY(-2px)}
+.door .ico{width:52px;height:52px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center}
+.door h2{font-size:28px;margin:0}
+.door p{color:#bdbdbd;margin:0}
+.door .go{margin-top:auto;font-weight:700;color:#ff5a52}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick a{color:#fff;text-decoration:none;font:600 14px Karla,sans-serif;border:1px solid #3a3a3a;border-radius:100px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
+.quick a:hover{border-color:#fff}
+.mdoor{cursor:default}
+.mdoor:hover{transform:none}
+.temp{margin-top:28px;color:#8a8a8a;font-size:13px}
+@media(max-width:700px){.doors{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+</style>
 </head>
-<body>
-<header class="hero">
-  <div class="hero-text">
-    <div class="club"><img src="logo.png" alt="" class="logo" onerror="this.remove()"><span id="clubName">Firebirds SC</span></div>
-    <h1>Exercise Library</h1>
-    <p>Ready-to-use drills for your sessions. Search by name or filter by type, open each exercise to see the explanation and video, and download the diagram.</p>
-    <div class="stats"><div class="stat"><b id="nEx">–</b><span>exercises</span></div><div class="stat"><b id="nCat">–</b><span>categories</span></div><div class="stat"><b id="nVid">–</b><span>with video</span></div></div>
-  </div>
-  <div class="board" aria-hidden="true">
-    <svg viewBox="0 0 300 200">
-      <g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.6">
-        <rect x="10" y="10" width="280" height="180" rx="2"/>
-        <line x1="150" y1="10" x2="150" y2="190"/><circle cx="150" cy="100" r="26"/>
-        <rect x="10" y="50" width="46" height="100"/><rect x="10" y="76" width="16" height="48"/>
-        <rect x="244" y="50" width="46" height="100"/><rect x="274" y="76" width="16" height="48"/>
-      </g>
-      <g stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="4 4"><path d="M80 140 Q115 95 160 120"/><path d="M190 70 Q220 60 238 92"/></g>
-      <g fill="#fff"><circle cx="80" cy="140" r="6"/><circle cx="160" cy="120" r="6"/><circle cx="190" cy="70" r="6"/></g>
-      <g fill="none" stroke="#ff3b3b" stroke-width="2.4"><path d="M118 70l8 8m0-8l-8 8"/><path d="M212 120l8 8m0-8l-8 8"/><path d="M232 96l8 8m0-8l-8 8"/></g>
-      <g fill="#ff3b3b"><path d="M58 40l5 10h-10z"/><path d="M98 40l5 10h-10z"/><path d="M58 160l5 10h-10z"/><path d="M98 160l5 10h-10z"/></g>
-    </svg>
-  </div>
-</header>
+<body data-page="home">
+<nav class="topnav" aria-label="Main">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" class="logo" onerror="this.remove()"><span id="clubName">Firebirds SC</span></a>
+</nav>
 
-<div class="bar">
-  <input id="q" class="search" type="search" placeholder="Search exercises…" aria-label="Search exercises">
-  <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-</div>
+<main class="home">
+  <img class="crest" src="logo.png" alt="Club crest">
+  <p class="club" id="clubLine">FIREBIRDS SC</p>
+  <h1>Coaching Platform</h1>
+  <p class="lede">Everything you need to plan and run your sessions: ready-made drills, our way of playing, the curriculum for every age group and modules to keep learning.</p>
 
-<main>
-  <p class="count" id="count">Loading exercises…</p>
-  <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden></p>
+  <div class="doors">
+    <a class="door" href="library.html">
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <h2>Exercise Library</h2>
+      <p>Diagrams, explanations and videos for every exercise. Search, filter by type and download for your session plan.</p>
+      <span class="go">Open the library →</span>
+    </a>
+    <div class="door mdoor">
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span>
+      <h2>Methodology</h2>
+      <p>How Firebirds teams play and how we train them, from U7 to U19.</p>
+      <div class="quick">
+        <a href="methodology.html#guide-0">Session Guide</a>
+        <a href="methodology.html#model-0">Game Model</a>
+        <a href="methodology.html#system-2">System of Play</a>
+        <a href="methodology.html#curriculum-0">Curriculum</a>
+      </div>
+    </div>
+    <a class="door" href="learning.html">
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg></span>
+      <h2>Learning Path</h2>
+      <p>Short modules on football concepts and our methodology, each with a tactical board, a video and a quiz.</p>
+      <span class="go">Start learning →</span>
+    </a>
+  </div>
+  <p class="temp">More tools coming soon.</p>
 </main>
 
-<footer class="foot"><span id="footClub">Firebirds SC</span> · Exercise Library</footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTtl">
-  <div class="lbin">
-    <div class="lbbar">
-      <div class="lbhead"><span class="cat" id="lbCat"></span><h2 class="ttl" id="lbTtl"></h2></div>
-      <a class="btn" id="lbDl" download>Download diagram</a>
-      <button class="btn ghost" id="lbClose" type="button">Close</button>
-    </div>
-    <img id="lbImg" alt="">
-    <div class="detail">
-      <section><h3>Description</h3><div id="lbDesc"></div></section>
-      <section><h3>Video</h3><div id="lbVid"></div></section>
-    </div>
-  </div>
-</div>
-
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="learning-data.js"></script>
+<script src="sheet.js"></script>
+<script src="menu.js"></script>
+<script>
+{ const C = window.CONFIG || {}; if (C.club) { document.getElementById("clubName").textContent = C.club; document.getElementById("clubLine").textContent = C.club.toUpperCase(); } }
+</script>
 </body>
 </html>

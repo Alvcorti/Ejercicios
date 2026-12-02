@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology · Firebirds SC</title>
+<meta name="description" content="Firebirds SC methodology: game model, system of play and the training curriculum by age group.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="methodology.css">
+</head>
+<body data-page="methodology">
+<nav class="topnav" aria-label="Main">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" class="logo" onerror="this.remove()"><span id="clubName">Firebirds SC</span></a>
+</nav>
+
+
+<div class="crumbs" id="crumbs" aria-live="polite"></div>
+
+<main class="mwrap">
+
+  <!-- SESSION GUIDE -->
+  <section id="guide" class="msec">
+    <div class="sechead"><h2>Session guide</h2><p>Pick your age group and the week of the season. You get the focus for each of the four corners, plus the outcomes you are working towards.</p></div>
+    <div class="pick" id="ageChips" role="group" aria-label="Age group"></div>
+    <div class="agebar" id="ageBar"></div>
+    <div class="weekpick">
+      <span class="lab">Week</span>
+      <div class="weeks" id="weekChips" role="group" aria-label="Week of the season"></div>
+    </div>
+    <div class="corners4" id="weekCards"></div>
+    <div class="twocol">
+      <div class="panel"><h3>Principles for this age</h3><ol class="plist" id="agePrinciples"></ol></div>
+      <div class="panel"><h3>By the end of the program, players can…</h3><div id="ageOutcomes"></div></div>
+    </div>
+  </section>
+
+  <!-- GAME MODEL -->
+  <section id="model" class="msec">
+    <div class="sechead"><h2>Game model</h2><p id="gmIntro"></p></div>
+    <div class="identity" id="identity"></div>
+
+    <div class="cyclewrap">
+      <div class="cycleinfo">
+        <h3>The four phases of the game</h3>
+        <div class="cycle" aria-hidden="true"><svg id="cycleSvg" viewBox="0 0 320 320"></svg></div>
+      </div>
+      <div class="phasecard" id="phaseCard"></div>
+    </div>
+    <div class="legendbar" id="legendBar"></div>
+
+    <div id="prBlock">
+      <h3 class="h3" id="prTitle">Attacking principles</h3>
+      <div class="flow" id="flow"></div>
+    </div>
+
+  </section>
+
+  <!-- SYSTEM OF PLAY -->
+  <section id="system" class="msec">
+    <div class="sechead"><h2>System of play</h2><p>The same principles, expressed for each format. The shape is a starting reference that helps players understand space. Our shape is fluid; our principles stay the same. Tap a player to see their role.</p></div>
+    <div class="sopbar">
+      <div class="seg" id="fmtSeg" role="tablist" aria-label="Format"></div>
+      <div class="seg" id="momSeg" role="tablist" aria-label="Moment">
+        <button type="button" role="tab" data-m="shape" aria-selected="true">Basic shape</button>
+        <button type="button" role="tab" data-m="in" aria-selected="false">In possession</button>
+        <button type="button" role="tab" data-m="out" aria-selected="false">Out of possession</button>
+      </div>
+    </div>
+    <div class="sop">
+      <div class="pitchbox"><svg id="pitch" viewBox="0 0 80 100" role="img" aria-label="Team shape on the field"></svg><p class="attack">Attacking direction ↑</p></div>
+      <div class="sopinfo" id="sopInfo"></div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section id="curriculum" class="msec">
+    <div class="sechead"><h2>Curriculum by age group</h2><p id="curIntro"></p></div>
+    <div class="pick" id="curChips" role="group" aria-label="Age group"></div>
+    <div class="curhead" id="curHead"></div>
+    <div class="corners4 long" id="curCorners"></div>
+    <details class="scheme"><summary>Full 12-week scheme of work</summary><div class="scroll" id="curScheme"></div></details>
+  </section>
+</main>
+
+<footer class="foot"><span id="footClub">Firebirds SC</span> · Club Methodology</footer>
+
+<script src="config.js"></script>
+<script src="learning-data.js"></script>
+<script src="sheet.js"></script>
+<script src="menu.js"></script>
+<script src="methodology-data.js"></script>
+<script src="methodology-scenes.js"></script>
+<script src="board.js"></script>
+<script src="methodology.js"></script>
+</body>
+</html>

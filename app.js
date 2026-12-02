@@ -49,7 +49,8 @@ const imgSrc = e => !e.img ? "" : /^https:\/\//i.test(e.img) ? e.img : encodeURI
 
 // Turns a YouTube or Google Drive link into an embeddable player.
 function embed(url) {
-  if (!/^https:\/\//i.test(url)) return null;
+  // A video file uploaded to the repository (e.g. "rondo-4v1.mp4").
+  if (!/^https?:\/\//i.test(url)) return /^[\w.\-\/ ]+\.(mp4|webm|mov|m4v)$/i.test(url) ? { type: "video", src: encodeURI(url) } : null;
   let m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i);
   if (m) return { type: "iframe", src: "https://www.youtube-nocookie.com/embed/" + m[1] };
   m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/i);
