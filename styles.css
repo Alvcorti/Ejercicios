@@ -138,3 +138,6 @@ details[open]>summary>.caret{transform:rotate(180deg)}
 .zoomv img,.zoomv svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#fff}
 .zoomv svg{width:min(100%,calc((100vh - 24px)*var(--ar,1.5)));height:auto;background:none}
 .zoomx{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer;z-index:61}
+.drawer a.l2link{padding:4px 18px 4px 30px;font:700 16px Karla,sans-serif;color:#e6e6e6;border-top:1px solid #1f1f1f;min-height:48px}
+.drawer a.l2link:hover{background:#1a1a1a}
+.drawer a.l2link.on{background:var(--red);color:#fff}
