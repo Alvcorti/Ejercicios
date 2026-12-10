@@ -90,6 +90,8 @@ function renderWeek(ai, k) {
 }
 $("weekPick").addEventListener("change", () => renderWeek(curAge(), $("weekPick").value));
 $("weekPrint").addEventListener("click", () => printSession());
+// Also when the coach prints with the browser (Cmd/Ctrl+P) instead of the button.
+window.addEventListener("beforeprint", () => { if (PRINT) $("printSheet").innerHTML = printHTML(PRINT); });
 
 /* ---------- Build my session ---------- */
 const PLAN = { 2: [3, 5], 3: [2, 3, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5] };
