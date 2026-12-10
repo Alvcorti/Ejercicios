@@ -151,6 +151,19 @@ $("bBody").addEventListener("click", e => {
 
 /* ---------- Printable session plan: a clean page layout, one block per exercise that never splits ---------- */
 let PRINT = null; // { kicker, title, meta, notes, ex }
+// Splits a description into its explanation and its "Coaching Points:" list.
+function splitDesc(d) {
+  const m = String(d || "").split(/\n?\s*coaching points\s*:?\s*\n?/i);
+  const text = (m[0] || "").trim(), pts = m.length > 1 ? m.slice(1).join("\n").split(/\n/).map(x => x.replace(/^\s*[-•*·]\s*/, "").trim()).filter(Boolean) : [];
+  return { text, pts };
+}
+// Diagram large on the left, coaching points beside it, explanation across the full width underneath.
+function bodyHTML(e) {
+  const { text, pts } = splitDesc(e.desc);
+  const side = pts.length ? `<div class="pside"><h3>Coaching points</h3><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+    : `<div class="pside">${text ? `<p>${esc(text)}</p>` : "<i>No description yet.</i>"}</div>`;
+  return `<div class="pbody">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="">` : ""}${side}</div>${pts.length && text ? `<p class="ptext">${esc(text)}</p>` : ""}`;
+}
 function printHTML(p) {
   const club = esc(C.club || "Firebirds SC");
   const facts = e => [["Players", e.players], ["Space", e.space], ["Time", e.dur], ["Equipment", e.equip]].filter(f => f[1])
@@ -165,7 +178,7 @@ function printHTML(p) {
     <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
       <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span></div></div>
       ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
-      <div class="pbody">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="">` : ""}<div class="ptext">${e.desc ? esc(e.desc) : "<i>No description yet.</i>"}</div></div>
+      ${bodyHTML(e)}
     </li>`).join("")}</ol>
     <footer class="pfoot">${club} · Coaching Platform</footer>`;
 }

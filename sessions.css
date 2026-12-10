@@ -51,8 +51,13 @@
   .pexhead h2{font:600 13pt/1.15 Oswald,Arial,sans-serif;margin:0}
   .pcat{font-size:8.5pt;color:#666}
   .pfacts{margin:0 0 6px 33px}
-  .pbody{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:start}
+  .pbody{display:grid;grid-template-columns:62% 1fr;gap:12px;align-items:start}
   .pbody img{width:100%;border-radius:5px;display:block}
-  .ptext{white-space:pre-wrap;font-size:9pt;line-height:1.38}
+  .pside{font-size:8.8pt;line-height:1.35}
+  .pside h3{font:700 8pt Karla,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#e10600;margin:0 0 4px}
+  .pside ul{margin:0;padding-left:14px}
+  .pside li{margin-bottom:3px}
+  .pside p{margin:0;white-space:pre-wrap}
+  .ptext{white-space:pre-wrap;font-size:9pt;line-height:1.38;margin:7px 0 0}
   .pfoot{margin-top:6px;font-size:8pt;color:#888;text-align:right}
 }
