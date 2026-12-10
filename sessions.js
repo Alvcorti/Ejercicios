@@ -78,6 +78,9 @@ function renderWeek(ai, k) {
   if (!list.length) { $("weekBody").innerHTML = `<p class="note">There is no session published for ${esc(age)} yet.</p>`; return; }
   k = Math.min(+k || 0, list.length - 1); $("weekPick").value = k;
   const s = list[k], ex = s.ex.map(n => byName(n) || { name: n, missing: true });
+  const found = ex.filter(e => !e.missing);
+  PRINT = { kicker: `${age} · Week ${s.week || ""} · ${fmtDate(s.date)}`, title: s.title || "Session", notes: s.notes, ex: found,
+    meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") };
   $("weekBody").innerHTML = `<div class="shead">
       <span class="modnum">${esc(age)} · Week ${esc(s.week || "")} · ${fmtDate(s.date)}</span>
       <h3 class="stitle">${esc(s.title || "Session")}</h3>
@@ -86,7 +89,7 @@ function renderWeek(ai, k) {
     </div>` + ex.map((e, j) => e.missing ? `<p class="note">Exercise ${j + 1}: "${esc(e.name)}" is not in the library. Check the name in the Sesiones tab.</p>` : exHTML(e, j + 1, false)).join("");
 }
 $("weekPick").addEventListener("change", () => renderWeek(curAge(), $("weekPick").value));
-$("weekPrint").addEventListener("click", () => window.print());
+$("weekPrint").addEventListener("click", () => printSession());
 
 /* ---------- Build my session ---------- */
 const PLAN = { 2: [3, 5], 3: [2, 3, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5] };
@@ -120,6 +123,9 @@ function showBuilt() {
   $("bBody").innerHTML = built.length ? built.map((e, j) => exHTML(e, j + 1, true)).join("")
     : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`;
   store.set("build", Object.assign({}, B, { names: built.map(e => e.name) }));
+  PRINT = built.length ? { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
+    title: B.obj ? B.obj + " session" : "Training session", notes: "", ex: built,
+    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)}</span>`, `<span><b>Exercises</b> ${built.length}</span>`, total(built) && `<span><b>Total</b> ${esc(total(built).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } : null;
 }
 function initForm() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
@@ -134,16 +140,40 @@ function initForm() {
 $("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; B.n = +b.dataset.n; $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
 $("bForm").addEventListener("submit", e => { e.preventDefault(); B.age = $("bAge").value; B.players = $("bPlayers").value; B.obj = $("bObj").value; build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("bAgain").addEventListener("click", build);
-$("bPrint").addEventListener("click", () => window.print());
+$("bPrint").addEventListener("click", () => printSession());
 $("bBody").addEventListener("click", e => {
   const b = e.target.closest("[data-swap]"); if (!b) return;
   const k = +b.dataset.swap, old = built[k], next = choose(stage(old), built, B);
   if (next) { built[k] = next; built.sort((a, b) => stage(a) - stage(b)); showBuilt(); }
 });
 
-// Printed sessions include each exercise's full description.
-window.addEventListener("beforeprint", () => document.querySelectorAll(".sxdesc").forEach(d => { d.dataset.was = d.open ? "1" : ""; d.open = true; }));
-window.addEventListener("afterprint", () => document.querySelectorAll(".sxdesc").forEach(d => { d.open = d.dataset.was === "1"; }));
+/* ---------- Printable session plan: a clean page layout, one block per exercise that never splits ---------- */
+let PRINT = null; // { kicker, title, meta, notes, ex }
+function printHTML(p) {
+  const club = esc(C.club || "Firebirds SC");
+  const facts = e => [["Players", e.players], ["Space", e.space], ["Time", e.dur], ["Equipment", e.equip]].filter(f => f[1])
+    .map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join("");
+  return `<header class="phead">
+      <img src="logo.png" alt="" class="plogo" onerror="this.remove()">
+      <div class="ptop"><span class="pclub">${club} · Session plan</span><span class="pkick">${esc(p.kicker)}</span></div>
+    </header>
+    <h1 class="ptitle">${esc(p.title)}</h1>
+    <div class="pmeta">${p.meta}</div>
+    ${p.notes ? `<p class="pnotes">${esc(p.notes)}</p>` : ""}
+    <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
+      <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span></div></div>
+      ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
+      <div class="pbody">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="">` : ""}<div class="ptext">${e.desc ? esc(e.desc) : "<i>No description yet.</i>"}</div></div>
+    </li>`).join("")}</ol>
+    <footer class="pfoot">${club} · Coaching Platform</footer>`;
+}
+function printSession() {
+  if (!PRINT) return;
+  const box = $("printSheet"); box.innerHTML = printHTML(PRINT);
+  const imgs = [...box.querySelectorAll("img")].filter(i => !i.complete);
+  // Wait for the diagrams to load so none is missing from the PDF.
+  Promise.race([Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 4000))]).then(() => window.print());
+}
 
 /* ---------- Routing: #week-<age index> or #build ---------- */
 const curAge = () => { const m = location.hash.match(/^#week-(\d)/); return m ? Math.min(+m[1], AGES.length - 1) : 2; };
