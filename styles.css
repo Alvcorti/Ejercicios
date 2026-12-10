@@ -120,3 +120,21 @@ details[open]>summary>.caret{transform:rotate(180deg)}
 .drawer .lvl3 a{padding:4px 18px 4px 74px;font:500 14px Karla,sans-serif;color:#a8a8a8;min-height:40px;justify-content:flex-start}
 .drawer .lvl3 a:hover{color:#fff;background:#1a1a1a}
 .drawer .lvl3 a.on{color:#fff;background:var(--red)}
+
+/* Library filters: players available, age group, objective */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;flex:1 1 100%}
+.fsel{display:grid;gap:2px;font:600 12px Karla,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.fsel select{font:500 15px Karla,sans-serif;text-transform:none;letter-spacing:0;min-height:44px;padding:8px 32px 8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fclear{min-height:44px;padding:8px 14px;border:0;background:none;color:var(--red);font:700 14px Karla,sans-serif;cursor:pointer;text-decoration:underline}
+.card .meta{margin:6px 0 0;font-size:14px;color:var(--muted)}
+/* Pitch-side summary in the exercise view */
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--red) 6%,var(--card))}
+.facts div{display:grid;gap:1px}
+.facts dt{font:600 11px Karla,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.facts dd{margin:0;font:600 16px Karla,sans-serif;color:var(--ink)}
+/* Tap a diagram to see it full screen */
+[data-zoom],.bigfield svg,.mini svg{cursor:zoom-in}
+.zoomv{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;touch-action:pinch-zoom}
+.zoomv img,.zoomv svg{max-width:100%;max-height:100%;width:auto;height:auto;display:block;background:#fff}
+.zoomv svg{width:min(100%,calc((100vh - 24px)*var(--ar,1.5)));height:auto;background:none}
+.zoomx{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;cursor:pointer;z-index:61}
