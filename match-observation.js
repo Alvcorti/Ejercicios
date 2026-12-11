@@ -99,23 +99,29 @@ function fill(sel, opts, cur) {
   sel.value = opts.includes(cur) ? cur : opts[0] || "";
   return sel.value;
 }
+// A card can serve several age groups: "U13-U14, U15-U19".
+const agesOf = c => String(c.age_group || "").split(/[,;]/).map(a => a.trim()).filter(Boolean);
+const forAge = (x, age) => agesOf(x).includes(age);
 function syncPickers(c) {
-  const age = fill($("pAge"), uniq(CARDS.map(x => x.age_group)).sort(byAge), c.age_group);
-  const fmts = uniq(CARDS.filter(x => x.age_group === age).map(x => x.format || "—")).sort((a, b) => (parseInt(a) || 99) - (parseInt(b) || 99));
+  const curAge = $("pAge").value, want = agesOf(c).includes(curAge) ? curAge : (c.age_group && !agesOf(c).length ? c.age_group : agesOf(c)[0] || curAge);
+  const age = fill($("pAge"), uniq(CARDS.flatMap(agesOf)).sort(byAge), want);
+  const fmts = uniq(CARDS.filter(x => forAge(x, age)).map(x => x.format || "—")).sort((a, b) => (parseInt(a) || 99) - (parseInt(b) || 99));
   $("pFormatWrap").hidden = fmts.length < 2;
   const fmt = fill($("pFormat"), fmts, c.format || "—");
-  const inFmt = CARDS.filter(x => x.age_group === age && (x.format || "—") === fmt);
+  const inFmt = CARDS.filter(x => forAge(x, age) && (x.format || "—") === fmt);
   const phase = fill($("pPhase"), uniq(inFmt.map(x => x.phase)).sort(byPhase), c.phase);
   fill($("pPrinciple"), uniq(inFmt.filter(x => x.phase === phase).map(x => x.principle)), c.principle);
 }
 function pickedCard() {
   const [age, fmt, phase, pr] = ["pAge", "pFormat", "pPhase", "pPrinciple"].map(id => $(id).value);
-  return CARDS.find(x => x.age_group === age && (x.format || "—") === fmt && x.phase === phase && x.principle === pr);
+  return CARDS.find(x => forAge(x, age) && (x.format || "—") === fmt && x.phase === phase && x.principle === pr);
 }
 $("moPick").addEventListener("change", e => {
   // Re-run the cascade so later selectors only offer options with content, then open that card.
   const want = { age_group: $("pAge").value, format: $("pFormat").value, phase: $("pPhase").value, principle: $("pPrinciple").value };
   if (e.target.id === "pAge") { want.format = ""; want.phase = ""; want.principle = ""; }
+  // keep the coach's phase and principle when only the age or format changes, if that card exists there
+  if (e.target.id === "pAge" || e.target.id === "pFormat") { want.phase = $("pPhase").value; want.principle = $("pPrinciple").value; }
   if (e.target.id === "pFormat") { want.phase = ""; want.principle = ""; }
   if (e.target.id === "pPhase") want.principle = "";
   syncPickers(want);

@@ -34,7 +34,7 @@ La hoja tiene que estar compartida como **"Cualquier persona con el enlace → L
 ## Match Observation
 
 Page: `match-observation.html` (`#pre/<card id>` and `#post/<card id>`).
-Cards come from the **Match Observation** tab of the club's Google Sheet. If the tab can't be read, the page uses the copy in `match-observation-data.js`.
+Cards come from the **Match Observation** tab of the club's Google Sheet (7v7 U9-U10, 9v9 U11-U12, 11v11 U13-U19). `age_group` can list several ages separated by commas, e.g. `U13-U14, U15-U19`. If the tab can't be read, the page uses the copy in `match-observation-data.js`.
 
 Columns: `id, age_group, format, phase, principle, when_to_watch, watch_1, watch_2, training_idea_1, drill_url_1, training_idea_2, drill_url_2, source_reference`.
 
