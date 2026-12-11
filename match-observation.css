@@ -37,6 +37,14 @@
 .mosugg{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .mokick{margin:0 0 4px;font:700 12px Karla,sans-serif;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .mosugg h4{font:600 22px/1.15 Oswald,sans-serif;margin:0 0 10px}
+.modrill{margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.modrill img{display:block;width:100%;height:auto;cursor:zoom-in}
+.modrill figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:8px 12px;font-size:14px;color:#5f5f5f;background:#fafafa;border-top:1px solid #e2e2e0}
+.modrill figcaption b{color:#141414}
+.modrill figcaption a{font-weight:700;color:var(--red2)}
+.modesc{margin-top:12px}
+.modesc summary{cursor:pointer;font-weight:700;color:light-dark(var(--red2),#ff7a73);min-height:36px;display:flex;align-items:center}
+.modesc p{margin:6px 0 0;font-size:15px;white-space:pre-wrap}
 .moidea{margin:0;display:grid;gap:10px}
 .moidea dt{font:700 11px Karla,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:light-dark(var(--red2),#ff7a73)}
 .moidea dd{margin:2px 0 0;font-size:15.5px;line-height:1.5}
@@ -92,6 +100,7 @@
   .pl-sugg,.pl-prio{border:1px solid #cfcfcf;border-radius:8px;padding:9px 12px;margin:0 0 10px;break-inside:avoid}
   .pl-sugg h3,.pl-prio h3{font:700 8pt Karla,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#e10600;margin:0 0 5px}
   .pl-sugg p{margin:0 0 4px}
+  .pl-drill{display:block;width:62%;margin:2px 0 8px;border-radius:5px}
   .pl-prio p{margin:0;white-space:pre-wrap}
   .pl-foot{margin:8px 0 0;font-size:8.5pt;color:#777}
 }

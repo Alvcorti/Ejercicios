@@ -40,13 +40,35 @@ function load() {
   }).catch(() => bundled);
 }
 
+/* ---------- Library drills: a drill_url like library.html#<image name> shows that drill's diagram ---------- */
+const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const pick = (r, ...keys) => { const k = Object.keys(r).find(h => keys.some(x => fold(h).startsWith(x))); return k ? String(r[k]).trim() : ""; };
+let LIB = null, LIB_CACHE = [];
+function loadLib() {
+  if (!LIB) LIB = (window.FSCSheet ? window.FSCSheet.rows((window.CONFIG || {}).sheetName || "Ejercicios") : Promise.reject())
+    .then(rows => rows.map(r => ({ name: pick(r, "ejercicio", "exercise"), img: pick(r, "imagen", "image"), desc: pick(r, "descrip") })).filter(e => e.img))
+    .catch(() => []).then(l => (LIB_CACHE = l));
+  return LIB;
+}
+const drillKey = url => { const m = String(url || "").match(/library\.html#([^?#]+)$/i); return m ? decodeURIComponent(m[1]) : ""; };
+function drillOf(url, lib) {
+  const key = drillKey(url); if (!key) return null;
+  const e = (lib || []).find(x => x.img.replace(/\.[a-z]+$/i, "") === key);
+  const img = e ? e.img : key + ".jpg";
+  return { key, href: url, name: e && e.name || "", desc: e && e.desc || "", src: /^https:\/\//i.test(img) ? img : encodeURI(img) };
+}
+const drillHTML = (d, alt) => `<figure class="modrill">
+    <img src="${esc(d.src)}" alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" onerror="this.closest('figure').hidden=true">
+    <figcaption><span>Library drill${d.name ? ": <b>" + esc(d.name) + "</b>" : ""} · tap to enlarge</span><a href="${esc(d.href)}" target="_blank" rel="noopener">Open in the library ↗</a></figcaption>
+  </figure>`;
+
 /* ---------- Training ideas: "Name | Setup: … | Rule: … | Ask: …" ---------- */
 function parseIdea(text) {
   const out = { name: "", setup: "", rule: "", ask: "", extra: [] };
   String(text || "").split("|").map(s => s.trim()).filter(Boolean).forEach((part, i) => {
     const m = part.match(/^(setup|organi[sz]ation|rule|ask|question|cue|coaching question)\s*:\s*(.*)$/is);
     if (!m) { if (i === 0 && !out.name) out.name = part; else out.extra.push(part); return; }
-    const k = m[1].toLowerCase();
+    const k = m[1].toLowerCase(); m[2] = m[2].charAt(0).toUpperCase() + m[2].slice(1);
     if (k === "setup" || k.startsWith("organi")) out.setup = m[2];
     else if (k === "rule") out.rule = m[2];
     else out.ask = m[2];
@@ -163,15 +185,23 @@ function renderSugg() {
     box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">There is no suggested activity for this behaviour yet. Write your own priority.</p>`;
     $("moUse").hidden = true; return;
   }
-  box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p>
+  const d = drillOf(url, null);
+  const paint = dr => {
+    if (draft.focus !== f || card["drill_url_" + (f + 1)] !== url) return;   // the coach moved on meanwhile
+    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p>
     ${p.name ? `<h4>${esc(p.name)}</h4>` : ""}
+    ${dr ? drillHTML(dr, p.name) : ""}
     <dl class="moidea">
       ${p.setup ? `<div><dt>Setup</dt><dd>${esc(p.setup)}</dd></div>` : ""}
-      ${p.rule ? `<div><dt>Rule</dt><dd>${esc(p.rule)}</dd></div>` : ""}
+      ${p.rule ? `<div><dt>${dr ? "Rule for this behaviour" : "Rule"}</dt><dd>${esc(p.rule)}</dd></div>` : ""}
       ${p.ask ? `<div><dt>Ask the players</dt><dd>“${esc(p.ask.replace(/^["“]|["”]$/g, ""))}”</dd></div>` : ""}
       ${p.extra.map(x => `<div><dd>${esc(x)}</dd></div>`).join("")}
     </dl>
-    ${url ? `<a class="molib" href="${esc(url)}" target="_blank" rel="noopener">Open the related drill in the library ↗</a>` : ""}`;
+    ${dr && dr.desc ? `<details class="modesc"><summary>How the drill works</summary><p>${esc(dr.desc)}</p></details>` : ""}
+    ${url && !dr ? `<a class="molib" href="${esc(url)}" target="_blank" rel="noopener">Open the related drill ↗</a>` : ""}`;
+  };
+  paint(d);
+  if (d) loadLib().then(lib => paint(drillOf(url, lib)));
   $("moUse").hidden = false;
 }
 
@@ -270,7 +300,9 @@ function printHTML() {
   if (f === 0 || f === 1) {
     tail += `<p class="pl-focus"><b>Training focus</b> Watch ${f + 1}</p>`;
     const p = parseIdea(c["training_idea_" + (f + 1)]);
+    const dr = drillOf(c["drill_url_" + (f + 1)], LIB_CACHE);
     if (p.name || p.setup || p.rule) tail += `<section class="pl-sugg"><h3>Suggested training activity${p.name ? ": " + esc(p.name) : ""}</h3>
+      ${dr ? `<img class="pl-drill" src="${esc(dr.src)}" alt="">` : ""}
       ${p.setup ? `<p><b>Setup</b> ${esc(p.setup)}</p>` : ""}${p.rule ? `<p><b>Rule</b> ${esc(p.rule)}</p>` : ""}${p.ask ? `<p><b>Ask the players</b> ${esc(p.ask)}</p>` : ""}</section>`;
   }
   tail += pr ? `<section class="pl-prio"><h3>Next session priority</h3><p>${esc(pr)}</p></section>`
@@ -279,10 +311,12 @@ function printHTML() {
 }
 function printNow() {
   $("moPrint").innerHTML = printHTML();
-  const img = $("moPrint").querySelector("img");
-  let fired = false;
+  const imgs = [...$("moPrint").querySelectorAll("img")].filter(i => !i.complete);
+  let fired = false, left = imgs.length;
   const go = () => { if (!fired) { fired = true; window.print(); } };
-  if (img && !img.complete) { img.onload = img.onerror = go; setTimeout(go, 1500); } else go();
+  if (!left) return go();
+  imgs.forEach(i => { i.onload = i.onerror = () => { if (--left <= 0) go(); }; });
+  setTimeout(go, 2500);
 }
 window.addEventListener("beforeprint", () => { if (card) $("moPrint").innerHTML = printHTML(); });
 
