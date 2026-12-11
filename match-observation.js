@@ -15,8 +15,8 @@ const store = {
   set(k, v) { try { localStorage.setItem("fsc-mo-" + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem("fsc-mo-" + k); } catch (e) {} },
 };
-const blank = () => ({ notes: ["", ""], ratings: [null, null], focus: null, priority: "" });
-const draftOf = id => Object.assign(blank(), store.get("draft-" + id) || {});
+const blank = () => ({ notes: ["", ""], ratings: [null, null], focus: null, priority: "", alt: [0, 0] });
+const draftOf = id => { const d = Object.assign(blank(), store.get("draft-" + id) || {}); if (!Array.isArray(d.alt)) d.alt = [0, 0]; return d; };
 
 let CARDS = [], card = null, view = "pre", draft = blank();
 
@@ -37,6 +37,20 @@ function load() {
     const cards = rows.map(clean).filter(valid);
     if (!cards.length) throw new Error("empty");
     return cards;
+  }).catch(() => bundled);
+}
+// Drill options per behaviour: the "Match Observation Drills" tab (card_id, watch, level, drill_url, rule, ask),
+// or the bundled copy. Several rows for the same card and watch give the coach alternatives.
+let OPTS = [];
+function loadOpts() {
+  const norm = r => ({ card: String(r.card_id || "").trim(), watch: String(r.watch || "").replace(/\D/g, ""), level: String(r.level || "").trim(),
+    url: String(r.drill_url || "").trim(), setup: String(r.setup || "").trim(), rule: String(r.rule || "").trim(), ask: String(r.ask || "").trim() });
+  const ok = o => o.card && (o.watch === "1" || o.watch === "2") && (o.url || o.rule);
+  const bundled = (window.MATCH_OBS_DRILLS || []).map(norm).filter(ok);
+  if (!window.FSCSheet) return Promise.resolve(bundled);
+  return window.FSCSheet.rows("Match Observation Drills").then(rows => {
+    if (!rows.length || !("card_id" in rows[0]) || !("drill_url" in rows[0])) throw new Error("no tab");
+    const o = rows.map(norm).filter(ok); if (!o.length) throw new Error("empty"); return o;
   }).catch(() => bundled);
 }
 
@@ -75,7 +89,6 @@ function parseIdea(text) {
   });
   return out;
 }
-const ideaText = p => [p.name, p.setup && "Setup: " + p.setup, p.rule && "Rule: " + p.rule, p.ask && "Ask the players: " + p.ask].filter(Boolean).join("\n");
 
 /* ---------- Selection (age → format → phase → principle), only with options that have cards ---------- */
 const uniq = a => [...new Set(a)];
@@ -176,32 +189,62 @@ function renderPost() {
   $("moPriority").value = draft.priority || "";
   renderSugg();
 }
+// The rating decides which kind of drill comes first: Inconsistent or Not enough opportunities -> a simpler drill
+// with more repetitions; Consistent -> a game-like drill. The coach can still flip through the others.
+const WANT = { "Inconsistent": "simpler", "Not enough opportunities": "simpler", "Consistent": "game-like" };
+const WHY = {
+  "Inconsistent": "You rated this Inconsistent, so we start with a simpler drill: fewer players and more repetitions to build the habit.",
+  "Not enough opportunities": "The situation didn't happen often enough, so we start with a drill that makes it happen many times.",
+  "Consistent": "You rated this Consistent, so we start with a game-like drill to test it under more pressure.",
+};
+function optionsFor(c, i) {
+  let list = OPTS.filter(o => o.card === c.id && o.watch === String(i + 1));
+  if (!list.length) {
+    const raw = c["training_idea_" + (i + 1)];
+    if (!String(raw || "").trim()) return [];
+    const p = parseIdea(raw);
+    list = [{ level: "", url: c["drill_url_" + (i + 1)], name: p.name, setup: p.setup, rule: p.rule, ask: p.ask }];
+  }
+  const want = WANT[draft.ratings[i]];
+  return want ? list.filter(o => o.level.toLowerCase() === want).concat(list.filter(o => o.level.toLowerCase() !== want)) : list.slice();
+}
+const optName = (o, lib) => { const d = drillOf(o.url, lib); return (d && d.name) || o.name || (d ? d.key.replace(/-/g, " ").replace(/^./, x => x.toUpperCase()) : "Suggested activity"); };
+function currentOpt(i) {
+  const list = optionsFor(card, i); if (!list.length) return null;
+  const k = ((draft.alt[i] || 0) % list.length + list.length) % list.length;
+  return { o: list[k], k, n: list.length };
+}
+const optText = o => [optName(o, LIB_CACHE), o.setup && "Setup: " + o.setup, o.rule && "Rule: " + o.rule, o.ask && "Ask the players: " + o.ask].filter(Boolean).join("\n");
+const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+
 function renderSugg() {
   const f = draft.focus, box = $("moSugg");
   if (f !== 0 && f !== 1) { box.hidden = true; box.innerHTML = ""; $("moUse").hidden = true; return; }
-  const raw = card["training_idea_" + (f + 1)], p = parseIdea(raw), url = card["drill_url_" + (f + 1)];
+  const cur = currentOpt(f);
   box.hidden = false;
-  if (!String(raw || "").trim()) {
+  if (!cur) {
     box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">There is no suggested activity for this behaviour yet. Write your own priority.</p>`;
     $("moUse").hidden = true; return;
   }
-  const d = drillOf(url, null);
-  const paint = dr => {
-    if (draft.focus !== f || card["drill_url_" + (f + 1)] !== url) return;   // the coach moved on meanwhile
-    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p>
-    ${p.name ? `<h4>${esc(p.name)}</h4>` : ""}
-    ${dr ? drillHTML(dr, p.name) : ""}
+  const { o, k, n } = cur, why = WHY[draft.ratings[f]];
+  const paint = lib => {
+    const now = currentOpt(f);
+    if (draft.focus !== f || !now || now.o !== o) return;   // the coach moved on meanwhile
+    const dr = drillOf(o.url, lib);
+    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}${n > 1 ? ` · option ${k + 1} of ${n}` : ""}${o.level ? ` · ${esc(o.level)}` : ""}</p>
+    ${why && k === 0 ? `<p class="mowhy">${esc(why)}</p>` : ""}
+    <h4>${esc(optName(o, lib))}</h4>
+    ${dr ? drillHTML(dr, optName(o, lib)) : ""}
     <dl class="moidea">
-      ${p.setup ? `<div><dt>Setup</dt><dd>${esc(p.setup)}</dd></div>` : ""}
-      ${p.rule ? `<div><dt>${dr ? "Rule for this behaviour" : "Rule"}</dt><dd>${esc(p.rule)}</dd></div>` : ""}
-      ${p.ask ? `<div><dt>Ask the players</dt><dd>“${esc(p.ask.replace(/^["“]|["”]$/g, ""))}”</dd></div>` : ""}
-      ${p.extra.map(x => `<div><dd>${esc(x)}</dd></div>`).join("")}
+      ${o.setup ? `<div><dt>Setup</dt><dd>${esc(cap1(o.setup))}</dd></div>` : ""}
+      ${o.rule ? `<div><dt>${dr ? "Rule for this behaviour" : "Rule"}</dt><dd>${esc(cap1(o.rule))}</dd></div>` : ""}
+      ${o.ask ? `<div><dt>Ask the players</dt><dd>“${esc(o.ask.replace(/^["“]|["”]$/g, ""))}”</dd></div>` : ""}
     </dl>
     ${dr && dr.desc ? `<details class="modesc"><summary>How the drill works</summary><p>${esc(dr.desc)}</p></details>` : ""}
-    ${url && !dr ? `<a class="molib" href="${esc(url)}" target="_blank" rel="noopener">Open the related drill ↗</a>` : ""}`;
+    ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}`;
   };
-  paint(d);
-  if (d) loadLib().then(lib => paint(drillOf(url, lib)));
+  paint(LIB_CACHE);
+  loadLib().then(paint);
   $("moUse").hidden = false;
 }
 
@@ -213,8 +256,9 @@ $("moWatches").addEventListener("input", e => {
 $("moWatches").addEventListener("click", e => {
   const b = e.target.closest("[data-rate]"); if (!b) return;
   const i = +b.dataset.rate, v = b.dataset.val;
-  draft.ratings[i] = draft.ratings[i] === v ? null : v; save();
+  draft.ratings[i] = draft.ratings[i] === v ? null : v; draft.alt[i] = 0; save();
   b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.val === draft.ratings[i]));
+  if (draft.focus === i) renderSugg();
 });
 $("moFocus").addEventListener("click", e => {
   const b = e.target.closest("[data-focus]"); if (!b) return;
@@ -222,10 +266,17 @@ $("moFocus").addEventListener("click", e => {
   $("moFocus").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.focus === draft.focus));
   renderSugg();
 });
+$("moSugg").addEventListener("click", e => {
+  if (!e.target.closest("#moAlt") || (draft.focus !== 0 && draft.focus !== 1)) return;
+  draft.alt[draft.focus] = (draft.alt[draft.focus] || 0) + 1; save();
+  renderSugg();
+  const h = $("moSugg").querySelector("h4"); if (h) h.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
 $("moPriority").addEventListener("input", e => { draft.priority = e.target.value; save(); });
 $("moUse").addEventListener("click", () => {
   if (draft.focus !== 0 && draft.focus !== 1) return;
-  const t = ideaText(parseIdea(card["training_idea_" + (draft.focus + 1)]));
+  const c = currentOpt(draft.focus); if (!c) return;
+  const t = optText(c.o);
   const cur = draft.priority.trim();
   draft.priority = cur ? cur + "\n\n" + t : t;   // add below what the coach already wrote, never overwrite it
   $("moPriority").value = draft.priority; save();
@@ -299,11 +350,11 @@ function printHTML() {
   let tail = "";
   if (f === 0 || f === 1) {
     tail += `<p class="pl-focus"><b>Training focus</b> Watch ${f + 1}</p>`;
-    const p = parseIdea(c["training_idea_" + (f + 1)]);
-    const dr = drillOf(c["drill_url_" + (f + 1)], LIB_CACHE);
-    if (p.name || p.setup || p.rule) tail += `<section class="pl-sugg"><h3>Suggested training activity${p.name ? ": " + esc(p.name) : ""}</h3>
+    const cur = currentOpt(f);
+    if (cur) { const p = cur.o, dr = drillOf(p.url, LIB_CACHE);
+      tail += `<section class="pl-sugg"><h3>Suggested training activity: ${esc(optName(p, LIB_CACHE))}</h3>
       ${dr ? `<img class="pl-drill" src="${esc(dr.src)}" alt="">` : ""}
-      ${p.setup ? `<p><b>Setup</b> ${esc(p.setup)}</p>` : ""}${p.rule ? `<p><b>Rule</b> ${esc(p.rule)}</p>` : ""}${p.ask ? `<p><b>Ask the players</b> ${esc(p.ask)}</p>` : ""}</section>`;
+      ${p.setup ? `<p><b>Setup</b> ${esc(cap1(p.setup))}</p>` : ""}${p.rule ? `<p><b>Rule</b> ${esc(cap1(p.rule))}</p>` : ""}${p.ask ? `<p><b>Ask the players</b> ${esc(p.ask)}</p>` : ""}</section>`; }
   }
   tail += pr ? `<section class="pl-prio"><h3>Next session priority</h3><p>${esc(pr)}</p></section>`
     : `<section class="pl-prio"><h3>Next session priority</h3>${lines(4)}</section>`;
@@ -322,7 +373,8 @@ window.addEventListener("beforeprint", () => { if (card) $("moPrint").innerHTML 
 
 /* ---------- Start ---------- */
 $("crumbs").innerHTML = `<span>Match Observation</span>`;
-load().then(cards => {
+Promise.all([load(), loadOpts()]).then(([cards, opts]) => {
+  OPTS = opts; loadLib();
   CARDS = cards;
   if (!CARDS.length) { $("moEmpty").hidden = false; $("moEmpty").textContent = "No observation cards yet."; $("moPick").hidden = true; return; }
   route();

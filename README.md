@@ -43,3 +43,8 @@ Columns: `id, age_group, format, phase, principle, when_to_watch, watch_1, watch
 - Training ideas: `Activity name | Setup: … | Rule: … | Ask: …`.
 - `drill_url`: optional, a library link such as `https://alvcorti.github.io/Ejercicios/library.html#3v2-build-up` (the part after `#` is the image file name without `.jpg`).
 - Coaches' notes, ratings and priority stay in their own browser (localStorage) and are never in shared links.
+
+### Drill options (Post-Game)
+Tab **Match Observation Drills**: `card_id, watch, level, drill_url, rule, ask` — one row per drill option.
+- `level` is `Simpler` or `Game-like`. Inconsistent / Not enough opportunities show a Simpler drill first; Consistent shows a Game-like drill first. "Show another drill" goes through the rest.
+- Add as many rows as you like for a card and watch. If a card has no rows here, the `training_idea`/`drill_url` columns of the Match Observation tab are used.
