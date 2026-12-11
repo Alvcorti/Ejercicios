@@ -45,7 +45,9 @@ $("weekChips").addEventListener("click", e => { const b = e.target.closest("butt
 /* ---------------- Game model ---------------- */
 const G = M.gameModel;
 $("gmIntro").textContent = G.intro.join(" ");
-$("identity").innerHTML = G.identity.map((x, i) => `<div class="idcard"><div class="num">0${i + 1}</div><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p></div>`).join("");
+// Each identity trait: what it means, what the coach sees on the field, a question for the player and an example of feedback.
+$("identity").innerHTML = G.identity.map((x, i) => `<div class="idcard"><div class="num">0${i + 1}</div><h3>${esc(x.h)}</h3><p>${esc(x.d)}</p>
+  ${x.see ? `<dl class="idcoach"><div><dt>What you see</dt><dd>${esc(x.see)}</dd></div><div><dt>Ask the player</dt><dd>“${esc(x.ask)}”</dd></div><div><dt>Say it</dt><dd>“${esc(x.say)}”</dd></div></dl>` : ""}</div>`).join("");
 $("legendBar").innerHTML = legendHTML();
 
 // The detailed cards for each phase, in the same order as the phase card buttons.
@@ -56,7 +58,35 @@ let phase = 0, sub = 0;
 function phaseLayout() {
   $("prTitle").textContent = G.phases[phase].name + " principles";
   renderFlow();
+  renderDecisions();
 }
+
+/* Coaching decisions: in the transition phases, the coach reads a situation, chooses and sees the club's answer. */
+const DEC = G.decisions || {};
+let picked = {};
+function renderDecisions() {
+  const list = phase === 1 ? DEC.lose : phase === 3 ? DEC.win : null;
+  $("decBlock").hidden = !list;
+  if (!list) return;
+  $("decList").innerHTML = list.map((d, i) => {
+    const k = phase + "-" + i, p = picked[k], done = p !== undefined, ok = p === d.ans;
+    return `<article class="dcard">
+      <div class="bigfield">${sceneSVG(done ? d.s1 : d.s0, true)}</div>
+      <div class="dinfo">
+        <p class="dsit">${esc(d.sit)}</p>
+        <h4>${esc(d.q)}</h4>
+        <div class="dopts">${d.opts.map((o, j) => `<button type="button" data-k="${k}" data-j="${j}" aria-pressed="${p === j}" class="${done ? (j === d.ans ? "right" : p === j ? "wrong" : "") : ""}">${esc(o)}</button>`).join("")}</div>
+        ${done ? `<div class="dans ${ok ? "ok" : "ko"}"><b>${ok ? "Right" : "Not this time"}: ${esc(d.opts[d.ans])}.</b> ${esc(d.why)}
+          <div class="dcues"><span>Cues to read</span><ul>${d.cues.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>
+          <button type="button" class="dagain" data-reset="${k}">Try again</button></div>` : ""}
+      </div></article>`;
+  }).join("");
+}
+$("decList").addEventListener("click", e => {
+  const b = e.target.closest("[data-k]"), r = e.target.closest("[data-reset]");
+  if (r) { delete picked[r.dataset.reset]; renderDecisions(); return; }
+  if (b && picked[b.dataset.k] === undefined) { picked[b.dataset.k] = +b.dataset.j; renderDecisions(); }
+});
 function arc(cx, cy, r, a0, a1) {
   const p = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
   const [x0, y0] = p(a0), [x1, y1] = p(a1);

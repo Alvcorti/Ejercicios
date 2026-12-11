@@ -200,3 +200,26 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.pulse,.bigfield .arr{animation:none}}
 .zcap{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:14px;color:var(--muted);font-weight:700}
 .ltri{width:14px;height:12px;display:inline-block;background:rgba(225,6,0,.3);border:1px solid #ff8a80;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* Identity: what the coach sees, asks and says */
+.idcoach{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.idcoach dt{font:700 11px Karla,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:light-dark(var(--red2),#ff7a73)}
+.idcoach dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+/* Coaching decisions */
+#decBlock{margin-top:34px}
+.dintro{margin:-4px 0 16px;color:var(--muted);max-width:70ch}
+.declist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;align-content:start}
+.dsit{margin:0;font-size:16px;line-height:1.5}
+.dinfo h4{font:600 20px Oswald,sans-serif;margin:0 0 10px}
+.dopts{display:flex;gap:10px;flex-wrap:wrap}
+.dopts button{flex:1 1 140px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px Karla,sans-serif;cursor:pointer}
+.dopts button:hover{border-color:var(--ink)}
+.dopts button.right{background:#1f7a3a;border-color:#1f7a3a;color:#fff}
+.dopts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.dans{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:15px;line-height:1.5;background:color-mix(in srgb,#1f7a3a 10%,var(--card))}
+.dans.ko{background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.dcues{margin-top:8px}
+.dcues span{font:700 11px Karla,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.dcues ul{margin:4px 0 0;padding-left:18px}
+.dagain{margin-top:10px;min-height:40px;border:0;background:none;color:light-dark(var(--red2),#ff7a73);font:700 14px Karla,sans-serif;text-decoration:underline;cursor:pointer;padding:0}

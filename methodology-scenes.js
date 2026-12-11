@@ -108,6 +108,20 @@ window.SCENES = {
     note: "Regroup behind the ball and protect the central space.",
   },
 };
+// Coaching decisions: the situation before the decision (no arrows), then the club's answer.
+{
+  const S = window.SCENES, bare = (k, label) => Object.assign({}, S[k], { arrows: [], shapes: [], lines: [], label: label || S[k].label });
+  S.decLoseHigh = bare("loseHigh"); S.decLoseLow = bare("loseLow"); S.decWinHigh = bare("winHigh");
+  // Ball won in our half: opponents block the lanes forward, the answer is to keep it with a safe pass and switch.
+  S.decRetain = {
+    zone: [0.5, 1], label: "Ball won in our half under pressure",
+    us: { 6: [.44, .7], 8: [.3, .55], 10: [.58, .5], 9: [.5, .3], 11: [.12, .46], 7: [.88, .46], 3: [.1, .72], 2: [.9, .72], 5: [.3, .84], 4: [.66, .84], 1: [.5, .95] },
+    them: [[.4, .64], [.5, .63], [.48, .76], [.34, .5], [.56, .44], [.66, .56], [.2, .52], [.8, .56], [.46, .24], [.6, .32], [.5, .04]],
+    ball: [.44, .7], win: true,
+    arrows: [[.44, .7, .33, .82, "pass"], [.3, .84, .63, .84, "pass"], [.66, .84, .88, .72, "pass"], [.88, .46, .88, .36, "run"]],
+  };
+  S.decRetain0 = bare("decRetain");
+}
 // Which diagram goes with each phase action, each principle step and each transition.
 window.SCENE_FOR = {
   "Build play": "build", "Progress play": "progress", "Create opportunities": "create", "Finish": "finish",

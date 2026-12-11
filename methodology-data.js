@@ -8,19 +8,31 @@ window.METHODOLOGY = {
   "identity": [
    {
     "h": "Decision-makers & problem-solvers",
-    "d": "We want to develop intelligent and adaptable players who constantly scan the game, recognize challenges and make effective decisions. Players are encouraged to think independently, experiment with different solutions and adjust their actions based on the space, pressure and opportunities around them."
+    "d": "We want to develop intelligent and adaptable players who constantly scan the game, recognize challenges and make effective decisions. Players are encouraged to think independently, experiment with different solutions and adjust their actions based on the space, pressure and opportunities around them.",
+    "see": "The player scans before the ball arrives and chooses between playing forward, keeping the ball or switching, depending on the space and pressure.",
+    "ask": "What did you see before the ball arrived? What other option did you have?",
+    "say": "Great scan: you saw the free player before you received and found him first time."
    },
    {
     "h": "Connected as a group",
-    "d": "We play and defend as one team. Players communicate, create useful distances and continually adjust their position to support the player on the ball. When the game changes, we move together to maintain balance, provide options and protect the spaces around one another."
+    "d": "We play and defend as one team. Players communicate, create useful distances and continually adjust their position to support the player on the ball. When the game changes, we move together to maintain balance, provide options and protect the spaces around one another.",
+    "see": "When the ball moves, teammates adjust their distances to give the ball carrier a short option, a forward option and cover behind.",
+    "ask": "Where can you stand so your teammate has two passing options?",
+    "say": "Nice: you moved when the ball moved and gave him an angle to pass."
    },
    {
     "h": "Brave & positive",
-    "d": "We play with courage, confidence and a positive mindset. Players look forward, show for the ball and are willing to receive, pass, dribble or combine under pressure. We accept mistakes as part of development and always have the confidence to try again."
+    "d": "We play with courage, confidence and a positive mindset. Players look forward, show for the ball and are willing to receive, pass, dribble or combine under pressure. We accept mistakes as part of development and always have the confidence to try again.",
+    "see": "After losing the ball or making a mistake, the player shows for the ball again straight away and keeps trying forward actions.",
+    "ask": "That didn't work this time. What will you try next time in the same situation?",
+    "say": "Love that you asked for the ball again right after the mistake. Keep being brave."
    },
    {
     "h": "Intensity",
-    "d": "We play with energy, urgency and purpose in every phase of the game. We react immediately when possession changes, compete for every ball and perform every action with commitment. Our intensity is demonstrated through quick thinking, decisive movement, aggressive transitions and a willingness to work for the team from the first minute to the last."
+    "d": "We play with energy, urgency and purpose in every phase of the game. We react immediately when possession changes, compete for every ball and perform every action with commitment. Our intensity is demonstrated through quick thinking, decisive movement, aggressive transitions and a willingness to work for the team from the first minute to the last.",
+    "see": "In the first five seconds after losing the ball, the nearest players press immediately; after winning it, the team attacks the space quickly.",
+    "ask": "What is your first job the moment we lose the ball?",
+    "say": "Excellent reaction: you pressed straight away and we won it back."
    }
   ],
   "phases": [
@@ -217,6 +229,80 @@ window.METHODOLOGY = {
     ]
    }
   ],
+  "decisions": {
+   "lose": [
+    {
+     "q": "Counter-press or regroup?",
+     "sit": "We lose the ball in the attacking third. Three of our players are close to the ball and the opponent who won it has his back to our goal.",
+     "opts": [
+      "Counter-press",
+      "Regroup"
+     ],
+     "ans": 0,
+     "s0": "decLoseHigh",
+     "s1": "loseHigh",
+     "why": "We are close to the ball, with numbers around it, and the opponent is not facing forward. This is the moment to counter-press: react together in the first five seconds, press the ball and close the space so we win it back high or force a long ball.",
+     "cues": [
+      "How many of our players are near the ball",
+      "Which way the opponent on the ball is facing",
+      "Whether he has a clean first touch or is under pressure"
+     ]
+    },
+    {
+     "q": "Counter-press or regroup?",
+     "sit": "We lose the ball in the middle third while our team is spread out. The opponent receives facing forward with space in front of him.",
+     "opts": [
+      "Counter-press",
+      "Regroup"
+     ],
+     "ans": 1,
+     "s0": "decLoseLow",
+     "s1": "loseLow",
+     "why": "We are far from the ball and stretched, and the opponent can play forward. Pressing here would leave gaps behind us. Regroup: recover behind the ball, protect the central space and get goal-side before we press again.",
+     "cues": [
+      "Distance from our players to the ball",
+      "Opponent facing forward with time and space",
+      "Space behind our midfield line"
+     ]
+    }
+   ],
+   "win": [
+    {
+     "q": "Play forward or retain possession?",
+     "sit": "We win the ball in the attacking third. Their defenders are out of position and there is space behind their back line.",
+     "opts": [
+      "Play forward",
+      "Retain possession"
+     ],
+     "ans": 0,
+     "s0": "decWinHigh",
+     "s1": "winHigh",
+     "why": "The opponent is disorganized and the space is behind them. Play forward immediately: attack the space before they recover and finish the attack quickly.",
+     "cues": [
+      "Defenders facing their own goal or out of shape",
+      "Space behind the back line",
+      "Teammates already making forward runs"
+     ]
+    },
+    {
+     "q": "Play forward or retain possession?",
+     "sit": "We win the ball in our half under pressure. Opponents block the passing lanes to our midfielders and the striker.",
+     "opts": [
+      "Play forward",
+      "Retain possession"
+     ],
+     "ans": 1,
+     "s0": "decRetain0",
+     "s1": "decRetain",
+     "why": "The forward pass is not available and forcing it would give the ball straight back. Retain possession: play safely to a free teammate, secure our shape and look for the forward pass once the opponent's pressure is beaten.",
+     "cues": [
+      "Is there a free teammate between or beyond the lines?",
+      "How close and how many opponents are pressing",
+      "Our shape behind the ball"
+     ]
+    }
+   ]
+  },
   "transitions": {
    "win": [
     {
