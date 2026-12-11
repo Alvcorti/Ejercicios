@@ -8,7 +8,7 @@
     { name: "Curriculum", id: "curriculum", items: AGES },
   ];
   const page = document.body.dataset.page || "";
-  const onMethod = page === "methodology", onLearn = page === "learning", onSess = page === "sessions";
+  const onMethod = page === "methodology", onLearn = page === "learning", onSess = page === "sessions", onObs = page === "observation";
   const base = onMethod ? "" : "methodology.html";
   const current = () => { const h = (location.hash || "").slice(1); return /^m-[^/]+$/.test(h) ? h + "/concept" : h; };
   const caret = '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -35,12 +35,17 @@
         <ul>${AGES.map((a, i) => `<li><a href="${onSess ? "" : "sessions.html"}#week-${i}" data-route="week-${i}" data-sess="1">${a}</a></li>`).join("")}</ul></details>
       <a class="lvl2 l2link" href="${onSess ? "" : "sessions.html"}#build" data-route="build" data-sess="1">Build my session</a>
     </details>
+    <details class="lvl1"${onObs ? " open" : ""}><summary>Match Observation${caret}</summary>
+      <a class="lvl2 l2link" href="${onObs ? "" : "match-observation.html"}#pre" data-route="pre" data-obs="1">Pre-Game</a>
+      <a class="lvl2 l2link" href="${onObs ? "" : "match-observation.html"}#post" data-route="post" data-obs="1">Post-Game</a>
+    </details>
     <details class="lvl1"${onMethod ? " open" : ""}><summary>Methodology${caret}</summary>${sub}</details>
     <details class="lvl1" id="lpMenu"${onLearn ? " open" : ""}><summary>Learning Path${caret}</summary><ul class="lplist"><li><span class="muted-li">Loading modules…</span></li></ul></details>`;
   document.body.append(shade, drawer);
 
   const mark = () => drawer.querySelectorAll("[data-route]").forEach(a => {
-    const on = (a.dataset.learn ? onLearn : a.dataset.sess ? onSess : onMethod) && a.dataset.route === current();
+    const on = a.dataset.obs ? onObs && (current() || "pre").split("/")[0] === a.dataset.route
+      : (a.dataset.learn ? onLearn : a.dataset.sess ? onSess : onMethod) && a.dataset.route === current();
     a.classList.toggle("on", on);
     if (on) for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   });

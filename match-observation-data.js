@@ -1,0 +1,53 @@
+// Match Observation cards: the bundled copy, used when the "Match Observation" tab of the club's Google Sheet
+// can't be read. Same columns as the sheet tab. Training ideas use " | " between parts:
+// "Activity name | Setup: … | Rule: … | Ask: …".
+window.MATCH_OBS = [
+  {
+    id: "u11-12-9v9-attacking-build-play",
+    age_group: "U11-U12", format: "9v9", phase: "Attacking", principle: "Build play",
+    when_to_watch: "When our goalkeeper or back three have the ball in our first third and the opponent's first line comes to press.",
+    watch_1: "When the 2, 3 or 4 has the ball under pressure, does a teammate (the goalkeeper, the 4 or a 6/8) offer a passing line behind or beside the ball?",
+    watch_2: "When the ball is in the middle of our first third, do the outside backs (2/3) open wide beyond the opponent's first line of pressure before the central pass is closed?",
+    training_idea_1: "3v2 from the goalkeeper | Setup: 30x25 yd area at one end; the goalkeeper and 2 defenders against 2 pressers, with 2 mini-goals on the far line. Every attack starts with the goalkeeper, who counts as one of the three. | Rule: a goal counts double if the ball went back or sideways to a supporting player (goalkeeper included) before the pressers were beaten. | Ask: Where do you stand so the player on the ball always has a safe pass behind or beside him?",
+    drill_url_1: "https://alvcorti.github.io/Ejercicios/library.html#build-up-u11-red-situation",
+    training_idea_2: "Open wide before the middle closes | Setup: one flank of the first third, 30x25 yd; the goalkeeper, a centre back and an outside back against 2 pressers. One mini-goal wide on the touchline side beyond the pressers and one central mini-goal. | Rule: the outside back starts inside, next to the centre back, and may only open wide once the goalkeeper has the ball. Wide goal = 2 points, central goal = 1. | Ask: When is the right moment to open wide: before or after the middle is closed?",
+    drill_url_2: "https://alvcorti.github.io/Ejercicios/library.html#3v2-build-up",
+    source_reference: "FSC System of Play 9v9, Attacking principles · Build play: Support behind the ball; Provide width beyond the first line of pressure.",
+  },
+  {
+    id: "u11-12-9v9-transition-to-defend-counter-press-or-regroup",
+    age_group: "U11-U12", format: "9v9", phase: "Transition to Defend", principle: "Counter-press or regroup",
+    when_to_watch: "In the first five seconds after we lose the ball, anywhere on the field.",
+    watch_1: "After we lose the ball, does the nearest player press the ball straight away, or does he stop, turn away or complain?",
+    watch_2: "While the nearest player presses, do the rest of the team recover behind the ball and get goal-side to protect the central space?",
+    training_idea_1: "4v2 transition rondo | Setup: 4v2 rondo in a 12x12 yd grid inside a 30x30 yd area, with 3 teammates of the defenders waiting on the edge of the big area. | Rule: when the 2 win the ball they try to pass out to their teammates; the player who lost it must press within 5 seconds, and the 4 win a point if they regain it before the pass gets out. | Ask: Who presses first after we lose it, and how fast?",
+    drill_url_1: "https://alvcorti.github.io/Ejercicios/library.html#transitional-rondo",
+    training_idea_2: "Lose it, protect the middle | Setup: 6v6 plus goalkeepers on a 45x35 yd field, with a 12 yd wide central channel marked with cones in each half. | Rule: after we lose the ball, if the opponent passes into the central channel of our half within 5 seconds, their goal counts double. | Ask: When you can't win it back straight away, where do you run first?",
+    drill_url_2: "",
+    source_reference: "FSC System of Play 9v9, Transitions · Lose it in the attacking third: counter-press; Lose it in the middle or defensive third: regroup and protect central space. First five seconds: react together.",
+  },
+  {
+    id: "u11-12-9v9-defending-press-together",
+    age_group: "U11-U12", format: "9v9", phase: "Defending", principle: "Press together",
+    when_to_watch: "When the opponent builds out from the back or has the ball in their own half.",
+    watch_1: "When the opponent makes a backward pass, takes a heavy touch or passes to the touchline, does the nearest player (often the 9) jump to press at that moment and show play to one side?",
+    watch_2: "When the first defender presses, do the nearest teammates step in to cover and does the team stay compact, without leaving space between the lines?",
+    training_idea_1: "Pressing triggers 4v2 | Setup: 25x30 yd area; 4 players build out from one end line and score by dribbling over the far line, against 2 defenders. | Rule: the defenders may only jump to press after a trigger (backward pass, heavy touch or pass to the touchline). Winning the ball within 6 seconds of the trigger scores 2. | Ask: What did you see that told you it was time to press?",
+    drill_url_1: "",
+    training_idea_2: "Press together in lanes | Setup: 6v6 plus goalkeepers on a 50x40 yd field split into 3 vertical lanes. | Rule: when we defend, all our outfield players must be inside 2 neighbouring lanes. If the opponent scores after a pass into our empty lane, the goal counts double. | Ask: Am I pressing, covering or balancing for the team?",
+    drill_url_2: "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+    source_reference: "FSC System of Play 9v9, Out of possession · Protect the center, press together, recover: the 9 shows play toward one side; nearest player presses, others get compact. Defending principles: set clear pressing triggers.",
+  },
+  {
+    id: "u11-12-9v9-transition-to-attack-play-forward-or-retain",
+    age_group: "U11-U12", format: "9v9", phase: "Transition to Attack", principle: "Play forward or retain possession",
+    when_to_watch: "In the first five seconds after we win the ball, especially in the middle and defensive thirds.",
+    watch_1: "When a player wins the ball, does he look forward first and pass or carry forward when that option is on?",
+    watch_2: "When the forward option is closed, do the nearest teammates offer a safe pass beside or behind the ball so we can keep it?",
+    training_idea_1: "Win it, look forward | Setup: 5v5 on a 40x30 yd field with a target player behind each end line. | Rule: after winning the ball, a pass to your target player within 5 seconds counts as a goal; after that, the team must make 4 passes before it can find the target. | Ask: What did you look at first when you won the ball?",
+    drill_url_1: "https://alvcorti.github.io/Ejercicios/library.html#rondo-transition-to-8v4",
+    training_idea_2: "Keep it when forward is closed | Setup: 4v4 plus 2 neutral players (who play with the team in possession) in a 30x25 yd area with an end zone on each side. | Rule: the team that wins the ball scores by dribbling into an end zone; if it can't go forward, 4 passes with the neutrals earn a point. | Ask: If your teammate can't play forward, where do you go to help him keep it?",
+    drill_url_2: "",
+    source_reference: "FSC System of Play 9v9, Transitions · Win it in the middle or defensive third: assess pressure; play forward if available, otherwise retain possession. Out of possession: win it and look forward; if not, keep it.",
+  },
+];

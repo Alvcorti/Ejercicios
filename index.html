@@ -16,8 +16,8 @@
 .home .club{font:600 16px Oswald,sans-serif;letter-spacing:2px;color:#ff5a52;margin:22px 0 6px}
 .home h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:.5px}
 .home .lede{color:#cfcfcf;font-size:18px;max-width:52ch;margin:0 auto 36px}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;max-width:1180px;text-align:left}
-@media(max-width:1000px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;max-width:1280px;text-align:left}
+@media(max-width:1100px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .door{background:#161617;border:1px solid #2c2c2e;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .door:hover{border-color:var(--red);transform:translateY(-2px)}
 .door .ico{width:52px;height:52px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center}
@@ -69,6 +69,12 @@
       <p>Short modules on football concepts and our methodology, each with a tactical board, a video and a quiz.</p>
       <span class="go">Start learning →</span>
     </a>
+    <a class="door" href="match-observation.html#pre">
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <h2>Match Observation</h2>
+      <p>Pick a club principle, watch two behaviours in the game and turn them into your next training priority.</p>
+      <span class="go">Prepare your observation →</span>
+    </a>
   </div>
   <p class="temp">More tools coming soon.</p>
 </main>
@@ -76,7 +82,7 @@
 <script src="config.js"></script>
 <script src="learning-data.js"></script>
 <script src="sheet.js"></script>
-<script src="menu.js"></script>
+<script src="menu.js?v=5"></script>
 <script>
 { const C = window.CONFIG || {}; if (C.club) { document.getElementById("clubName").textContent = C.club; document.getElementById("clubLine").textContent = C.club.toUpperCase(); } }
 </script>

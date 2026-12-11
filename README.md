@@ -30,3 +30,16 @@ La hoja tiene que estar compartida como **"Cualquier persona con el enlace → L
 - `index.html`, `styles.css`, `app.js`: la web.
 - `config.js`: el ID de la hoja y el nombre del club.
 - Las imágenes `.jpg`: diagramas de los ejercicios. `logo.png`: escudo del club.
+
+## Match Observation
+
+Page: `match-observation.html` (`#pre/<card id>` and `#post/<card id>`).
+Cards come from the **Match Observation** tab of the club's Google Sheet. If the tab can't be read, the page uses the copy in `match-observation-data.js`.
+
+Columns: `id, age_group, format, phase, principle, when_to_watch, watch_1, watch_2, training_idea_1, drill_url_1, training_idea_2, drill_url_2, source_reference`.
+
+- One row per card. Keep `id` stable once coaches share links (leave it empty and one is made from age, format, phase and principle).
+- `phase` must be one of: Attacking, Transition to Defend, Defending, Transition to Attack.
+- Training ideas: `Activity name | Setup: … | Rule: … | Ask: …`.
+- `drill_url`: optional, a library link such as `https://alvcorti.github.io/Ejercicios/library.html#3v2-build-up` (the part after `#` is the image file name without `.jpg`).
+- Coaches' notes, ratings and priority stay in their own browser (localStorage) and are never in shared links.
