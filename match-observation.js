@@ -54,23 +54,23 @@ function loadOpts() {
   }).catch(() => bundled);
 }
 
-/* ---------- Library drills: a drill_url like library.html#<image name> shows that drill's diagram ---------- */
-const fold = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const pick = (r, ...keys) => { const k = Object.keys(r).find(h => keys.some(x => fold(h).startsWith(x))); return k ? String(r[k]).trim() : ""; };
-let LIB = null, LIB_CACHE = [];
+/* ---------- Library drills: a drill_url points to a library exercise (library.html#<id>, image name or exercise name) ---------- */
+// The library comes from the shared adapter (sheet.js). A drill is only shown if the sheet publishes it (Visible).
+let LIBR = null, LIB_STATE = "loading", LIB = null;
 function loadLib() {
-  if (!LIB) LIB = (window.FSCSheet ? window.FSCSheet.rows((window.CONFIG || {}).sheetName || "Ejercicios") : Promise.reject())
-    .then(rows => rows.map(r => ({ name: pick(r, "ejercicio", "exercise"), img: pick(r, "imagen", "image"), desc: pick(r, "descrip") })).filter(e => e.img))
-    .catch(() => []).then(l => (LIB_CACHE = l));
+  if (!LIB) LIB = (window.FSCSheet && window.FSCSheet.library ? window.FSCSheet.library() : Promise.reject(new Error("no adapter")))
+    .then(L => { LIBR = L; LIB_STATE = "ok"; return L; })
+    .catch(() => { LIB_STATE = "failed"; LIB = null; return null; });
   return LIB;
 }
-const drillKey = url => { const m = String(url || "").match(/library\.html#([^?#]+)$/i); return m ? decodeURIComponent(m[1]) : ""; };
-function drillOf(url, lib) {
-  const key = drillKey(url); if (!key) return null;
-  const e = (lib || []).find(x => x.img.replace(/\.[a-z]+$/i, "") === key);
-  const img = e ? e.img : key + ".jpg";
-  return { key, href: url, name: e && e.name || "", desc: e && e.desc || "", src: /^https:\/\//i.test(img) ? img : encodeURI(img) };
+function drillOf(url) {
+  const rec = LIBR && url ? LIBR.resolve(url) : null; if (!rec) return null;
+  const img = rec.img || rec.key + ".jpg";
+  return { key: rec.id, href: "library.html#" + encodeURIComponent(rec.id), name: rec.name, desc: rec.desc, visible: rec.visible,
+    src: /^https:\/\//i.test(img) ? img : encodeURI(img) };
 }
+// An option can be shown when it has no drill (text only) or its drill is published in the library.
+const shownOpt = o => !o.url || (LIB_STATE === "ok" && !!drillOf(o.url) && drillOf(o.url).visible);
 const drillHTML = (d, alt) => `<figure class="modrill">
     <img src="${esc(d.src)}" alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" onerror="this.closest('figure').hidden=true">
     <figcaption><span>Library drill${d.name ? ": <b>" + esc(d.name) + "</b>" : ""} · tap to enlarge</span><a href="${esc(d.href)}" target="_blank" rel="noopener">Open in the library ↗</a></figcaption>
@@ -198,12 +198,20 @@ function renderPost() {
 // The rating decides which kind of drill comes first: Inconsistent or Not enough opportunities -> a simpler drill
 // with more repetitions; Consistent -> a game-like drill. The coach can still flip through the others.
 const WANT = { "Inconsistent": "simpler", "Not enough opportunities": "simpler", "Consistent": "game-like" };
-const WHY = {
-  "Inconsistent": "You rated this Inconsistent, so we start with a simpler drill: fewer players and more repetitions to build the habit.",
-  "Not enough opportunities": "The situation didn't happen often enough, so we start with a drill that makes it happen many times.",
-  "Consistent": "You rated this Consistent, so we start with a game-like drill to test it under more pressure.",
-};
-function optionsFor(c, i) {
+// The reason shown above a drill is written from the drill actually shown: it never promises a level that isn't there.
+function whyFor(rating, o, list) {
+  const want = WANT[rating]; if (!want) return "";
+  const lv = String(o.level || "").toLowerCase(), has = list.some(x => String(x.level || "").toLowerCase() === want);
+  if (rating === "Not enough opportunities") return "The situation didn't happen often enough to judge it, so watch it again in the next game. " +
+    (lv === "simpler" ? "If you want to train it now, this simpler drill makes it happen many times." : "If you want to train it now, this drill works on it.");
+  if (lv === want) return rating === "Inconsistent" ? "You rated this Inconsistent, so this is a simpler drill: fewer players and more repetitions to build the habit."
+    : "You rated this Consistent, so this is a game-like drill to test it under more pressure.";
+  if (!has) return rating === "Inconsistent" ? "You rated this Inconsistent, but the library has no simpler drill for this behaviour yet. This one is game-like: make it easier (more space, fewer opponents) if your players need it."
+    : "You rated this Consistent, but the library has no game-like drill for this behaviour yet. This one is simpler: add pressure (less space, fewer touches) to make it harder.";
+  return "";   // the coach moved to another option himself
+}
+// Every option written for a behaviour, before checking the library (used to explain why none can be shown).
+function allOptionsFor(c, i) {
   let list = OPTS.filter(o => o.card === c.id && o.watch === String(i + 1));
   if (!list.length) {
     const raw = c["training_idea_" + (i + 1)];
@@ -211,36 +219,49 @@ function optionsFor(c, i) {
     const p = parseIdea(raw);
     list = [{ level: "", url: c["drill_url_" + (i + 1)], name: p.name, setup: p.setup, rule: p.rule, ask: p.ask }];
   }
-  const want = WANT[draft.ratings[i]];
+  return list;
+}
+function optionsFor(c, i) {
+  const list = allOptionsFor(c, i).filter(shownOpt), want = WANT[draft.ratings[i]];
   return want ? list.filter(o => o.level.toLowerCase() === want).concat(list.filter(o => o.level.toLowerCase() !== want)) : list.slice();
 }
-const optName = (o, lib) => { const d = drillOf(o.url, lib); return (d && d.name) || o.name || (d ? d.key.replace(/-/g, " ").replace(/^./, x => x.toUpperCase()) : "Suggested activity"); };
+const optName = o => { const d = drillOf(o.url); return (d && d.name) || o.name || (d ? d.key.replace(/-/g, " ").replace(/^./, x => x.toUpperCase()) : "Suggested activity"); };
 function currentOpt(i) {
   const list = optionsFor(card, i); if (!list.length) return null;
   const k = ((draft.alt[i] || 0) % list.length + list.length) % list.length;
   return { o: list[k], k, n: list.length };
 }
-const optText = o => [optName(o, LIB_CACHE), o.setup && "Setup: " + o.setup, o.rule && "Rule: " + o.rule, o.ask && "Ask the players: " + o.ask].filter(Boolean).join("\n");
+const optText = o => [optName(o), o.setup && "Setup: " + o.setup, o.rule && "Rule: " + o.rule, o.ask && "Ask the players: " + o.ask].filter(Boolean).join("\n");
 const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 
+// Not enough opportunities: offer to keep watching it in the next game (the card and the notes stay as they are).
+const neHTML = f => draft.ratings[f] === "Not enough opportunities" && view === "post"
+  ? `<p class="moagain"><a href="#pre/${encodeURIComponent(card.id)}">Watch it again in the next game: back to Pre-Game →</a></p>` : "";
 function renderSugg() {
   const f = draft.focus, box = $("moSugg");
   if (f !== 0 && f !== 1) { box.hidden = true; box.innerHTML = ""; $("moUse").hidden = true; return; }
   const cur = currentOpt(f);
   box.hidden = false;
   if (!cur) {
-    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">There is no suggested activity for this behaviour yet. Write your own priority.</p>`;
-    $("moUse").hidden = true; return;
+    // Honest state: say why there is nothing to show, and let the coach write his own priority.
+    const written = allOptionsFor(card, f).length, why = LIB_STATE === "loading" ? "Checking the library…"
+      : LIB_STATE === "failed" && written ? "We couldn't load the library to check the drills for this behaviour. Check your connection and reload the page."
+      : written ? "None of the drills for this behaviour is published in the library right now."
+      : "There is no suggested activity for this behaviour yet.";
+    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">${esc(why)} Write your own priority in the box.</p>${neHTML(f)}`;
+    $("moUse").hidden = true;
+    if (LIB_STATE === "loading") loadLib().then(() => { if (draft.focus === f) renderSugg(); });
+    return;
   }
-  const { o, k, n } = cur, why = WHY[draft.ratings[f]];
-  const paint = lib => {
+  const { o, k, n } = cur, why = whyFor(draft.ratings[f], o, optionsFor(card, f));
+  const paint = () => {
     const now = currentOpt(f);
     if (draft.focus !== f || !now || now.o !== o) return;   // the coach moved on meanwhile
-    const dr = drillOf(o.url, lib);
+    const dr = drillOf(o.url);
     box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}${n > 1 ? ` · option ${k + 1} of ${n}` : ""}${o.level ? ` · ${esc(o.level)}` : ""}</p>
-    ${why && k === 0 ? `<p class="mowhy">${esc(why)}</p>` : ""}
-    <h4>${esc(optName(o, lib))}</h4>
-    ${dr ? drillHTML(dr, optName(o, lib)) : ""}
+    ${why ? `<p class="mowhy">${esc(why)}</p>` : ""}${neHTML(f)}
+    <h4>${esc(optName(o))}</h4>
+    ${dr ? drillHTML(dr, optName(o)) : ""}
     <dl class="moidea">
       ${o.setup ? `<div><dt>Setup</dt><dd>${esc(cap1(o.setup))}</dd></div>` : ""}
       ${o.rule ? `<div><dt>${dr ? "Rule for this behaviour" : "Rule"}</dt><dd>${esc(cap1(o.rule))}</dd></div>` : ""}
@@ -249,8 +270,7 @@ function renderSugg() {
     ${dr && dr.desc ? `<details class="modesc"><summary>How the drill works</summary><p>${esc(dr.desc)}</p></details>` : ""}
     ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}`;
   };
-  paint(LIB_CACHE);
-  loadLib().then(paint);
+  paint();
   $("moUse").hidden = false;
 }
 
@@ -357,8 +377,8 @@ function printHTML() {
   if (f === 0 || f === 1) {
     tail += `<p class="pl-focus"><b>Training focus</b> Watch ${f + 1}</p>`;
     const cur = currentOpt(f);
-    if (cur) { const p = cur.o, dr = drillOf(p.url, LIB_CACHE);
-      tail += `<section class="pl-sugg"><h3>Suggested training activity: ${esc(optName(p, LIB_CACHE))}</h3>
+    if (cur) { const p = cur.o, dr = drillOf(p.url);
+      tail += `<section class="pl-sugg"><h3>Suggested training activity: ${esc(optName(p))}</h3>
       ${dr ? `<img class="pl-drill" src="${esc(dr.src)}" alt="">` : ""}
       ${p.setup ? `<p><b>Setup</b> ${esc(cap1(p.setup))}</p>` : ""}${p.rule ? `<p><b>Rule</b> ${esc(cap1(p.rule))}</p>` : ""}${p.ask ? `<p><b>Ask the players</b> ${esc(p.ask)}</p>` : ""}</section>`; }
   }
@@ -379,8 +399,8 @@ window.addEventListener("beforeprint", () => { if (card) $("moPrint").innerHTML 
 
 /* ---------- Start ---------- */
 $("crumbs").innerHTML = `<span>Match Observation</span>`;
-Promise.all([load(), loadOpts()]).then(([cards, opts]) => {
-  OPTS = opts; loadLib();
+Promise.all([load(), loadOpts(), loadLib()]).then(([cards, opts]) => {
+  OPTS = opts;
   CARDS = cards;
   if (!CARDS.length) { $("moEmpty").hidden = false; $("moEmpty").textContent = "No observation cards yet."; $("moPick").hidden = true; return; }
   route();

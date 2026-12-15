@@ -9,47 +9,6 @@ let EX = [], cat = "";
 
 if (CFG.club) { $("clubName").textContent = CFG.club; $("footClub").textContent = CFG.club; }
 
-// CSV parser that handles quotes, commas and line breaks inside cells.
-function parseCSV(text) {
-  const rows = []; let row = [], cell = "", i = 0, inQ = false;
-  while (i < text.length) {
-    const ch = text[i];
-    if (inQ) {
-      if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
-      else cell += ch;
-    } else if (ch === '"') inQ = true;
-    else if (ch === ",") { row.push(cell); cell = ""; }
-    else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell); rows.push(row); row = []; cell = "";
-    } else cell += ch;
-    i++;
-  }
-  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
-  return rows;
-}
-
-function toExercises(rows) {
-  const head = rows.shift().map(h => fold(h.trim()));
-  const col = name => head.findIndex(h => h.startsWith(name));
-  const col2 = (a, b) => { const k = col(a); return k >= 0 ? k : col(b); };
-  const c = { name: col2("ejercicio", "exercise"), cat: col2("categoria", "category"), img: col2("imagen", "image"), desc: col2("descripcion", "description"), vid: col("video"), vis: col("visible"),
-    players: col2("jugadores", "players"), age: col2("edad", "age"), obj: col2("objetivo", "objective"),
-    space: col2("espacio", "space"), equip: col2("material", "equipment"), dur: col2("duracion", "duration") };
-  const get = (r, k) => (k >= 0 ? (r[k] || "") : "").trim();
-  return rows.map((r, i) => ({
-    i,
-    name: (r[c.name] || "").trim(),
-    cat: (r[c.cat] || "").trim() || "Other",
-    img: (r[c.img] || "").trim(),
-    desc: (r[c.desc] || "").trim(),
-    vid: (r[c.vid] || "").trim(),
-    players: get(r, c.players), age: get(r, c.age), obj: get(r, c.obj),
-    space: get(r, c.space), equip: get(r, c.equip), dur: get(r, c.dur),
-    visible: c.vis < 0 || fold((r[c.vis] || "yes").trim()) !== "no"
-  })).filter(e => e.name && e.visible);
-}
-
 const imgSrc = e => !e.img ? "" : /^https:\/\//i.test(e.img) ? e.img : encodeURI(e.img);
 
 // Turns a YouTube or Google Drive link into an embeddable player.
@@ -65,17 +24,11 @@ function embed(url) {
 }
 
 /* ---------- Filters: players available, age group, objective ---------- */
-const AGES = [["U7-U8", 7, 8], ["U9-U10", 9, 10], ["U11-U12", 11, 12], ["U13-U14", 13, 14], ["U15-U19", 15, 19]];
+// Ages and player numbers are read by the shared adapter, the same way on every page.
+const AGES = window.FSCSheet.AGES, ageRange = window.FSCSheet.ageRange;
 const F = { players: "", age: "", obj: "" };
 // "10", "8-12", "8+" → smallest number of players the drill needs.
-const minPlayers = s => { const m = String(s).match(/\d+/); return m ? +m[0] : null; };
-// "U9-U12", "U11", "U9+", "All" → [from, to] ages; null when not set.
-function ageRange(s) {
-  s = fold(s); if (!s) return null;
-  if (/all|todas|todos/.test(s)) return [0, 99];
-  const n = (s.match(/\d+/g) || []).map(Number); if (!n.length) return null;
-  return [n[0], /\+/.test(s) ? 99 : n.length > 1 ? n[n.length - 1] : n[0]];
-}
+const minPlayers = s => { const r = window.FSCSheet.playerRange(s); return r ? r[0] : null; };
 const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
 function passes(e) {
   if (F.players) { const p = minPlayers(e.players); if (p === null || p > +F.players) return false; }
@@ -149,7 +102,7 @@ function openLb(e) {
   else if (v) h = `<a class="btn" href="${esc(v.src)}" target="_blank" rel="noopener">Watch video ↗</a>`;
   $("lbVid").innerHTML = h;
   lb.classList.add("open"); lb.scrollTop = 0; document.body.style.overflow = "hidden"; $("lbClose").focus();
-  history.replaceState(null, "", "#" + encodeURIComponent(e.img.replace(/\.[a-z]+$/i, "") || e.i));
+  history.replaceState(null, "", "#" + encodeURIComponent(e.id || e.i));
 }
 function closeLb() {
   lb.classList.remove("open"); $("lbVid").innerHTML = ""; document.body.style.overflow = "";
@@ -163,23 +116,30 @@ $("lbClose").addEventListener("click", closeLb);
 lb.addEventListener("click", ev => { if (ev.target === lb) closeLb(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && lb.classList.contains("open")) closeLb(); });
 
+// The library comes from the shared adapter (sheet.js), so it reads the sheet exactly like the other pages.
 function load() {
-  const url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(CFG.sheetId) +
-    "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(CFG.sheetName || "Ejercicios") + "&t=" + Date.now();
-  fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(text => {
-    if (/^\s*</.test(text)) throw new Error("private");
-    EX = toExercises(parseCSV(text));
-    EX.forEach((e, i) => e.i = i);
+  window.FSCSheet.library().then(L => {
+    EX = L.visible.map((e, i) => Object.assign({}, e, { i }));
     $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(e => e.vid).length;
     renderChips(); renderFilters(); render();
-    const h = decodeURIComponent(location.hash.slice(1));
-    const hit = h && EX.find(e => e.img.replace(/\.[a-z]+$/i, "") === h);
-    if (hit) openLb(hit);
+    openFromHash(L);
   }).catch(() => {
     $("count").textContent = "";
     $("empty").hidden = false;
     $("empty").textContent = "Couldn't load the library. Check your connection and reload the page.";
   });
+}
+// A link to one exercise (library.html#<id>): open it if it's published; never show one that is hidden in the sheet.
+function openFromHash(L) {
+  const h = location.hash.slice(1); if (!h) return;
+  const rec = L.resolve(h), hit = rec && rec.visible && EX.find(e => e.id === rec.id);
+  if (hit) return openLb(hit);
+  const box = document.createElement("p");
+  box.className = "note libnote"; box.setAttribute("role", "status");
+  box.textContent = rec ? "That exercise isn't published in the library right now. Here are the exercises that are."
+    : "We couldn't find that exercise in the library. It may have been renamed or removed.";
+  $("count").before(box);
+  history.replaceState(null, "", location.pathname + location.search);
 }
 load();
 }

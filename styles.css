@@ -141,3 +141,6 @@ details[open]>summary>.caret{transform:rotate(180deg)}
 .drawer a.l2link{padding:4px 18px 4px 30px;font:700 16px Karla,sans-serif;color:#e6e6e6;border-top:1px solid #1f1f1f;min-height:48px}
 .drawer a.l2link:hover{background:#1a1a1a}
 .drawer a.l2link.on{background:var(--red);color:#fff}
+
+/* Library: a link to an exercise that isn't published (or doesn't exist) */
+.libnote{margin:0 0 12px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card));color:var(--ink)}

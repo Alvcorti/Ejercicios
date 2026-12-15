@@ -67,3 +67,57 @@
     },
   };
 }
+
+// Exercise library: one normalised copy shared by the library, the session builder and Match Observation.
+// Every page reads the same columns the same way, sees the same visibility, and resolves references the same way.
+{
+  const fold = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const slug = s => fold(s).replace(/\.[a-z0-9]+$/i, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // A column by the start of its header, in Spanish or English.
+  const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return String(r[k]).trim(); } return ""; };
+  const hasCol = (rows, n) => rows.length && Object.keys(rows[0]).some(h => fold(h).startsWith(n));
+  const AGES = [["U7-U8", 7, 8], ["U9-U10", 9, 10], ["U11-U12", 11, 12], ["U13-U14", 13, 14], ["U15-U19", 15, 19]];
+  // "U9-U12", "U11", "U9+", "All" -> [from, to]; null when not set.
+  const ageRange = s => { s = fold(s); if (!s) return null; if (/all|todas|todos/.test(s)) return [0, 99];
+    const n = (s.match(/\d+/g) || []).map(Number); if (!n.length) return null; return [n[0], /\+/.test(s) ? 99 : n.length > 1 ? n[n.length - 1] : n[0]]; };
+  // "10", "4-12", "12+" -> [min, max] players.
+  const playerRange = s => { const n = (String(s || "").match(/\d+/g) || []).map(Number); if (!n.length) return null; return [n[0], /\+/.test(String(s)) ? Infinity : n[n.length - 1]]; };
+  // Visible unless the cell says No / False / 0. A missing column means everything is visible (older sheets).
+  const visibleCell = v => !/^(no|false|0)$/i.test(fold(v || "yes"));
+  // References used in links and other tabs: "library.html#3v2-build-up", "#3v2-build-up", "3v2-build-up.jpg", "3v2 Build Up" or an ID.
+  const refKey = ref => { ref = String(ref || "").trim(); const h = ref.indexOf("#"); if (h >= 0) ref = ref.slice(h + 1);
+    try { ref = decodeURIComponent(ref); } catch (e) {} ref = ref.split("/").pop(); return slug(ref); };
+  const toRecord = (r, i, idCol) => {
+    const name = pick(r, "ejercicio", "exercise"), img = pick(r, "imagen", "image"), key = slug(String(img).split("/").pop());
+    const obj = pick(r, "objetivo", "objective");
+    const rec = { i, name, cat: pick(r, "categor", "category") || "Other", img, key, desc: pick(r, "descrip"), vid: pick(r, "video", "vídeo"),
+      players: pick(r, "jugadores", "players"), age: pick(r, "edad", "age"), obj, objs: obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean),
+      space: pick(r, "espacio", "space"), equip: pick(r, "material", "equipment"), dur: pick(r, "duracion", "duration"),
+      visible: visibleCell(pick(r, "visible")) };
+    rec.ageRange = ageRange(rec.age); rec.playerRange = playerRange(rec.players);
+    // Stable ID: the ID column when the sheet has one; until then the image name, which is what links already use.
+    rec.id = (idCol && slug(pick(r, "id"))) || key || slug(name);
+    rec.aliases = [...new Set([rec.id, key, slug(name), ...pick(r, "alias").split(/[,;]/).map(slug)].filter(Boolean))];
+    return rec;
+  };
+  window.FSCSheet.AGES = AGES; window.FSCSheet.ageRange = ageRange; window.FSCSheet.playerRange = playerRange;
+  window.FSCSheet.fold = fold; window.FSCSheet.slug = slug; window.FSCSheet.refKey = refKey;
+  // Resolves to { all, visible, resolve(ref), loadedAt }. One request per page, whatever asks for it.
+  window.FSCSheet.library = function () {
+    if (this._library) return this._library;
+    const C = window.CONFIG || {};
+    this._library = this.rows(C.sheetName || "Ejercicios").then(rows => {
+      const idCol = hasCol(rows, "id");
+      const all = rows.map((r, i) => toRecord(r, i, idCol)).filter(e => e.name);
+      const index = new Map();
+      // First come first served: an ID wins over an alias that happens to be the same text.
+      all.forEach(e => { if (!index.has(e.id)) index.set(e.id, e); });
+      all.forEach(e => e.aliases.forEach(a => { if (!index.has(a)) index.set(a, e); }));
+      return { all, visible: all.filter(e => e.visible), loadedAt: new Date(),
+        // The record a reference points to, visible or not (callers decide what to show), or null if there is none.
+        resolve: ref => index.get(refKey(ref)) || null };
+    });
+    this._library.catch(() => { this._library = null; });
+    return this._library;
+  };
+}

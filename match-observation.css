@@ -106,3 +106,6 @@
 }
 .mowhy{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--red) 7%,var(--card));font-size:15px}
 .moalt{margin-top:14px;width:100%;flex:none}
+
+.moagain{margin:0 0 12px}
+.moagain a{font-weight:700;color:light-dark(var(--red2),#ff7a73)}

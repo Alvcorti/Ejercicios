@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content check · Firebirds SC</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles.css?v=5">
+<style>
+  .ccwrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  .ccwrap h1{font:600 32px Oswald,sans-serif;margin:0 0 6px}
+  .ccsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .ccsum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .ccsum b{display:block;font:600 28px Oswald,sans-serif}
+  .ccsec{margin:26px 0}
+  .ccsec h2{font:600 22px Oswald,sans-serif;margin:0 0 8px}
+  .ccok{color:#1f7a3a;font-weight:700}
+  .ccbad{color:var(--red2);font-weight:700}
+  table.cct{width:100%;border-collapse:collapse;font-size:14px;background:var(--card)}
+  .cct th,.cct td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .cct th{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+  .ccnote{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="ccwrap">
+  <h1>Content check</h1>
+  <p class="ccnote">Run this before publishing changes to the sheet. It reads the live sheet and lists what would break or show something hidden. It changes nothing.</p>
+  <div id="ccOut"><p>Checking…</p></div>
+  <section class="ccsec">
+    <h2>Compare with a control file</h2>
+    <p class="ccnote">Choose a control CSV (columns card_id, watch, level, drill_url; rule and ask optional). Rows are matched by card, watch, level and drill, never by row number.</p>
+    <input type="file" id="ccFile" accept=".csv,text/csv">
+    <div id="ccCtl"></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="sheet.js?v=5"></script>
+<script src="match-observation-data.js?v=5"></script>
+<script src="content-check.js?v=1"></script>
+</body>
+</html>

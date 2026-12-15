@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fold = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 if (C.club) { $("clubName").textContent = C.club; $("footClub").textContent = C.club; }
-const AGES = [["U7-U8", 7, 8], ["U9-U10", 9, 10], ["U11-U12", 11, 12], ["U13-U14", 13, 14], ["U15-U19", 15, 19]];
+const AGES = window.FSCSheet.AGES;
 const yes = v => !/^(no|false|0)$/i.test(fold(v || "yes"));
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("fsc-s-" + k)); } catch (e) { return null; } },
@@ -15,26 +15,18 @@ const store = {
 const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return r[k]; } return ""; };
 
 /* ---------- Exercise library ---------- */
-function ageRange(s) {
-  s = fold(s); if (!s) return null;
-  if (/all|todas|todos/.test(s)) return [0, 99];
-  const n = (s.match(/\d+/g) || []).map(Number); if (!n.length) return null;
-  return [n[0], /\+/.test(s) ? 99 : n.length > 1 ? n[n.length - 1] : n[0]];
-}
+const ageRange = window.FSCSheet.ageRange;
 const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
 const STAGE = { "technical": 1, "rondo": 2, "possession game": 3, "position game": 3, "situation game": 4, "finishing": 4, "game": 5 };
 const stage = e => STAGE[fold(e.cat)] || 3;
 const minutes = s => { s = String(s); const m = s.match(/(\d+)\s*x\s*(\d+)/i); if (m) return m[1] * m[2]; const n = s.match(/\d+/); return n ? +n[0] : 0; };
 const imgSrc = e => !e.img ? "" : /^https:\/\//i.test(e.img) ? e.img : encodeURI(e.img);
 let EX = [];
-const loadEx = () => window.FSCSheet.rows(C.sheetName || "Ejercicios").then(rows => {
-  EX = rows.map((r, i) => ({ i, name: pick(r, "ejercicio", "exercise"), cat: pick(r, "categor", "category") || "Other", img: pick(r, "imagen", "image"),
-    desc: pick(r, "descrip"), vid: pick(r, "video", "vídeo"), players: pick(r, "jugadores", "players"), age: pick(r, "edad", "age"),
-    obj: pick(r, "objetivo", "objective"), space: pick(r, "espacio", "space"), equip: pick(r, "material", "equipment"), dur: pick(r, "duracion", "duration"),
-    visible: yes(pick(r, "visible")) })).filter(e => e.name && e.visible);
-  return EX;
-});
-const byName = n => EX.find(e => fold(e.name) === fold(n));
+// The library comes from the shared adapter (sheet.js): same columns, visibility and references as the other pages.
+let LIB = null;
+const loadEx = () => window.FSCSheet.library().then(L => { LIB = L; EX = L.visible; return EX; });
+// A published exercise from a name, image or ID; hidden or unknown references give nothing.
+const byName = n => { const e = LIB && LIB.resolve(n); return e && e.visible ? e : undefined; };
 
 /* ---------- One exercise inside a session ---------- */
 function exHTML(e, n, swap, extra = "", swapOff = "") {
@@ -123,11 +115,10 @@ const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a
 // True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
 const pending = () => (built.length > 0 || !!MISS) && !sameFilters(readForm(), B);
 const filtersText = f => [f.age || "All ages", f.players ? f.players + " players" : "any number of players", f.obj || "any concept", f.n + " exercises"].join(" · ");
-const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ name: x.e.name, kind: x.kind, org: x.org || "" })), form: readForm(), target: TARGET });
+const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "" })), form: readForm(), target: TARGET });
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
-const playerRange = s => { const n = (String(s || "").match(/\d+/g) || []).map(Number); if (!n.length) return null;
-  return [n[0], /\+/.test(String(s)) ? Infinity : n[n.length - 1]]; };
+const playerRange = window.FSCSheet.playerRange;
 const fitsPlayers = (e, b) => { if (!b.players) return true; const r = playerRange(e.players); return !!r && r[0] <= +b.players; };
 const fitsAge = (e, b) => { if (!b.age) return true; const r = ageRange(e.age), a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
 const fitsObj = (e, b) => !b.obj || objectives(e).some(o => fold(o) === fold(b.obj));
@@ -257,7 +248,7 @@ function initForm() {
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
   // Older saved plans only kept names: work out whether each one works on the concept.
   const items = SAVED.items || (SAVED.names || []).map(name => ({ name }));
-  built = items.map(it => { const e = byName(it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean);
+  built = items.map(it => { const e = byName(it.id || it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean);
   setForm(SAVED.form || B);
   showBuilt();
 }

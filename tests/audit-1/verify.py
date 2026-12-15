@@ -62,7 +62,7 @@ with sync_playwright() as p:
         ctx.close()
     # old saved format still loads
     ctx=b.new_context(); pg=ctx.new_page(); route(pg)
-    pg.goto(B+"#week-2"); pg.evaluate("""localStorage.setItem('fsc-s-build', JSON.stringify({age:'U11-U12',players:'12',obj:'',n:3,names:['Rondo 4v2','6v6 Small Sided','4v2 Build Up']}))""")
+    pg.goto(B+"#week-2"); pg.wait_for_timeout(800); pg.evaluate("""localStorage.setItem('fsc-s-build', JSON.stringify({age:'U11-U12',players:'12',obj:'',n:3,names:['Rondo 4v2','6v6 Small Sided','4v2 Build Up']}))""")
     pg.goto(B+"#build"); pg.reload(); pg.wait_for_timeout(800)
     ok("old saved plan still loads, not pending", pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")==['Rondo 4v2','6v6 Small Sided','4v2 Build Up'] and "Filters changed" not in pg.inner_text("#bNote"))
     b.close()
