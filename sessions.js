@@ -49,45 +49,85 @@ function exHTML(e, n, swap, extra = "", swapOff = "") {
 const total = list => { const t = list.reduce((s, e) => s + minutes(e.dur), 0); return t ? ` · about ${t} min` : ""; };
 
 /* ---------- This week's session ---------- */
-const parseDate = s => { s = String(s || "").trim(); let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return new Date(+m[1], m[2] - 1, +m[3]);
-  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? new Date(+m[3], m[1] - 1, +m[2]) : null; };
-const fmtDate = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-let SESS = [];
+// The club week runs Monday to Sunday in the club's time zone (Lombard, Illinois), whatever the coach's own clock says.
+const CLUB_TZ = C.timeZone || "America/Chicago";
+const DAY = 864e5;
+const dayNum = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / DAY);              // calendar day, no time of day
+const ymd = n => new Date(n * DAY).toISOString().slice(0, 10);
+const mondayOf = n => n - ((new Date(n * DAY).getUTCDay() + 6) % 7);
+function clubToday() {
+  const now = window.FSC_NOW ? new Date(window.FSC_NOW) : new Date();          // FSC_NOW: a fixed "now" for tests only
+  const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: CLUB_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now).split("-").map(Number);
+  return dayNum(y, m, d);
+}
+const parseDay = s => { s = String(s || "").trim(); let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return dayNum(+m[1], +m[2], +m[3]);
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? dayNum(+m[3], +m[1], +m[2]) : null; };
+const fmtDay = (n, withYear = true) => new Date(n * DAY).toLocaleDateString("en-US", Object.assign({ month: "short", day: "numeric", timeZone: "UTC" }, withYear ? { year: "numeric" } : {}));
+// "Dec 14–20, 2026", or "Nov 30–Dec 6, 2026" across two months.
+const weekRange = mon => { const a = new Date(mon * DAY), z = new Date((mon + 6) * DAY);
+  return a.getUTCMonth() === z.getUTCMonth() ? `${fmtDay(mon, false)}–${z.getUTCDate()}, ${z.getUTCFullYear()}` : `${fmtDay(mon, false)}–${fmtDay(mon + 6)}`; };
+// Status column (optional): only published sessions reach coaches. Older rows without it count as published.
+const statusOf = v => { v = fold(v); return /draft|borrador/.test(v) ? "draft" : /example|ejemplo/.test(v) ? "example" : "published"; };
+let SESS = [], SESS_ERR = false;
 const loadSess = () => window.FSCSheet.rows("Sesiones").then(rows => {
-  SESS = rows.map(r => ({ age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), date: parseDate(pick(r, "fecha", "date", "start")),
-    title: pick(r, "titulo", "title"), obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
-    ex: [1, 2, 3, 4, 5].map(i => pick(r, "ejercicio " + i, "exercise " + i)).filter(Boolean), visible: yes(pick(r, "visible")) }))
-    .filter(s => s.visible && s.date && s.ex.length);
-}).catch(() => { SESS = []; });
+  SESS_ERR = false;
+  SESS = rows.map(r => { const day = parseDay(pick(r, "fecha", "date", "start"));
+    return { age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), day, mon: day == null ? null : mondayOf(day),
+      title: pick(r, "titulo", "title"), obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
+      ex: [1, 2, 3, 4, 5].map(i => pick(r, "ejercicio " + i, "exercise " + i)).filter(Boolean),
+      visible: yes(pick(r, "visible")), status: statusOf(pick(r, "estado", "status")) }; })
+    .filter(s => s.visible && s.status === "published" && s.day != null && s.ex.length);
+}).catch(() => { SESS = []; SESS_ERR = true; });
+// Published sessions for an age up to the current club week, newest first (future weeks stay hidden).
 function weeksFor(age) {
-  const today = new Date(); today.setHours(23, 59, 59);
-  return SESS.filter(s => fold(s.age) === fold(age) && s.date <= today).sort((a, b) => b.date - a.date);
+  const thisMon = mondayOf(clubToday());
+  return SESS.filter(s => fold(s.age) === fold(age) && s.mon <= thisMon).sort((a, b) => b.day - a.day);
 }
-// The plan shown for an age and a week, used both on screen and for printing.
-function weekPlan(ai, k) {
-  const age = AGES[ai][0], list = weeksFor(age);
-  if (!list.length) return { age, list, s: null };
-  k = Math.min(Math.max(+k || 0, 0), list.length - 1);
-  const s = list[k], ex = s.ex.map(n => byName(n) || { name: n, missing: true }), found = ex.filter(e => !e.missing);
-  return { age, list, k, s, ex, found, print: { kicker: `${age} · Week ${s.week || ""} · ${fmtDate(s.date)}`, title: s.title || "Session", notes: s.notes, ex: found,
-    meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
+// The plan shown for an age and a chosen session (by its date), used both on screen and for printing.
+function weekPlan(ai, key) {
+  const age = AGES[ai][0], list = weeksFor(age), thisMon = mondayOf(clubToday());
+  const current = list.find(s => s.mon === thisMon) || null;
+  if (!list.length) return { age, list, s: null, current, thisMon };
+  const s = list.find(x => ymd(x.day) === key) || current || list[0];
+  const ex = s.ex.map(n => byName(n) || { name: n, missing: true }), found = ex.filter(e => !e.missing), missing = ex.filter(e => e.missing);
+  const isCurrent = s.mon === thisMon, label = isCurrent ? `This week · ${weekRange(s.mon)}` : `Week of ${weekRange(s.mon)}`;
+  const warn = missing.length ? `Incomplete plan: ${missing.length} of ${ex.length} exercises aren't available in the library right now (${missing.map(e => e.name).join(", ")}).` : "";
+  return { age, list, s, ex, found, missing, current, isCurrent, thisMon, label, warn,
+    print: { kicker: `${age} · ${s.week ? "Week " + s.week + " · " : ""}${weekRange(s.mon)}${missing.length ? " · INCOMPLETE" : ""}`, title: s.title || "Session",
+      notes: [warn, s.notes].filter(Boolean).join("\n\n"), ex: found,
+      meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}${missing.length ? ` of ${ex.length}` : ""}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
 }
-function renderWeek(ai, k) {
-  const W = weekPlan(ai, k), age = W.age, list = W.list;
+function renderWeek(ai, key) {
+  const W = weekPlan(ai, key), age = W.age, list = W.list;
   $("weekTitle").textContent = `${age} · This week's session`;
-  $("weekPick").innerHTML = list.map((s, j) => `<option value="${j}">${j === 0 ? "This week" : "Week " + esc(s.week || "")} · ${fmtDate(s.date)}</option>`).join("");
+  $("weekPick").innerHTML = list.map(s => `<option value="${ymd(s.day)}">${s.mon === W.thisMon ? "This week" : "Week " + esc(s.week || "")} · ${weekRange(s.mon)}</option>`).join("");
   $("weekPick").parentElement.hidden = $("weekPrint").hidden = !list.length;
+  // A network failure is not the same as "no session": say which one it is.
+  if (SESS_ERR) { $("weekBody").innerHTML = `<div class="smiss"><h3>Couldn't load the weekly sessions</h3><p>Check your connection and try again. This doesn't mean there is no session for ${esc(age)}.</p><div class="sfix"><button type="button" class="btn ghost" id="weekRetry">Try again</button></div></div>`; return; }
   if (!list.length) { $("weekBody").innerHTML = `<p class="note">There is no session published for ${esc(age)} yet.</p>`; return; }
-  $("weekPick").value = W.k;
   const s = W.s, ex = W.ex;
-  $("weekBody").innerHTML = `<div class="shead">
-      <span class="modnum">${esc(age)} · Week ${esc(s.week || "")} · ${fmtDate(s.date)}</span>
+  $("weekPick").value = ymd(s.day);
+  // The latest published session is not passed off as this week's.
+  const head = W.isCurrent ? "" : W.current ? `<p class="note">You are looking at an earlier week. <a href="#week-${ai}">Go to this week's session →</a></p>`
+    : `<p class="note warn"><b>There is no session for this week (${weekRange(W.thisMon)}) yet.</b> Below is the latest published session, from the week of ${weekRange(s.mon)}.</p>`;
+  $("weekBody").innerHTML = head + `<div class="shead">
+      <span class="modnum">${esc(age)} · ${esc(W.isCurrent ? "This week" : W.current ? "Earlier week" : "Latest published")}${s.week ? " · Week " + esc(s.week) : ""} · ${weekRange(s.mon)}</span>
       <h3 class="stitle">${esc(s.title || "Session")}</h3>
-      <p class="smeta">${s.obj ? `<b>Objective:</b> ${esc(s.obj)}` : ""}${esc(total(ex.filter(e => !e.missing)))}</p>
+      <p class="smeta">${s.obj ? `<b>Objective:</b> ${esc(s.obj)}` : ""}${esc(total(W.found))}</p>
       ${s.notes ? `<p class="snotes">${esc(s.notes)}</p>` : ""}
-    </div>` + ex.map((e, j) => e.missing ? `<p class="note">Exercise ${j + 1}: "${esc(e.name)}" is not in the library. Check the name in the Sesiones tab.</p>` : exHTML(e, j + 1, false)).join("");
+    </div>` + (W.warn ? `<p class="note warn"><b>${esc(W.warn)}</b> The rest of the plan is below; check with your director before running it.</p>` : "")
+    + ex.map((e, j) => e.missing ? `<p class="note">Exercise ${j + 1}: "${esc(e.name)}" isn't available in the library right now.</p>` : exHTML(e, j + 1, false)).join("");
 }
-$("weekPick").addEventListener("change", () => { clearSheet(); renderWeek(curAge(), $("weekPick").value); });
+$("weekPick").addEventListener("change", () => {
+  clearSheet();
+  try { history.replaceState(null, "", "#week-" + curAge() + "/" + $("weekPick").value); } catch (e) {}   // the link keeps the week
+  renderWeek(curAge(), $("weekPick").value);
+});
+$("weekBody").addEventListener("click", e => {
+  if (!e.target.closest("#weekRetry")) return;
+  $("weekBody").innerHTML = `<p class="note">Loading…</p>`;
+  window.FSCSheet.rows && loadSess().then(() => renderWeek(curAge(), curWeekKey()));
+});
 $("weekPrint").addEventListener("click", () => printSession());
 // The browser's own print (Cmd/Ctrl+P) uses the same source as the buttons: whatever this view shows now.
 window.addEventListener("beforeprint", () => fillSheet());
@@ -311,7 +351,7 @@ function printHTML(p) {
 function currentPrint() {
   if (isBuildRoute()) return { plan: buildPrint(), empty: pending() ? "The filters changed. Build the session again before printing it." : "Build a session first, then print it." };
   if (!$("weekView").hidden && SESS_READY) {
-    const W = weekPlan(curAge(), $("weekPick").value);
+    const W = weekPlan(curAge(), curWeekKey());
     return { plan: W.s ? W.print : null, empty: `There is no session published for ${W.age} yet.` };
   }
   return { plan: null, empty: "There is no session to print on this page." };
@@ -333,7 +373,9 @@ function printSession() {
 }
 
 /* ---------- Routing: #week-<age index> or #build ---------- */
-const curAge = () => { const m = location.hash.match(/^#week-(\d)/); return m ? Math.min(+m[1], AGES.length - 1) : 2; };
+// #week-<age index>[/<session date>]; #week alone opens the age group the coach used last.
+const curAge = () => { const m = location.hash.match(/^#week-(\d)/); const r = +(store.get("age") ?? 2); return m ? Math.min(+m[1], AGES.length - 1) : Math.min(Math.max(r, 0), AGES.length - 1); };
+const curWeekKey = () => (location.hash.match(/^#week-\d\/(\d{4}-\d{2}-\d{2})/) || [])[1] || "";
 const isBuildRoute = () => location.hash === "#build";
 let SESS_READY = false;
 function route() {
@@ -342,7 +384,8 @@ function route() {
   $("weekView").hidden = isBuild; $("buildView").hidden = !isBuild;
   $("crumbs").innerHTML = isBuild ? `<span>Sessions</span><b>›</b><strong>Build my session</strong>`
     : `<span>Sessions</span><b>›</b><span>This week's session</span><b>›</b><strong>${AGES[curAge()][0]}</strong>`;
-  if (!isBuild) renderWeek(curAge(), 0);
+  if (!isBuild && !/^#week-\d/.test(location.hash)) { try { history.replaceState(null, "", "#week-" + curAge()); } catch (e) {} }
+  if (!isBuild) { store.set("age", curAge()); renderWeek(curAge(), curWeekKey()); }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);

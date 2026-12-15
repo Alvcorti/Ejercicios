@@ -16,8 +16,8 @@
 .home .club{font:600 16px Oswald,sans-serif;letter-spacing:2px;color:#ff5a52;margin:22px 0 6px}
 .home h1{font-size:clamp(40px,7vw,76px);line-height:1;margin:0 0 14px;letter-spacing:.5px}
 .home .lede{color:#cfcfcf;font-size:18px;max-width:52ch;margin:0 auto 36px}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;max-width:1280px;text-align:left}
-@media(max-width:1100px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;width:100%;max-width:1380px;text-align:left}
+@media(max-width:1250px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.doors>:last-child:nth-child(odd){grid-column:1/-1}}
 .door{background:#161617;border:1px solid #2c2c2e;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .door:hover{border-color:var(--red);transform:translateY(-2px)}
 .door .ico{width:52px;height:52px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center}
@@ -30,7 +30,7 @@
 .mdoor{cursor:default}
 .mdoor:hover{transform:none}
 .temp{margin-top:28px;color:#8a8a8a;font-size:13px}
-@media(max-width:700px){.doors{grid-template-columns:1fr}}
+@media(max-width:700px){.doors{grid-template-columns:1fr}.doors>:last-child:nth-child(odd){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
 </style>
 </head>
@@ -57,10 +57,19 @@
       <h2>Methodology</h2>
       <p>How Firebirds teams play and how we train them, from U7 to U19.</p>
       <div class="quick">
-        <a href="methodology.html#guide-0">Session Guide</a>
-        <a href="methodology.html#model-0">Game Model</a>
-        <a href="methodology.html#system-2">System of Play</a>
-        <a href="methodology.html#curriculum-0">Curriculum</a>
+        <a href="methodology.html#guide">Session Guide</a>
+        <a href="methodology.html#model">Game Model</a>
+        <a href="methodology.html#system">System of Play</a>
+        <a href="methodology.html#curriculum">Curriculum</a>
+      </div>
+    </div>
+    <div class="door mdoor">
+      <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+      <h2>Sessions</h2>
+      <p>The club's session for this week, or build your own from the library.</p>
+      <div class="quick">
+        <a href="sessions.html#week">This week's session</a>
+        <a href="sessions.html#build">Build my session</a>
       </div>
     </div>
     <a class="door" href="learning.html">
@@ -82,7 +91,7 @@
 <script src="config.js"></script>
 <script src="learning-data.js"></script>
 <script src="sheet.js?v=5"></script>
-<script src="menu.js?v=5"></script>
+<script src="menu.js?v=6"></script>
 <script>
 { const C = window.CONFIG || {}; if (C.club) { document.getElementById("clubName").textContent = C.club; document.getElementById("clubLine").textContent = C.club.toUpperCase(); } }
 </script>

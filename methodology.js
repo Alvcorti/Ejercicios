@@ -25,7 +25,7 @@ function ageChips(el, cur, onPick) {
 }
 function renderGuide() {
   const c = M.curriculum[age];
-  ageChips($("ageChips"), age, i => { age = i; week = 0; remember("age", i); renderGuide(); setHash("guide", i); });
+  ageChips($("ageChips"), age, i => { age = i; week = 0; remember("age", i); renderGuide(); setHash("guide", i, 0); });
   $("ageBar").innerHTML = `<div><div class="themes">${themes(c)}</div><div class="sub">${esc(c.age)} · ${esc(c.stage)} curriculum · 12-week season</div></div><div>${splitBar(c)}</div>`;
   $("weekChips").innerHTML = c.weeks.map((w, i) => `<button type="button" aria-pressed="${i === week}" data-i="${i}" aria-label="Week ${esc(w.w)}">${esc(w.w)}</button>`).join("");
   const w = c.weeks[week];
@@ -40,7 +40,8 @@ function renderGuide() {
   $("ageOutcomes").innerHTML = (c.outcomesNote ? `<p class="note">${esc(c.outcomesNote)}</p>` : "") +
     c.outcomes.map(g => (g.h ? `<div class="ghead">${esc(g.h)}</div>` : "") + `<ul class="checks">${g.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("");
 }
-$("weekChips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { week = +b.dataset.i; renderGuide(); } });
+// The link keeps the age group and the week, so it can be shared and survives a reload.
+$("weekChips").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { week = +b.dataset.i; renderGuide(); setHash("guide", age, week); } });
 
 /* ---------------- Game model ---------------- */
 const G = M.gameModel;
@@ -204,16 +205,19 @@ function renderCur(i) {
 const VIEWS = { guide: "Session Guide", model: "Game Model", system: "System of Play", curriculum: "Curriculum" };
 const AGES = M.curriculum.map(c => c.age);
 const SUBS = { guide: AGES, model: G.phases.map(p => p.name), system: M.sop.map(s => s.fmt), curriculum: AGES };
-function setHash(view, i) { try { history.replaceState(null, "", "#" + view + "-" + i); } catch (e) {} crumbs(view, i); }
+// #guide-<age>-w<week> (week from 1), #model-<phase>, #system-<format>, #curriculum-<age>
+function setHash(view, i, w) { try { history.replaceState(null, "", "#" + view + "-" + i + (view === "guide" ? "-w" + ((w || 0) + 1) : "")); } catch (e) {} crumbs(view, i); }
 function crumbs(view, i) {
-  $("crumbs").innerHTML = `<span>Methodology</span><b>›</b><span>${esc(VIEWS[view])}</span><b>›</b><strong>${esc(SUBS[view][i] || "")}</strong>`;
+  const wk = view === "guide" ? `<b>›</b><strong>Week ${esc(M.curriculum[i].weeks[week].w)}</strong>` : "";
+  $("crumbs").innerHTML = `<span>Methodology</span><b>›</b><span>${esc(VIEWS[view])}</span><b>›</b>${wk ? `<span>${esc(SUBS[view][i] || "")}</span>${wk}` : `<strong>${esc(SUBS[view][i] || "")}</strong>`}`;
 }
 function route(scroll) {
-  const m = (location.hash || "").slice(1).match(/^(guide|model|system|curriculum)(?:-(\d+))?$/);
+  const m = (location.hash || "").slice(1).match(/^(guide|model|system|curriculum)(?:-(\d+))?(?:-w(\d+))?$/);
   const view = m ? m[1] : "guide";
   const max = SUBS[view].length - 1;
   let i = m && m[2] != null ? Math.min(+m[2], max) : null;
-  if (view === "guide") { if (i == null) i = age; age = i; week = 0; remember("age", i); renderGuide(); }
+  if (view === "guide") { if (i == null) i = age; age = i; remember("age", i);
+    week = m && m[3] ? Math.min(Math.max(+m[3] - 1, 0), M.curriculum[i].weeks.length - 1) : 0; renderGuide(); }
   if (view === "model") { if (i == null) i = phase; phase = i; sub = 0; renderCycle(); renderFlow(); }
   if (view === "system") { if (i == null) i = fmt; fmt = i; mom = "shape"; selNum = null; remember("fmt", i); renderSop(true); }
   if (view === "curriculum") { if (i == null) i = curI; renderCur(i); }

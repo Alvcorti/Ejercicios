@@ -45,7 +45,8 @@
 
   const mark = () => drawer.querySelectorAll("[data-route]").forEach(a => {
     const on = a.dataset.obs ? onObs && (current() || "pre").split("/")[0] === a.dataset.route
-      : (a.dataset.learn ? onLearn : a.dataset.sess ? onSess : onMethod) && a.dataset.route === current();
+      // a week (sessions "#week-2/2026-12-07", methodology "#guide-2-w3") still marks its age group
+      : (a.dataset.learn ? onLearn : a.dataset.sess ? onSess : onMethod) && a.dataset.route === (a.dataset.learn ? current() : current().replace(/\/.*$/, "").replace(/-w\d+$/, ""));
     a.classList.toggle("on", on);
     if (on) for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   });
