@@ -70,17 +70,23 @@ function weeksFor(age) {
   const today = new Date(); today.setHours(23, 59, 59);
   return SESS.filter(s => fold(s.age) === fold(age) && s.date <= today).sort((a, b) => b.date - a.date);
 }
-function renderWeek(ai, k) {
+// The plan shown for an age and a week, used both on screen and for printing.
+function weekPlan(ai, k) {
   const age = AGES[ai][0], list = weeksFor(age);
+  if (!list.length) return { age, list, s: null };
+  k = Math.min(Math.max(+k || 0, 0), list.length - 1);
+  const s = list[k], ex = s.ex.map(n => byName(n) || { name: n, missing: true }), found = ex.filter(e => !e.missing);
+  return { age, list, k, s, ex, found, print: { kicker: `${age} · Week ${s.week || ""} · ${fmtDate(s.date)}`, title: s.title || "Session", notes: s.notes, ex: found,
+    meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
+}
+function renderWeek(ai, k) {
+  const W = weekPlan(ai, k), age = W.age, list = W.list;
   $("weekTitle").textContent = `${age} · This week's session`;
   $("weekPick").innerHTML = list.map((s, j) => `<option value="${j}">${j === 0 ? "This week" : "Week " + esc(s.week || "")} · ${fmtDate(s.date)}</option>`).join("");
   $("weekPick").parentElement.hidden = $("weekPrint").hidden = !list.length;
   if (!list.length) { $("weekBody").innerHTML = `<p class="note">There is no session published for ${esc(age)} yet.</p>`; return; }
-  k = Math.min(+k || 0, list.length - 1); $("weekPick").value = k;
-  const s = list[k], ex = s.ex.map(n => byName(n) || { name: n, missing: true });
-  const found = ex.filter(e => !e.missing);
-  PRINT = { kicker: `${age} · Week ${s.week || ""} · ${fmtDate(s.date)}`, title: s.title || "Session", notes: s.notes, ex: found,
-    meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") };
+  $("weekPick").value = W.k;
+  const s = W.s, ex = W.ex;
   $("weekBody").innerHTML = `<div class="shead">
       <span class="modnum">${esc(age)} · Week ${esc(s.week || "")} · ${fmtDate(s.date)}</span>
       <h3 class="stitle">${esc(s.title || "Session")}</h3>
@@ -88,14 +94,33 @@ function renderWeek(ai, k) {
       ${s.notes ? `<p class="snotes">${esc(s.notes)}</p>` : ""}
     </div>` + ex.map((e, j) => e.missing ? `<p class="note">Exercise ${j + 1}: "${esc(e.name)}" is not in the library. Check the name in the Sesiones tab.</p>` : exHTML(e, j + 1, false)).join("");
 }
-$("weekPick").addEventListener("change", () => renderWeek(curAge(), $("weekPick").value));
+$("weekPick").addEventListener("change", () => { clearSheet(); renderWeek(curAge(), $("weekPick").value); });
 $("weekPrint").addEventListener("click", () => printSession());
-// Also when the coach prints with the browser (Cmd/Ctrl+P) instead of the button.
-window.addEventListener("beforeprint", () => { if (PRINT) $("printSheet").innerHTML = printHTML(PRINT); });
+// The browser's own print (Cmd/Ctrl+P) uses the same source as the buttons: whatever this view shows now.
+window.addEventListener("beforeprint", () => fillSheet());
+window.addEventListener("afterprint", () => clearSheet());
 
 /* ---------- Build my session ---------- */
 const PLAN = { 2: [3, 5], 3: [2, 3, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5] };
-let B = store.get("build") || { age: "", players: "", obj: "", n: 3 }, built = [];
+// B: the filters the plan on screen was built with. The form can differ until the coach builds again.
+const SAVED = store.get("build") || {};
+const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
+let B = asFilters(SAVED.applied || SAVED), built = [];
+// The only place that reads the four values of the form.
+function readForm() {
+  const on = $("bN").querySelector('[aria-checked="true"]');
+  return asFilters({ age: $("bAge").value, players: $("bPlayers").value, obj: $("bObj").value, n: on ? on.dataset.n : B.n });
+}
+function setForm(f) {
+  f = asFilters(f);
+  $("bAge").value = f.age; $("bPlayers").value = f.players; $("bObj").value = f.obj;
+  $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.n === f.n));
+}
+const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a[k]) === String(b[k]));
+// True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
+const pending = () => built.length > 0 && !sameFilters(readForm(), B);
+const filtersText = f => [f.age || "All ages", f.players ? f.players + " players" : "any number of players", f.obj || "any concept", f.n + " exercises"].join(" · ");
+const saveBuild = () => store.set("build", { applied: B, names: built.map(e => e.name), form: readForm() });
 const fits = (e, b, withObj) => {
   if (b.players) { const p = minPlayers(e.players); if (p === null || p > +b.players) return false; }
   if (b.age) { const r = ageRange(e.age), a = AGES.find(x => x[0] === b.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
@@ -112,22 +137,37 @@ function choose(target, used, b) {
   return exact(main) || (target <= 2 && exact(rest)) || near(main) || near(rest) || null;
 }
 function build() {
+  B = readForm();
   const used = [];
   for (const t of PLAN[B.n]) { const e = choose(t, used, B); if (e) used.push(e); }
   built = used.sort((a, b) => stage(a) - stage(b));
   showBuilt();
 }
 function showBuilt() {
-  const strict = built.filter(e => fits(e, B, true)).length;
-  $("bBar").hidden = !built.length;
-  $("bNote").innerHTML = !built.length ? "" : `${built.length} exercises${esc(total(built))}.` +
-    (B.obj && strict < built.length ? ` ${strict} of them work on <b>${esc(B.obj)}</b>; the others are a warm-up or a related exercise.` : "");
   $("bBody").innerHTML = built.length ? built.map((e, j) => exHTML(e, j + 1, true)).join("")
     : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`;
-  store.set("build", Object.assign({}, B, { names: built.map(e => e.name) }));
-  PRINT = built.length ? { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
+  clearSheet();
+  refreshBuild();
+}
+// Note, buttons and saved state follow whether the plan on screen still matches the form.
+function refreshBuild() {
+  const stale = pending(), strict = built.filter(e => fits(e, B, true)).length;
+  $("bBar").hidden = !built.length;
+  $("bNote").innerHTML = !built.length ? "" : stale
+    ? `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`
+    : `${built.length} exercises${esc(total(built))}.` + (B.obj && strict < built.length ? ` ${strict} of them work on <b>${esc(B.obj)}</b>; the others are a warm-up or a related exercise.` : "");
+  $("bNote").classList.toggle("warn", stale);
+  $("bBody").classList.toggle("stale", stale);
+  $("bPrint").disabled = stale || !built.length;
+  $("bBody").querySelectorAll("[data-swap]").forEach(b => { b.disabled = stale; });
+  saveBuild();
+}
+// The plan the builder can print: only one that matches the filters on screen.
+function buildPrint() {
+  if (!built.length || pending()) return null;
+  return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
     title: B.obj ? B.obj + " session" : "Training session", notes: "", ex: built,
-    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)}</span>`, `<span><b>Exercises</b> ${built.length}</span>`, total(built) && `<span><b>Total</b> ${esc(total(built).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } : null;
+    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)}</span>`, `<span><b>Exercises</b> ${built.length}</span>`, total(built) && `<span><b>Total</b> ${esc(total(built).replace(" · about ", ""))}</span>`].filter(Boolean).join("") };
 }
 function initForm() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
@@ -136,21 +176,24 @@ function initForm() {
   const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
   $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
   $("bN").innerHTML = [2, 3, 4, 5].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${n === +B.n}">${n}</button>`).join("");
-  $("bAge").value = B.age; $("bPlayers").value = B.players; $("bObj").value = B.obj;
-  if (B.names) { built = B.names.map(byName).filter(Boolean); if (built.length) showBuilt(); }
+  // Restore the last plan with the filters it was built with, and the form as the coach left it.
+  built = (SAVED.names || []).map(byName).filter(Boolean);
+  setForm(SAVED.form || B);
+  showBuilt();
 }
-$("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; B.n = +b.dataset.n; $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); });
-$("bForm").addEventListener("submit", e => { e.preventDefault(); B.age = $("bAge").value; B.players = $("bPlayers").value; B.obj = $("bObj").value; build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
-$("bAgain").addEventListener("click", build);
+// Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
+$("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); refreshBuild(); });
+$("bForm").addEventListener("change", refreshBuild);
+$("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
 $("bPrint").addEventListener("click", () => printSession());
 $("bBody").addEventListener("click", e => {
-  const b = e.target.closest("[data-swap]"); if (!b) return;
+  const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
   const k = +b.dataset.swap, old = built[k], next = choose(stage(old), built, B);
   if (next) { built[k] = next; built.sort((a, b) => stage(a) - stage(b)); showBuilt(); }
 });
 
 /* ---------- Printable session plan: a clean page layout, one block per exercise that never splits ---------- */
-let PRINT = null; // { kicker, title, meta, notes, ex }
 // Splits a description into its explanation and its "Coaching Points:" list.
 function splitDesc(d) {
   const m = String(d || "").split(/\n?\s*coaching points\s*:?\s*\n?/i);
@@ -182,9 +225,26 @@ function printHTML(p) {
     </li>`).join("")}</ol>
     <footer class="pfoot">${club} · Coaching Platform</footer>`;
 }
+// What this view would print now, worked out from the route and the plan on screen (never kept between views).
+function currentPrint() {
+  if (isBuildRoute()) return { plan: buildPrint(), empty: pending() ? "The filters changed. Build the session again before printing it." : "Build a session first, then print it." };
+  if (!$("weekView").hidden && SESS_READY) {
+    const W = weekPlan(curAge(), $("weekPick").value);
+    return { plan: W.s ? W.print : null, empty: `There is no session published for ${W.age} yet.` };
+  }
+  return { plan: null, empty: "There is no session to print on this page." };
+}
+function clearSheet() { $("printSheet").innerHTML = ""; }
+// Fills the print sheet from the current view; if there is nothing to print, the sheet says so instead of printing an old plan.
+function fillSheet() {
+  const { plan, empty } = currentPrint();
+  $("printSheet").innerHTML = plan ? printHTML(plan) : `<p class="pempty">${esc(empty)}</p>`;
+  return plan;
+}
 function printSession() {
-  if (!PRINT) return;
-  const box = $("printSheet"); box.innerHTML = printHTML(PRINT);
+  const plan = fillSheet();
+  if (!plan) return;
+  const box = $("printSheet");
   const imgs = [...box.querySelectorAll("img")].filter(i => !i.complete);
   // Wait for the diagrams to load so none is missing from the PDF.
   Promise.race([Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 4000))]).then(() => window.print());
@@ -192,8 +252,11 @@ function printSession() {
 
 /* ---------- Routing: #week-<age index> or #build ---------- */
 const curAge = () => { const m = location.hash.match(/^#week-(\d)/); return m ? Math.min(+m[1], AGES.length - 1) : 2; };
+const isBuildRoute = () => location.hash === "#build";
+let SESS_READY = false;
 function route() {
-  const isBuild = location.hash === "#build";
+  clearSheet();
+  const isBuild = isBuildRoute();
   $("weekView").hidden = isBuild; $("buildView").hidden = !isBuild;
   $("crumbs").innerHTML = isBuild ? `<span>Sessions</span><b>›</b><strong>Build my session</strong>`
     : `<span>Sessions</span><b>›</b><span>This week's session</span><b>›</b><strong>${AGES[curAge()][0]}</strong>`;
@@ -202,7 +265,8 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 $("crumbs").innerHTML = `<span>Sessions</span>`;
-Promise.all([loadEx(), loadSess()]).then(() => { initForm(); route(); }).catch(() => {
+Promise.all([loadEx(), loadSess()]).then(() => { SESS_READY = true; initForm(); route(); }).catch(() => {
+  clearSheet();
   $("sEmpty").hidden = false; $("sEmpty").textContent = "Couldn't load the sessions. Check your connection and reload the page.";
 });
 }

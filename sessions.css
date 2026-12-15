@@ -33,6 +33,7 @@
 @media print{
   body>*:not(.psheet){display:none!important}
   body{background:#fff!important;color:#111!important;margin:0}
+  .pempty{font:600 14pt/1.4 Karla,Arial,sans-serif;margin:40px 0}
   .psheet{display:block;font:10pt/1.4 Karla,Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .phead{display:flex;align-items:center;gap:10px;border-bottom:3px solid #e10600;padding-bottom:6px;margin-bottom:10px}
   .plogo{width:34px;height:34px;object-fit:contain}
@@ -61,3 +62,8 @@
   .ptext{white-space:pre-wrap;font-size:9pt;line-height:1.38;margin:7px 0 0}
   .pfoot{margin-top:6px;font-size:8pt;color:#888;text-align:right}
 }
+
+/* Builder: the plan on screen no longer matches the filters */
+.note.warn{color:var(--ink);background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:4px solid var(--red);padding:8px 12px;border-radius:8px}
+#bBody.stale{opacity:.55}
+.sbar .btn:disabled,.sxswap:disabled{opacity:.45;cursor:not-allowed}
