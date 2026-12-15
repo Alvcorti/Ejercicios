@@ -100,6 +100,10 @@
     rec.aliases = [...new Set([rec.id, key, slug(name), ...pick(r, "alias").split(/[,;]/).map(slug)].filter(Boolean))];
     return rec;
   };
+  // A playable video link (YouTube, Google Drive, a video file), not a web page.
+  const isVideo = u => { u = String(u || "").trim(); return /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)[\w-]{11}/i.test(u)
+    || /drive\.google\.com\/(?:file\/d\/|open\?id=)[\w-]+/i.test(u) || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u); };
+  window.FSCSheet.isVideo = isVideo;
   window.FSCSheet.AGES = AGES; window.FSCSheet.ageRange = ageRange; window.FSCSheet.playerRange = playerRange;
   window.FSCSheet.fold = fold; window.FSCSheet.slug = slug; window.FSCSheet.refKey = refKey;
   // Resolves to { all, visible, resolve(ref), loadedAt }. One request per page, whatever asks for it.

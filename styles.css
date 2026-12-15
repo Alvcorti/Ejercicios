@@ -144,3 +144,9 @@ details[open]>summary>.caret{transform:rotate(180deg)}
 
 /* Library: a link to an exercise that isn't published (or doesn't exist) */
 .libnote{margin:0 0 12px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card));color:var(--ink)}
+
+/* Library: "With video" filter */
+.fchk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);font:600 14px Karla,sans-serif;cursor:pointer;align-self:end}
+.fchk input{width:18px;height:18px;accent-color:var(--red)}
+.fchk small{color:var(--muted);font-weight:500}
+#lbImg:focus-visible{outline:3px solid var(--red);outline-offset:3px}

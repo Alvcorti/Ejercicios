@@ -31,7 +31,9 @@ const byName = n => { const e = LIB && LIB.resolve(n); return e && e.visible ? e
 /* ---------- One exercise inside a session ---------- */
 function exHTML(e, n, swap, extra = "", swapOff = "") {
   const facts = [["Players", e.players], ["Space", e.space], ["Duration", e.dur], ["Equipment", e.equip], ["Objective", e.obj]].filter(f => f[1]);
-  const vid = /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid)}" target="_blank" rel="noopener">▶ Watch the video ↗</a>` : "";
+  // Only a real video is called a video; a web page is offered as a related page.
+  const vid = window.FSCSheet.isVideo(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">▶ Watch the video ↗</a>`
+    : /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   return `<article class="sx">
     <div class="sxn">${n}</div>
     <div class="sxpic">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="${esc(e.name)}" loading="lazy" data-zoom title="Tap to enlarge">` : ""}</div>

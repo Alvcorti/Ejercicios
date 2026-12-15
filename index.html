@@ -23,6 +23,7 @@
 .door .ico{width:52px;height:52px;border-radius:14px;background:var(--red);display:flex;align-items:center;justify-content:center}
 .door h2{font-size:28px;margin:0}
 .door p{color:#bdbdbd;margin:0}
+.door .cnt{color:#ff8a84;font:600 14px Karla,sans-serif}
 .door .go{margin-top:auto;font-weight:700;color:#ff5a52}
 .quick{display:flex;flex-wrap:wrap;gap:8px}
 .quick a{color:#fff;text-decoration:none;font:600 14px Karla,sans-serif;border:1px solid #3a3a3a;border-radius:100px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
@@ -49,7 +50,8 @@
     <a class="door" href="library.html">
       <span class="ico" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg></span>
       <h2>Exercise Library</h2>
-      <p>Diagrams, explanations and videos for every exercise. Search, filter by type and download for your session plan.</p>
+      <p>Ready-to-use exercises with diagrams and explanations, and a video for some of them. Search, filter and download for your session plan.</p>
+      <p class="cnt" id="homeCounts"></p>
       <span class="go">Open the library →</span>
     </a>
     <div class="door mdoor">
@@ -90,7 +92,14 @@
 
 <script src="config.js"></script>
 <script src="learning-data.js"></script>
-<script src="sheet.js?v=5"></script>
+<script src="sheet.js?v=6"></script>
+<script>
+// Counts from the library itself, never written by hand.
+window.FSCSheet && window.FSCSheet.library().then(L => {
+  const v = L.visible.filter(e => window.FSCSheet.isVideo(e.vid)).length;
+  document.getElementById("homeCounts").textContent = L.visible.length + " exercises · " + v + " with video";
+}).catch(() => {});
+</script>
 <script src="menu.js?v=6"></script>
 <script>
 { const C = window.CONFIG || {}; if (C.club) { document.getElementById("clubName").textContent = C.club; document.getElementById("clubLine").textContent = C.club.toUpperCase(); } }

@@ -8,7 +8,7 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body data-page="library">
 <nav class="topnav" aria-label="Main">
@@ -17,7 +17,7 @@
 <header class="hero">
   <div class="hero-text">
     <h1>Exercise Library</h1>
-    <p>Ready-to-use drills for your sessions. Search by name or filter by type, open each exercise to see the explanation and video, and download the diagram.</p>
+    <p>Ready-to-use drills for your sessions. Search by name or filter by type, open an exercise to see its diagram and explanation (and a video when there is one), and download the diagram.</p>
     <div class="stats"><div class="stat"><b id="nEx">–</b><span>exercises</span></div><div class="stat"><b id="nCat">–</b><span>categories</span></div><div class="stat"><b id="nVid">–</b><span>with video</span></div></div>
   </div>
   <div class="board" aria-hidden="true">
@@ -50,7 +50,7 @@
 
 <footer class="foot"><span id="footClub">Firebirds SC</span> · Exercise Library</footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTtl">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTtl" aria-hidden="true">
   <div class="lbin">
     <div class="lbbar">
       <div class="lbhead"><span class="cat" id="lbCat"></span><h2 class="ttl" id="lbTtl"></h2></div>
@@ -58,19 +58,20 @@
       <button class="btn ghost" id="lbClose" type="button">Close</button>
     </div>
     <dl class="facts" id="lbFacts" hidden></dl>
-    <img id="lbImg" alt="" data-zoom title="Tap to enlarge">
+    <img id="lbImg" alt="" data-zoom title="Tap to enlarge" tabindex="0" role="button" aria-label="Enlarge the diagram">
     <div class="detail">
       <section><h3>Description</h3><div id="lbDesc"></div></section>
-      <section><h3>Video</h3><div id="lbVid"></div></section>
+      <section id="lbVidSec"><h3>Video</h3><div id="lbVid"></div></section>
+      <section id="lbLinkSec" hidden><h3>More</h3><div id="lbLink"></div></section>
     </div>
   </div>
 </div>
 
 <script src="config.js"></script>
 <script src="learning-data.js"></script>
-<script src="sheet.js?v=5"></script>
+<script src="sheet.js?v=6"></script>
 <script src="menu.js?v=6"></script>
-<script src="app.js?v=5"></script>
-<script src="zoom.js"></script>
+<script src="app.js?v=6"></script>
+<script src="zoom.js?v=5"></script>
 </body>
 </html>

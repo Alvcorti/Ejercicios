@@ -23,10 +23,14 @@ function embed(url) {
   return { type: "link", src: url };
 }
 
-/* ---------- Filters: players available, age group, objective ---------- */
+// A real video (YouTube, Google Drive or a video file) as opposed to a link to a web page or plain text in the video column.
+const hasVideo = e => { const v = e.vid ? embed(e.vid) : null; return !!v && (v.type === "iframe" || v.type === "video"); };
+const pageLink = e => { const v = e.vid ? embed(e.vid) : null; return v && v.type === "link" ? v.src : ""; };
+
+/* ---------- Filters: players available, age group, objective, with video ---------- */
 // Ages and player numbers are read by the shared adapter, the same way on every page.
 const AGES = window.FSCSheet.AGES, ageRange = window.FSCSheet.ageRange;
-const F = { players: "", age: "", obj: "" };
+const F = { players: "", age: "", obj: "", vid: false };
 // "10", "8-12", "8+" → smallest number of players the drill needs.
 const minPlayers = s => { const r = window.FSCSheet.playerRange(s); return r ? r[0] : null; };
 const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
@@ -34,6 +38,7 @@ function passes(e) {
   if (F.players) { const p = minPlayers(e.players); if (p === null || p > +F.players) return false; }
   if (F.age) { const r = ageRange(e.age), a = AGES.find(x => x[0] === F.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
   if (F.obj && !objectives(e).some(o => fold(o) === fold(F.obj))) return false;
+  if (F.vid && !hasVideo(e)) return false;
   return true;
 }
 function renderFilters() {
@@ -48,10 +53,12 @@ function renderFilters() {
   if (EX.some(e => ageRange(e.age))) h += sel("fAge", "Age group", "All ages", AGES.map(a => opt(a[0], a[0])).join(""));
   const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
   if (objs.length) h += sel("fObj", "Objective", "Any objective", objs.map(o => opt(o, o)).join(""));
+  if (EX.some(hasVideo)) h += `<label class="fchk"><input type="checkbox" id="fVid"${F.vid ? " checked" : ""}> With video <small>${EX.filter(hasVideo).length}</small></label>`;
   if (h) h += `<button type="button" class="fclear" id="fClear" hidden>Clear filters</button>`;
   box.innerHTML = h; box.hidden = !h;
   [["fPlayers", "players"], ["fAge", "age"], ["fObj", "obj"]].forEach(([id, k]) => { const s = $(id); if (s) { s.value = F[k]; s.addEventListener("change", () => { F[k] = s.value; render(); }); } });
-  const cl = $("fClear"); if (cl) cl.addEventListener("click", () => { F.players = F.age = F.obj = ""; renderFilters(); render(); });
+  const fv = $("fVid"); if (fv) fv.addEventListener("change", () => { F.vid = fv.checked; render(); });
+  const cl = $("fClear"); if (cl) cl.addEventListener("click", () => { F.players = F.age = F.obj = ""; F.vid = false; renderFilters(); render(); });
 }
 
 // Pitch-side summary: the key facts a coach needs before reading the full description.
@@ -73,14 +80,14 @@ function renderChips() {
 function render() {
   const t = fold(q.value.trim());
   const list = EX.filter(e => (!cat || e.cat === cat) && passes(e) && (!t || fold(e.name + " " + e.cat + " " + e.obj + " " + e.desc).includes(t)));
-  const cl = $("fClear"); if (cl) cl.hidden = !(F.players || F.age || F.obj);
+  const cl = $("fClear"); if (cl) cl.hidden = !(F.players || F.age || F.obj || F.vid);
   $("count").textContent = list.length + (list.length === 1 ? " exercise" : " exercises");
   $("empty").hidden = list.length > 0;
   $("empty").textContent = "No exercises match your search.";
   grid.innerHTML = list.map(e => `<article class="card">
     <button type="button" class="thumb" data-view="${e.i}" aria-label="View ${esc(e.name)}">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="${esc(e.name)}" loading="lazy">` : ""}</button>
     <div class="info"><h3 class="ttl">${esc(e.name)}</h3>
-      <div class="tags"><span class="cat">${esc(e.cat)}</span>${e.vid ? '<span class="badge">▶ Video</span>' : ""}</div>
+      <div class="tags"><span class="cat">${esc(e.cat)}</span>${hasVideo(e) ? '<span class="badge">▶ Video</span>' : ""}</div>
       ${e.players || e.dur ? `<p class="meta">${[e.players && esc(e.players) + " players", e.dur && esc(e.dur)].filter(Boolean).join(" · ")}</p>` : ""}
       <div class="acts"><button type="button" class="btn ghost" data-view="${e.i}">View</button>${imgSrc(e) ? `<a class="btn" href="${esc(imgSrc(e))}" download="${esc(e.img.split("/").pop())}">Download</a>` : ""}</div>
     </div></article>`).join("");
@@ -96,18 +103,42 @@ function openLb(e) {
   $("lbFacts").hidden = !fx.length;
   $("lbDesc").innerHTML = e.desc ? `<p class="desc">${esc(e.desc)}</p>` : `<p class="muted">No description yet for this exercise.</p>`;
   const v = e.vid ? embed(e.vid) : null;
-  let h = `<p class="muted">No video yet for this exercise.</p>`;
+  let h = "";
   if (v && v.type === "iframe") h = `<div class="video"><iframe src="${esc(v.src)}" title="Video: ${esc(e.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="vlink"><a href="${esc(e.vid)}" target="_blank" rel="noopener">Open video in a new tab ↗</a></p>`;
   else if (v && v.type === "video") h = `<div class="video"><video controls preload="metadata" playsinline src="${esc(v.src)}"></video></div>`;
-  else if (v) h = `<a class="btn" href="${esc(v.src)}" target="_blank" rel="noopener">Watch video ↗</a>`;
+  // Without a video the video section is not shown; a link to a web page is offered as a related page, not as a video.
   $("lbVid").innerHTML = h;
-  lb.classList.add("open"); lb.scrollTop = 0; document.body.style.overflow = "hidden"; $("lbClose").focus();
+  $("lbVidSec").hidden = !h;
+  const link = pageLink(e);
+  $("lbLink").innerHTML = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Related page ↗</a>` : "";
+  $("lbLinkSec").hidden = !link;
+  if (!lb.classList.contains("open")) opener = document.activeElement;
+  lb.classList.add("open"); lb.removeAttribute("aria-hidden"); lb.scrollTop = 0; document.body.style.overflow = "hidden";
+  setBackground(true); $("lbClose").focus();
   history.replaceState(null, "", "#" + encodeURIComponent(e.id || e.i));
 }
 function closeLb() {
-  lb.classList.remove("open"); $("lbVid").innerHTML = ""; document.body.style.overflow = "";
+  if (!lb.classList.contains("open")) return;
+  lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); $("lbVid").innerHTML = ""; document.body.style.overflow = "";
+  setBackground(false);
   history.replaceState(null, "", location.pathname + location.search);
+  // Back to the card the coach opened it from; search and filters are untouched.
+  if (opener && document.contains(opener)) opener.focus();
+  opener = null;
 }
+// While the exercise is open, the page behind can't be reached with the keyboard or a screen reader.
+let opener = null;
+const BACK = () => [...document.body.children].filter(el => el !== lb && el.tagName !== "SCRIPT" && !el.classList.contains("zoomv"));
+function setBackground(off) { BACK().forEach(el => { if (off) el.setAttribute("inert", ""); else el.removeAttribute("inert"); }); }
+// Tab and Shift+Tab stay inside the open exercise.
+lb.addEventListener("keydown", ev => {
+  if (ev.key !== "Tab" || document.querySelector(".zoomv")) return;
+  const f = [...lb.querySelectorAll('a[href], button:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"]), summary')].filter(el => !el.closest("[hidden]") && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+});
 
 chips.addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (!b) return; cat = b.dataset.cat; renderChips(); render(); });
 q.addEventListener("input", render);
@@ -120,7 +151,8 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && lb.class
 function load() {
   window.FSCSheet.library().then(L => {
     EX = L.visible.map((e, i) => Object.assign({}, e, { i }));
-    $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(e => e.vid).length;
+    // Counts come from the data: only real videos count as "with video".
+    $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(hasVideo).length;
     renderChips(); renderFilters(); render();
     openFromHash(L);
   }).catch(() => {

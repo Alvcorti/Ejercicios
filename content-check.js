@@ -57,7 +57,10 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
     <section class="ccsec"><h2>Behaviours without any option</h2>${table(["Card", "Watch", "Behaviour"], noOpts.map(b => [b.c.id, b.w, b.c["w" + b.w]]))}</section>
     <section class="ccsec"><h2>Options for a card that doesn't exist</h2>${table(["Card", "Watch", "Drill"], orphan.map(o => [o.card, o.watch, S.refKey(o.url)]))}</section>
     <section class="ccsec"><h2>Weekly sessions with a hidden or missing exercise</h2>${table(["Age", "Week", "Exercise", "State"], sess.map(x => [x.age, x.week, x.ref, x.rec ? "hidden" : "not in the library"]))}</section>
-    <section class="ccsec"><h2>References shared by two exercises</h2>${table(["Reference", "Exercise", "Also"], clash)}</section>`;
+    <section class="ccsec"><h2>References shared by two exercises</h2>${table(["Reference", "Exercise", "Also"], clash)}</section>
+    <section class="ccsec"><h2>Pending resources (published exercises)</h2><p class="ccnote">Editorial list, not errors: the library shows these honestly (no empty player, no invented content).
+      ${L.visible.filter(e => S.isVideo(e.vid)).length} of ${L.visible.length} published exercises have a real video.</p>
+      ${table(["Exercise", "Missing or to review"], L.visible.map(e => [e.name, [!e.desc && "description", !e.vid && "video", e.vid && !S.isVideo(e.vid) && (/^https?:/i.test(e.vid) ? "video column links to a web page, not a video" : "video column has text, not a link"), !e.img && "diagram"].filter(Boolean).join(" · ")]).filter(r => r[1]))}</section>`;
 }).catch(e => { $("ccOut").innerHTML = `<p class="ccbad">Couldn't read the library: ${esc(e && e.message)}. Check the connection and that the sheet is shared.</p>`; });
 
 // Control file: compare by card, watch, level and drill.
