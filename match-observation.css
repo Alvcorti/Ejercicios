@@ -109,3 +109,14 @@
 
 .moagain{margin:0 0 12px}
 .moagain a{font-weight:700;color:light-dark(var(--red2),#ff7a73)}
+
+/* Match details and where the notes are saved */
+.momatch{margin-bottom:8px}
+.momatch input{width:100%;min-height:44px;box-sizing:border-box;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px Karla,sans-serif;padding:0 10px}
+.mosave{margin:0 0 14px;font-size:14px;color:var(--muted)}
+.mosave.bad{color:var(--ink);background:color-mix(in srgb,var(--red) 10%,var(--card));border-left:4px solid var(--red);padding:8px 12px;border-radius:8px;font-weight:600}
+.molegacy{margin:0 0 16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--red);background:var(--card);line-height:1.5}
+.molegacy .sfix{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+@media print{.pl-match{margin:0 0 8px;font-size:10pt}.pl-match b{font:700 7.5pt Karla,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-right:4px}}
+.momatch input{text-transform:none;letter-spacing:0}
+@media(max-width:560px){.momatch .fsel:nth-child(2),.momatch .fsel:nth-child(3){flex:1 1 calc(50% - 6px)}}

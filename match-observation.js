@@ -10,13 +10,32 @@ const RATINGS = ["Consistent", "Inconsistent", "Not enough opportunities"];
 const KEYS = ["id", "age_group", "format", "phase", "principle", "when_to_watch", "watch_1", "watch_2",
   "training_idea_1", "drill_url_1", "training_idea_2", "drill_url_2", "source_reference"];
 
+// Local storage. set() says whether it worked, so the coach knows when his notes are not being kept.
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("fsc-mo-" + k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem("fsc-mo-" + k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) { try { localStorage.setItem("fsc-mo-" + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem("fsc-mo-" + k); } catch (e) {} },
+  keys(prefix) { try { return Object.keys(localStorage).filter(k => k.startsWith("fsc-mo-" + prefix)).map(k => k.slice(7)); } catch (e) { return []; } },
 };
+const STORAGE_OK = (() => { try { localStorage.setItem("fsc-mo-test", "1"); localStorage.removeItem("fsc-mo-test"); return true; } catch (e) { return false; } })();
 const blank = () => ({ notes: ["", ""], ratings: [null, null], focus: null, priority: "", alt: [0, 0] });
-const draftOf = id => { const d = Object.assign(blank(), store.get("draft-" + id) || {}); if (!Array.isArray(d.alt)) d.alt = [0, 0]; return d; };
+const hasContent = d => !!d && ((d.notes || []).some(n => String(n || "").trim()) || (d.ratings || []).some(Boolean) || d.focus != null || String(d.priority || "").trim());
+
+/* ---------- One observation = this card, watched in one match ----------
+   The card (principle, behaviours, drills) is reusable content. What the coach writes belongs to one match:
+   club, team, date, game of the day, age group and card. Two teams of the same age, or two games the same day,
+   never share notes, and Pre-Game and Post-Game of the same match always do. */
+const localDay = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const slugK = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+let match = Object.assign({ team: "", date: localDay(), game: "1", opp: "" }, store.get("match") || {});
+const curAgeOf = () => $("pAge").value || (card ? agesOf(card)[0] : "") || "";
+const obsKey = () => ["obs", slugK((window.CONFIG || {}).club || "club"), slugK(match.team) || "no-team", match.date || "no-date", "g" + (match.game || "1"), slugK(curAgeOf()), card.id].join("|");
+function draftOf() {
+  const o = store.get(obsKey()), d = Object.assign(blank(), (o && o.data) || {});
+  if (!Array.isArray(d.alt)) d.alt = [0, 0];
+  if (o && o.meta && o.meta.opp && !match.opp) match.opp = o.meta.opp;
+  return d;
+}
 
 let CARDS = [], card = null, view = "pre", draft = blank();
 
@@ -142,14 +161,62 @@ function route() {
   if (!card) return;
   if (h.id !== card.id) { history.replaceState(null, "", "#" + view + "/" + encodeURIComponent(card.id)); }
   store.set("last", card.id);
-  draft = draftOf(card.id);
-  syncPickers(card);
+  syncPickers(card);           // first the age group, which is part of the observation
+  draft = draftOf();
   render();
   if (window.__moRouted) window.scrollTo(0, 0);
   window.__moRouted = true;
 }
 window.addEventListener("hashchange", route);
-const save = () => store.set("draft-" + card.id, draft);
+let lastSaved = null;
+function save() {
+  const ok = hasContent(draft) ? store.set(obsKey(), { meta: { club: (window.CONFIG || {}).club || "", team: match.team, date: match.date, game: match.game, opp: match.opp,
+    age: curAgeOf(), card: card.id, principle: card.principle }, data: draft, updated: Date.now() }) : (store.del(obsKey()), true);
+  lastSaved = ok ? new Date() : null;
+  saveState(ok);
+  return ok;
+}
+// Says where the notes are: kept on this device, or not kept at all.
+function saveState(ok) {
+  const el = $("moSave"); if (!el) return;
+  if (!STORAGE_OK || ok === false) { el.className = "mosave bad"; el.textContent = "Your notes are not being saved: this browser is blocking storage (private mode or full). Copy the report or print before leaving the page."; return; }
+  el.className = "mosave";
+  el.textContent = lastSaved ? `Saved on this device at ${lastSaved.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. Notes stay on this device only.` : "Notes are saved on this device only.";
+}
+
+/* ---------- Match details ---------- */
+const GAMES = ["1", "2", "3", "4"];
+function renderMatch() {
+  $("mTeam").value = match.team; $("mDate").value = match.date; $("mGame").value = match.game; $("mOpp").value = match.opp || "";
+  const teams = [...new Set(store.keys("obs|").map(k => (store.get(k) || {}).meta).filter(Boolean).map(m => m.team).filter(Boolean))];
+  $("mTeams").innerHTML = teams.map(t => `<option value="${esc(t)}">`).join("");
+}
+$("moMatch").addEventListener("change", e => {
+  match = { team: $("mTeam").value.trim(), date: $("mDate").value || localDay(), game: $("mGame").value || "1", opp: $("mOpp").value.trim() };
+  store.set("match", match);
+  if (e.target.id === "mOpp") { if (hasContent(draft)) save(); return; }   // the opponent is a label, not a new match
+  lastSaved = null; draft = draftOf(); refreshDraftUI();
+});
+// Shows another match's notes without rebuilding the page, so the field the coach is moving to stays in place.
+function refreshDraftUI() {
+  document.querySelectorAll("[data-note]").forEach(t => { t.value = draft.notes[+t.dataset.note] || ""; });
+  document.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-checked", draft.ratings[+b.dataset.rate] === b.dataset.val));
+  if (view === "post") renderPost();
+  renderMatch(); renderLegacy(); saveState(STORAGE_OK);
+}
+
+/* ---------- Notes saved before matches existed: kept, and assigned only when the coach says so ---------- */
+const legacyOf = id => { const d = store.get("draft-" + id); return d && !d.assignedTo && hasContent(d) ? d : null; };
+function renderLegacy() {
+  const d = legacyOf(card.id), box = $("moLegacy");
+  if (!d) { box.innerHTML = ""; return; }
+  const busy = hasContent(draft);
+  box.innerHTML = `<div class="molegacy"><b>Notes saved before matches were added.</b> This card has notes from an earlier observation that aren't linked to a team or match.
+    ${busy ? "This match already has notes, so they can't be added here. Choose an empty match to assign them." : `Assign them to this match (${esc(matchLabel())}, ${esc(curAgeOf())})?`}
+    <div class="sfix">${busy ? "" : `<button type="button" class="btn ghost" id="moAssign">Assign to this match</button>`}<span class="mohint">They stay saved until you assign them.</span></div></div>`;
+}
+const matchLabel = () => [match.team || "No team", match.date, "Game " + match.game, match.opp && "vs " + match.opp].filter(Boolean).join(" · ");
+
 
 /* ---------- Rendering ---------- */
 function tagsHTML(c) {
@@ -158,6 +225,7 @@ function tagsHTML(c) {
 }
 function render() {
   const post = view === "post";
+  renderMatch(); renderLegacy(); saveState(STORAGE_OK);
   document.body.classList.toggle("mo-is-post", post);
   $("moTitle").textContent = post ? "Post-Game" : "Pre-Game";
   $("moLede").textContent = post
@@ -310,6 +378,15 @@ $("moUse").addEventListener("click", () => {
   status(cur ? "Suggestion added below your text. Edit it as you like." : "Suggestion added. Edit it as you like.");
 });
 
+$("moLegacy").addEventListener("click", e => {
+  if (!e.target.closest("#moAssign") || hasContent(draft)) return;
+  const d = store.get("draft-" + card.id); if (!d) return;
+  draft = Object.assign(blank(), { notes: d.notes || ["", ""], ratings: d.ratings || [null, null], focus: d.focus ?? null, priority: d.priority || "", alt: d.alt || [0, 0] });
+  if (!save()) { status("Couldn't save on this device, so the old notes were not moved."); return; }
+  // The old copy is kept (marked as assigned), never sent to a second team or age group.
+  store.set("draft-" + card.id, Object.assign({}, d, { assignedTo: obsKey(), assignedAt: Date.now() }));
+  render(); status("Old notes assigned to this match.");
+});
 let clearArmed = 0;
 $("moActions").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
@@ -318,8 +395,8 @@ $("moActions").addEventListener("click", e => {
   if (act === "copy") return copy(reportText(), "Report copied. Paste it into your game report.");
   if (act === "share") return copy(shareURL(), "Link copied. It opens this card without your notes.");
   if (act === "clear") {
-    if (Date.now() - clearArmed > 4000) { clearArmed = Date.now(); b.textContent = "Tap again to clear"; status("This clears the notes, ratings and priority for this card."); return; }
-    clearArmed = 0; store.del("draft-" + card.id); draft = blank(); render(); status("Draft cleared. Ready for a new observation.");
+    if (Date.now() - clearArmed > 4000) { clearArmed = Date.now(); b.textContent = "Tap again to clear"; status("This clears the notes, ratings and priority for this card in this match."); return; }
+    clearArmed = 0; store.del(obsKey()); draft = blank(); render(); status("Draft cleared for this match. Ready for a new observation.");
   }
 });
 let stT;
@@ -338,7 +415,8 @@ function copy(text, ok) {
 /* ---------- Report (plain English text for the club's game report) ---------- */
 function reportText() {
   const c = card, d = draft, L = [];
-  L.push("MATCH OBSERVATION · " + [c.age_group, c.format].filter(Boolean).join(" · "));
+  L.push("MATCH OBSERVATION · " + [curAgeOf() || c.age_group, c.format].filter(Boolean).join(" · "));
+  L.push("Match: " + matchLabel());
   L.push("Phase: " + c.phase);
   L.push("Principle: " + c.principle);
   [0, 1].forEach(i => {
@@ -361,6 +439,7 @@ function printHTML() {
   const head = `<div class="pl-head"><img src="logo.png" alt="" class="pl-logo"><div><div class="pl-club">${esc((window.CONFIG || {}).club || "Firebirds SC")}</div>
     <div class="pl-kick">Match Observation · ${post ? "Post-Game summary" : "Pre-Game card"}</div></div></div>
     <dl class="pl-tags">${tagsHTML(c)}</dl>
+    <p class="pl-match"><b>Match</b> ${esc(matchLabel())}</p>
     <div class="pl-when"><b>When to watch</b> ${esc(c.when_to_watch)}</div>`;
   const watches = [0, 1].map(i => {
     const note = (d.notes[i] || "").trim(), rate = d.ratings[i];

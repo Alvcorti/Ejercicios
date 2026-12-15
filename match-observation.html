@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=4">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="match-observation.css?v=4">
+<link rel="stylesheet" href="match-observation.css?v=5">
 </head>
 <body data-page="observation">
 <nav class="topnav" aria-label="Main">
@@ -25,6 +25,14 @@
       <p id="moLede"></p>
     </div>
 
+    <form class="mopick momatch" id="moMatch" onsubmit="return false" aria-label="Match">
+      <label class="fsel"><span>Team</span><input id="mTeam" list="mTeams" maxlength="40" placeholder="e.g. U12 Boys Red" autocomplete="off"><datalist id="mTeams"></datalist></label>
+      <label class="fsel"><span>Match date</span><input type="date" id="mDate"></label>
+      <label class="fsel"><span>Game that day</span><select id="mGame"><option value="1">Game 1</option><option value="2">Game 2</option><option value="3">Game 3</option><option value="4">Game 4</option></select></label>
+      <label class="fsel"><span>Opponent (optional)</span><input id="mOpp" maxlength="40" autocomplete="off"></label>
+    </form>
+    <p class="mosave" id="moSave" role="status" aria-live="polite"></p>
+    <div id="moLegacy"></div>
     <form class="mopick" id="moPick" onsubmit="return false">
       <label class="fsel"><span>Age group</span><select id="pAge"></select></label>
       <label class="fsel" id="pFormatWrap" hidden><span>Format</span><select id="pFormat"></select></label>
@@ -75,7 +83,7 @@
 <script src="sheet.js?v=5"></script>
 <script src="menu.js?v=6"></script>
 <script src="match-observation-data.js?v=5"></script>
-<script src="match-observation.js?v=6"></script>
+<script src="match-observation.js?v=7"></script>
 <script src="zoom.js?v=4"></script>
 </body>
 </html>
