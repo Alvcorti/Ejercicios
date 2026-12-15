@@ -8,7 +8,9 @@ const table = (head, rows) => rows.length ? `<table class="cct"><thead><tr>${hea
 // A tab of the sheet, checked by one of its columns (an unknown tab name makes Google return the first tab instead).
 const tab = (name, fallback, mustHave) => S.rows(name).then(rows => { if (mustHave && !(rows.length && mustHave in rows[0])) throw new Error("no tab"); return { rows, live: true }; })
   .catch(() => ({ rows: fallback, live: false }));
-const normOpt = r => ({ card: col(r, "card_id"), watch: col(r, "watch").replace(/\D/g, ""), level: col(r, "level"), url: col(r, "drill_url", "url"), rule: col(r, "rule"), ask: col(r, "ask") });
+// English (sheet) or Spanish (club control file) headers.
+const normOpt = r => ({ card: col(r, "card_id", "id tarjeta"), watch: col(r, "watch").replace(/\D/g, ""), level: col(r, "level", "nivel"),
+  url: col(r, "drill_url", "url ejercicio", "url"), rule: col(r, "rule"), ask: col(r, "ask"), row: col(r, "fila csv original") });
 let STATE = null;
 
 Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILLS || [], "card_id"), tab("Match Observation", window.MATCH_OBS || [], "watch_1"), tab("Sesiones", [])]).then(([L, D, C, SE]) => {
@@ -22,6 +24,10 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
   const empty = beh.filter(b => b.list.length && !b.list.some(o => { const r = recOf(o.url); return r && r.visible; }));
   const noOpts = beh.filter(b => !b.list.length);
   const orphan = opts.filter(o => !cards.some(c => c.id === o.card));
+  // Age: the drill's age range must cover every age group of the card.
+  const ageOk = (cardAge, rec) => !rec || !rec.ageRange || String(cardAge).split(/[,;]/).map(a => S.ageRange(a.trim())).filter(Boolean).every(a => !(rec.ageRange[1] < a[0] || rec.ageRange[0] > a[1]));
+  const ageBad = opts.map(o => ({ o, c: cards.find(c => c.id === o.card), r: recOf(o.url) })).filter(x => x.c && x.r && !ageOk(x.c.age, x.r));
+  const noSimpler = beh.filter(b => b.list.length && !b.list.some(o => S.fold(o.level) === "simpler" && (recOf(o.url) || {}).visible));
   // Sessions: exercises named in the Sesiones tab that are hidden or not in the library.
   const sess = SE.rows.flatMap(r => [1, 2, 3, 4, 5].map(i => ({ age: col(r, "edad", "age"), week: col(r, "semana", "week"), ref: col(r, "ejercicio " + i, "exercise " + i) })))
     .filter(x => x.ref).map(x => ({ ...x, rec: recOf(x.ref) })).filter(x => !x.rec || !x.rec.visible);
@@ -29,7 +35,7 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
   const seen = new Map(), clash = [];
   L.all.forEach(e => e.aliases.forEach(a => { if (seen.has(a) && seen.get(a) !== e) clash.push([a, seen.get(a).name, e.name]); else seen.set(a, e); }));
   STATE = { opts, L };
-  const n = bad.length + empty.length + missingDest.length + sess.length + orphan.length + clash.length;
+  const n = bad.length + empty.length + missingDest.length + sess.length + orphan.length + clash.length + ageBad.length;
   $("ccOut").innerHTML = `
     <p>${n ? `<span class="ccbad">${n} incident${n === 1 ? "" : "s"} to review.</span>` : `<span class="ccok">No incidents.</span>`}
       <span class="ccnote">Library read ${L.loadedAt.toLocaleString()}. Options from ${D.live ? "the sheet" : "the bundled copy (sheet tab not readable)"}; cards from ${C.live ? "the sheet" : "the bundled copy"}.</span></p>
@@ -40,6 +46,10 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
     </div>
     <section class="ccsec"><h2>Behaviours with no visible drill</h2><p class="ccnote">Coaches see an honest message and write their own priority. Publish a drill or add another option.</p>
       ${table(["Card", "Age", "Watch", "Behaviour", "Drills written (all hidden or missing)"], empty.map(b => [b.c.id, b.c.age, b.w, b.c["w" + b.w], b.list.map(o => S.refKey(o.url)).join(", ")]))}</section>
+    <section class="ccsec"><h2>Drill age doesn't cover the card's age group</h2><p class="ccnote">Validate the adaptation or choose another drill.</p>
+      ${table(["Card", "Card age", "Watch", "Level", "Drill", "Drill age"], ageBad.map(x => [x.o.card, x.c.age, x.o.watch, x.o.level, x.r.name, x.r.age]))}</section>
+    <section class="ccsec"><h2>Behaviours with no visible Simpler drill</h2><p class="ccnote">Not an error: coaches are told there is no simpler drill yet. A Simpler variant would help.</p>
+      ${table(["Card", "Watch", "Behaviour"], noSimpler.map(b => [b.c.id, b.w, b.c["w" + b.w]]))}</section>
     <section class="ccsec"><h2>Options pointing to a hidden or missing drill</h2><p class="ccnote">They are not shown to coaches while the drill is hidden.</p>
       ${table(["Card", "Watch", "Level", "Drill", "State"], bad.map(o => { const r = recOf(o.url); return [o.card, o.watch, o.level, S.refKey(o.url), r ? `hidden: ${r.name}` : "not in the library"]; }))}</section>
     <section class="ccsec"><h2>Hidden destinations</h2>${table(["Drill", "Name", "Options using it"], hiddenDest.map(k => [k, recOf(k).name, opts.filter(o => S.refKey(o.url) === k).length]))}</section>
@@ -61,7 +71,8 @@ $("ccFile").addEventListener("change", ev => {
     const now = new Map(STATE.opts.map(o => [key(o), o])), was = new Map(ctl.map(o => [key(o), o]));
     const gone = ctl.filter(o => !now.has(key(o))), added = STATE.opts.filter(o => !was.has(key(o)));
     const changed = ctl.filter(o => now.has(key(o)) && ((o.rule && o.rule !== now.get(key(o)).rule) || (o.ask && o.ask !== now.get(key(o)).ask)));
-    $("ccCtl").innerHTML = `<p>${ctl.length} rows in the control file, ${STATE.opts.length} options in the sheet. ${!gone.length && !added.length && !changed.length ? '<span class="ccok">Same content.</span>' : '<span class="ccbad">The content has changed.</span>'}</p>
+    const moved = ctl.filter((o, i) => STATE.opts[i] && key(STATE.opts[i]) !== key(o) && now.has(key(o))).length;
+    $("ccCtl").innerHTML = `<p>${ctl.length} rows in the control file, ${STATE.opts.length} options in the sheet. ${moved} rows are in a different position (matched by card, watch, level and drill, so that doesn't matter). ${!gone.length && !added.length && !changed.length ? '<span class="ccok">Same content.</span>' : '<span class="ccbad">The content has changed.</span>'}</p>
       <h3>In the control file, not in the sheet</h3>${table(["Card", "Watch", "Level", "Drill"], gone.map(o => [o.card, o.watch, o.level, S.refKey(o.url)]))}
       <h3>In the sheet, not in the control file</h3>${table(["Card", "Watch", "Level", "Drill"], added.map(o => [o.card, o.watch, o.level, S.refKey(o.url)]))}
       <h3>Same option, different rule or question</h3>${table(["Card", "Watch", "Level", "Drill"], changed.map(o => [o.card, o.watch, o.level, S.refKey(o.url)]))}`;
