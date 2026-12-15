@@ -33,6 +33,9 @@
 @media print{
   body>*:not(.psheet){display:none!important}
   body{background:#fff!important;color:#111!important;margin:0}
+  .ptag{display:block;font:700 7.5pt Karla,Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;color:#e10600}
+  .porg{margin:0 0 6px 33px;font-size:9pt}
+  .porg b{font-weight:700;text-transform:uppercase;font-size:7.5pt;letter-spacing:.5px;color:#666;margin-right:3px}
   .pempty{font:600 14pt/1.4 Karla,Arial,sans-serif;margin:40px 0}
   .psheet{display:block;font:10pt/1.4 Karla,Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .phead{display:flex;align-items:center;gap:10px;border-bottom:3px solid #e10600;padding-bottom:6px;margin-bottom:10px}
@@ -67,3 +70,15 @@
 .note.warn{color:var(--ink);background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:4px solid var(--red);padding:8px 12px;border-radius:8px}
 #bBody.stale{opacity:.55}
 .sbar .btn:disabled,.sxswap:disabled{opacity:.45;cursor:not-allowed}
+
+/* Builder: how each exercise relates to the concept, and how all the players take part */
+.sxtag{margin:6px 0 0;display:inline-block;font:700 12px Karla,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:6px}
+.sxtag.match{background:#1f7a3a;color:#fff}
+.sxtag.general{background:color-mix(in srgb,var(--ink) 10%,var(--card));color:var(--ink)}
+.sxorg{display:grid;gap:4px;margin-top:10px;font-size:14px;font-weight:600}
+.sxorg select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px Karla,sans-serif;padding:0 10px;max-width:100%}
+.smiss{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px}
+.smiss h3{font:600 22px/1.2 Oswald,sans-serif;margin:0 0 8px}
+.smiss p{margin:0 0 8px;line-height:1.5}
+.sfix{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.linkbtn{border:0;background:none;padding:0;font:inherit;font-weight:700;color:light-dark(var(--red2),#ff7a73);text-decoration:underline;cursor:pointer}

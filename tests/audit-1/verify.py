@@ -1,6 +1,10 @@
 import sys, subprocess, json
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from fixtures import route
 from playwright.sync_api import sync_playwright
+def settle(pg):  # since task 2 the builder asks how all players take part; pick the first choice so the plan can print
+    for i in range(pg.locator("[data-org]").count()): pg.locator("[data-org]").nth(i).select_option(index=1)
+    pg.wait_for_timeout(100)
+
 B="http://localhost:8765/Ejercicios/sessions.html"
 R=[]
 def ok(n,c,extra=""): R.append(("PASS " if c else "FAIL ")+n+(" · "+extra if extra else ""))
@@ -15,7 +19,7 @@ with sync_playwright() as p:
     for label,vp in [("desktop",{'width':1440,'height':900}),("tablet",{'width':768,'height':1024}),("mobile",{'width':390,'height':844})]:
         ctx=b.new_context(viewport=vp); pg=ctx.new_page(); route(pg); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)))
         pg.goto(B+"#build"); pg.wait_for_timeout(800)
-        pg.select_option("#bAge","U11-U12"); pg.select_option("#bPlayers","12"); pg.click("#bN [data-n='4']"); pg.click("#bForm button[type=submit]"); pg.wait_for_timeout(300)
+        pg.select_option("#bAge","U11-U12"); pg.select_option("#bPlayers","12"); pg.click("#bN [data-n='4']"); pg.click("#bForm button[type=submit]"); pg.wait_for_timeout(300); settle(pg)
         screen=pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")
         t0=pdf_ex(pdf_text(pg,f"/tmp/{label}-0.pdf"),ALL)
         pg.goto(B+"#week-2"); pg.wait_for_timeout(400)
@@ -41,7 +45,7 @@ with sync_playwright() as p:
         ok(label+" pending: Cmd+P prints no old plan", "filters changed" in t.lower() and not pdf_ex(t,ALL))
         pg.reload(); pg.wait_for_timeout(800)
         ok(label+" reload keeps form (6) and old plan marked pending", pg.input_value("#bPlayers")=="6" and "Filters changed" in pg.inner_text("#bNote") and pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")==screen)
-        pg.click("#bAgain"); pg.wait_for_timeout(300)
+        pg.click("#bAgain"); pg.wait_for_timeout(300); settle(pg)
         st=pg.evaluate("JSON.parse(localStorage.getItem('fsc-s-build'))")
         new=pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")
         ok(label+" Generate again reads the 4 current values", st["applied"]=={"age":"U11-U12","players":"6","obj":"","n":4} and pg.is_enabled("#bPrint"), json.dumps(st["applied"]))
@@ -50,7 +54,7 @@ with sync_playwright() as p:
         # number of exercises change only on the seg = pending too
         pg.click("#bN [data-n='2']"); pg.wait_for_timeout(100)
         ok(label+" changing number of exercises marks pending", pg.is_disabled("#bPrint"))
-        pg.click("#bN [data-n='4']"); pg.wait_for_timeout(100)
+        pg.click("#bN [data-n='4']"); pg.wait_for_timeout(100); settle(pg)
         ok(label+" back to applied values clears pending", pg.is_enabled("#bPrint") and "Filters changed" not in pg.inner_text("#bNote"))
         if label!="desktop": pg.select_option("#bPlayers","12"); pg.wait_for_timeout(100); pg.screenshot(path=f"/tmp/{label}-pending.png")
         else: pg.select_option("#bPlayers","12"); pg.wait_for_timeout(100); pg.locator("#buildView").screenshot(path="/tmp/desktop-pending.png")
@@ -60,6 +64,6 @@ with sync_playwright() as p:
     ctx=b.new_context(); pg=ctx.new_page(); route(pg)
     pg.goto(B+"#week-2"); pg.evaluate("""localStorage.setItem('fsc-s-build', JSON.stringify({age:'U11-U12',players:'12',obj:'',n:3,names:['Rondo 4v2','6v6 Small Sided','4v2 Build Up']}))""")
     pg.goto(B+"#build"); pg.reload(); pg.wait_for_timeout(800)
-    ok("old saved plan still loads, not pending", pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")==['Rondo 4v2','6v6 Small Sided','4v2 Build Up'] and pg.is_enabled("#bPrint"))
+    ok("old saved plan still loads, not pending", pg.eval_on_selector_all("#bBody h3","h=>h.map(x=>x.textContent)")==['Rondo 4v2','6v6 Small Sided','4v2 Build Up'] and "Filters changed" not in pg.inner_text("#bNote"))
     b.close()
 print("\n".join(R)); print(sum(r.startswith("FAIL") for r in R),"fails")

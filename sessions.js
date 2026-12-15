@@ -15,7 +15,6 @@ const store = {
 const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return r[k]; } return ""; };
 
 /* ---------- Exercise library ---------- */
-const minPlayers = s => { const m = String(s).match(/\d+/); return m ? +m[0] : null; };
 function ageRange(s) {
   s = fold(s); if (!s) return null;
   if (/all|todas|todos/.test(s)) return [0, 99];
@@ -38,7 +37,7 @@ const loadEx = () => window.FSCSheet.rows(C.sheetName || "Ejercicios").then(rows
 const byName = n => EX.find(e => fold(e.name) === fold(n));
 
 /* ---------- One exercise inside a session ---------- */
-function exHTML(e, n, swap) {
+function exHTML(e, n, swap, extra = "", swapOff = "") {
   const facts = [["Players", e.players], ["Space", e.space], ["Duration", e.dur], ["Equipment", e.equip], ["Objective", e.obj]].filter(f => f[1]);
   const vid = /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid)}" target="_blank" rel="noopener">▶ Watch the video ↗</a>` : "";
   return `<article class="sx">
@@ -50,7 +49,9 @@ function exHTML(e, n, swap) {
       ${facts.length ? `<dl class="sxfacts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
       ${e.desc ? `<details class="sxdesc"><summary>Description &amp; coaching points</summary><p class="desc">${esc(e.desc)}</p></details>` : ""}
       ${vid}
-      ${swap ? `<button type="button" class="btn ghost noprint sxswap" data-swap="${n - 1}">↻ Swap exercise</button>` : ""}
+      ${extra}
+      ${swap ? (swapOff ? `<button type="button" class="btn ghost noprint sxswap" disabled title="${esc(swapOff)}">${esc(swapOff)}</button>`
+        : `<button type="button" class="btn ghost noprint sxswap" data-swap="${n - 1}">↻ Swap exercise</button>`) : ""}
     </div></article>`;
 }
 const total = list => { const t = list.reduce((s, e) => s + minutes(e.dur), 0); return t ? ` · about ${t} min` : ""; };
@@ -102,10 +103,12 @@ window.addEventListener("afterprint", () => clearSheet());
 
 /* ---------- Build my session ---------- */
 const PLAN = { 2: [3, 5], 3: [2, 3, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5] };
+const BREAK_MIN = 2;   // water and set-up between two exercises
 // B: the filters the plan on screen was built with. The form can differ until the coach builds again.
 const SAVED = store.get("build") || {};
 const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
-let B = asFilters(SAVED.applied || SAVED), built = [];
+// built: [{ e: exercise, kind: "match" | "general" | "any", org: how all the players take part }]
+let B = asFilters(SAVED.applied || SAVED), built = [], MISS = null, TARGET = String(SAVED.target || "");
 // The only place that reads the four values of the form.
 function readForm() {
   const on = $("bN").querySelector('[aria-checked="true"]');
@@ -118,56 +121,129 @@ function setForm(f) {
 }
 const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a[k]) === String(b[k]));
 // True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
-const pending = () => built.length > 0 && !sameFilters(readForm(), B);
+const pending = () => (built.length > 0 || !!MISS) && !sameFilters(readForm(), B);
 const filtersText = f => [f.age || "All ages", f.players ? f.players + " players" : "any number of players", f.obj || "any concept", f.n + " exercises"].join(" · ");
-const saveBuild = () => store.set("build", { applied: B, names: built.map(e => e.name), form: readForm() });
-const fits = (e, b, withObj) => {
-  if (b.players) { const p = minPlayers(e.players); if (p === null || p > +b.players) return false; }
-  if (b.age) { const r = ageRange(e.age), a = AGES.find(x => x[0] === b.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
-  if (withObj && b.obj && !objectives(e).some(o => fold(o) === fold(b.obj))) return false;
-  return true;
-};
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// Picks an exercise for a stage of the session (1 warm-up/technical … 5 game): first one that matches the concept,
-// then, for the warm-up stages, any exercise that fits the age and players, then the closest stage available.
-function choose(target, used, b) {
-  const [main, rest] = [EX.filter(e => fits(e, b, true)), EX.filter(e => fits(e, b, false))].map(p => p.filter(e => !used.includes(e)));
-  const exact = p => shuffle(p.filter(e => stage(e) === target))[0];
-  const near = p => shuffle(p).sort((x, y) => Math.abs(stage(x) - target) - Math.abs(stage(y) - target))[0];
-  return exact(main) || (target <= 2 && exact(rest)) || near(main) || near(rest) || null;
+const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ name: x.e.name, kind: x.kind, org: x.org || "" })), form: readForm(), target: TARGET });
+
+/* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
+const playerRange = s => { const n = (String(s || "").match(/\d+/g) || []).map(Number); if (!n.length) return null;
+  return [n[0], /\+/.test(String(s)) ? Infinity : n[n.length - 1]]; };
+const fitsPlayers = (e, b) => { if (!b.players) return true; const r = playerRange(e.players); return !!r && r[0] <= +b.players; };
+const fitsAge = (e, b) => { if (!b.age) return true; const r = ageRange(e.age), a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
+const fitsObj = (e, b) => !b.obj || objectives(e).some(o => fold(o) === fold(b.obj));
+const fits = (e, b, withObj) => fitsPlayers(e, b) && fitsAge(e, b) && (!withObj || fitsObj(e, b));
+// How the players a coach has fit an exercise: everybody plays, or some must be organised (groups or rotation).
+function squad(e, b) {
+  const have = +b.players, r = playerRange(e.players);
+  if (!have || !r || r[1] >= have) return null;
+  const out = [], max = r[1], min = r[0], g = Math.ceil(have / max);
+  if (Math.floor(have / g) >= min) out.push(g === 2 && have % 2 === 0 ? `2 groups of ${have / 2} at the same time` : `${g} groups at the same time (${Math.floor(have / g)}–${Math.ceil(have / g)} players each)`);
+  else { const k = Math.floor(have / min), rest = have - k * min; if (k >= 2) out.push(`${k} groups of ${min} at the same time${rest ? `, ${rest} rotating in` : ""}`); }
+  out.push(`${max} play, the other ${have - max} rotate in every few minutes`, `${max} play, the other ${have - max} work at another station`);
+  return { active: max, have, options: out };
 }
+
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Picks from a pool the exercise closest to a stage of the session (1 warm-up/technical … 5 game).
+function choose(pool, target, used) {
+  const free = pool.filter(e => !used.includes(e));
+  return shuffle(free.filter(e => stage(e) === target))[0] || shuffle(free).sort((x, y) => Math.abs(stage(x) - target) - Math.abs(stage(y) - target))[0] || null;
+}
+const poolFor = (kind, b) => kind === "match" ? EX.filter(e => fits(e, b, true))
+  : kind === "general" ? EX.filter(e => fits(e, b, false) && !fitsObj(e, b)) : EX.filter(e => fits(e, b, false));
+const usedEx = () => built.map(x => x.e);
 function build() {
-  B = readForm();
-  const used = [];
-  for (const t of PLAN[B.n]) { const e = choose(t, used, B); if (e) used.push(e); }
-  built = used.sort((a, b) => stage(a) - stage(b));
+  B = readForm(); MISS = null;
+  const kind = B.obj ? "match" : "any", pool = poolFor(kind, B), used = [];
+  if (!pool.length) { built = []; MISS = diagnose(B); showBuilt(); return; }
+  // Only exercises that really work on the concept; never fill the plan with others without asking.
+  for (const t of PLAN[B.n]) { const e = choose(pool, t, used); if (e) used.push(e); }
+  built = used.sort((a, b) => stage(a) - stage(b)).map(e => ({ e, kind, org: "" }));
   showBuilt();
 }
+// Adds general exercises (clearly marked as not working on the concept) to complete the number asked for.
+function addGeneral() {
+  const want = PLAN[B.n].slice(), have = usedEx();
+  have.forEach(e => { let i = want.reduce((bi, t, j) => Math.abs(t - stage(e)) < Math.abs(want[bi] - stage(e)) ? j : bi, 0); want.splice(i, 1); });
+  const pool = poolFor("general", B), used = have.slice();
+  for (const t of want) { const e = choose(pool, t, used); if (e) { used.push(e); built.push({ e, kind: "general", org: "" }); } }
+  built.sort((a, b) => stage(a.e) - stage(b.e));
+  showBuilt();
+}
+// Why nothing (or not enough) matches, and the changes that would help. Counts come from the library itself.
+function diagnose(b) {
+  const conc = b.obj ? EX.filter(e => fitsObj(e, b)) : EX.slice(), name = b.obj || "these filters";
+  const byAge = conc.filter(e => fitsAge(e, b)), byPl = conc.filter(e => fitsPlayers(e, b));
+  const need = byAge.map(e => (playerRange(e.players) || [0])[0]).filter(n => n > 0 && n <= 24).sort((x, y) => x - y);
+  const lines = [], fixes = [];
+  if (b.obj) lines.push(`The library has ${conc.length} visible exercise${conc.length === 1 ? "" : "s"} for <b>${esc(b.obj)}</b>.`);
+  if (b.age) lines.push(`${byAge.length} of them fit <b>${esc(b.age)}</b>${byAge.length && b.players ? ` and they need at least ${need[0]} players` : ""}.`);
+  if (b.players) lines.push(`${byPl.length} of them work with <b>${esc(b.players)} players</b>${b.age ? " for any age" : ""}.`);
+  if (b.players && need.length && need[0] > +b.players) fixes.push({ label: `Use ${need[0]} players`, set: { players: String(need[0]) } });
+  if (b.age && byPl.length) fixes.push({ label: "Any age group", set: { age: "" } });
+  if (b.obj) fixes.push({ label: "Any concept", set: { obj: "" } });
+  return { title: b.obj ? `No ${b.obj} exercise fits ${[b.age, b.players && b.players + " players"].filter(Boolean).join(" with ")}.` : "No exercise fits these filters.", lines, fixes, name };
+}
+// Time: work (exercise durations) and breaks between exercises, against the coach's target length.
+function timeInfo(list) {
+  const work = list.reduce((s, x) => s + minutes(x.e.dur), 0), unknown = list.filter(x => !minutes(x.e.dur)).map(x => x.e.name);
+  const breaks = Math.max(list.length - 1, 0) * BREAK_MIN, tot = work + breaks, target = +TARGET || 0;
+  const diff = target ? target - tot : null;
+  return { work, breaks, tot, target, diff, unknown,
+    text: `Work ${work} min · breaks ${breaks} min (${BREAK_MIN} min between exercises) · total ${tot} min` +
+      (target ? ` · target ${target} min: ${diff === 0 ? "on target" : diff > 0 ? `${diff} min left` : `${-diff} min over`}` : "") +
+      (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
+}
+const orgNeeded = () => built.map((x, j) => ({ x, j, sq: squad(x.e, B) })).filter(o => o.sq && !o.x.org);
+const tagFor = x => x.kind === "match" ? `Works on ${B.obj}` : x.kind === "general" ? `General exercise · not ${B.obj}` : "";
+function itemExtra(x, j) {
+  const sq = squad(x.e, B), tag = tagFor(x);
+  return (tag ? `<p class="sxtag ${x.kind}">${esc(tag)}</p>` : "") + (sq ? `<label class="sxorg noprint"><span>Uses ${sq.active} of your ${sq.have} players. How will everybody take part?</span>
+      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === x.org ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "");
+}
 function showBuilt() {
-  $("bBody").innerHTML = built.length ? built.map((e, j) => exHTML(e, j + 1, true)).join("")
-    : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`;
+  if (MISS) {
+    $("bBody").innerHTML = `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}
+      <p>We don't build a ${esc(B.obj || "")} session with exercises that don't work on it. Choose what to change:</p>
+      <div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>`;
+  } else {
+    $("bBody").innerHTML = built.length ? built.map((x, j) => {
+      const alt = poolFor(x.kind, B).filter(e => !usedEx().includes(e)).length;
+      return exHTML(x.e, j + 1, true, itemExtra(x, j), alt ? "" : "No other exercise fits these filters");
+    }).join("") : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`;
+  }
   clearSheet();
   refreshBuild();
 }
-// Note, buttons and saved state follow whether the plan on screen still matches the form.
+// Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
-  const stale = pending(), strict = built.filter(e => fits(e, B, true)).length;
-  $("bBar").hidden = !built.length;
-  $("bNote").innerHTML = !built.length ? "" : stale
-    ? `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`
-    : `${built.length} exercises${esc(total(built))}.` + (B.obj && strict < built.length ? ` ${strict} of them work on <b>${esc(B.obj)}</b>; the others are a warm-up or a related exercise.` : "");
-  $("bNote").classList.toggle("warn", stale);
+  const stale = pending(), matches = built.filter(x => x.kind === "match").length, general = built.filter(x => x.kind === "general").length;
+  const orgs = orgNeeded(), short = B.obj && !MISS && matches < B.n && built.length < B.n;
+  $("bBar").hidden = !built.length && !MISS;
+  let note = "";
+  if (stale) note = `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`;
+  else if (built.length) {
+    note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${matches} work${matches === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${general ? `, ${general} general (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
+    if (short) note += `<br><b>Only ${matches} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
+    if (orgs.length) note += `<br><b>Before printing:</b> choose how all ${esc(B.players)} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`;
+  }
+  $("bNote").innerHTML = note;
+  $("bNote").classList.toggle("warn", stale || !!orgs.length);
   $("bBody").classList.toggle("stale", stale);
-  $("bPrint").disabled = stale || !built.length;
-  $("bBody").querySelectorAll("[data-swap]").forEach(b => { b.disabled = stale; });
+  $("bPrint").disabled = stale || !built.length || !!orgs.length;
+  $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix]").forEach(b => { b.disabled = stale; });
   saveBuild();
 }
-// The plan the builder can print: only one that matches the filters on screen.
+// The plan the builder can print: only one that matches the filters on screen and is ready to run.
 function buildPrint() {
-  if (!built.length || pending()) return null;
+  if (!built.length || pending() || orgNeeded().length) return null;
+  const T = timeInfo(built), matches = built.filter(x => x.kind === "match").length;
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
-    title: B.obj ? B.obj + " session" : "Training session", notes: "", ex: built,
-    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)}</span>`, `<span><b>Exercises</b> ${built.length}</span>`, total(built) && `<span><b>Total</b> ${esc(total(built).replace(" · about ", ""))}</span>`].filter(Boolean).join("") };
+    title: B.obj ? B.obj + " session" : "Training session", notes: "",
+    ex: built.map(x => Object.assign({}, x.e, { ptag: tagFor(x), porg: x.org && `${B.players} players: ${x.org}` })),
+    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${matches} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
+      `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
+      T.target && `<span><b>Target</b> ${T.target} min (${T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over"})</span>`].filter(Boolean).join("") };
 }
 function initForm() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
@@ -176,21 +252,35 @@ function initForm() {
   const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
   $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
   $("bN").innerHTML = [2, 3, 4, 5].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${n === +B.n}">${n}</button>`).join("");
+  $("bTarget").innerHTML = opt("", "No target") + [45, 60, 75, 90, 105, 120].map(m => opt(m, m + " min")).join("");
+  $("bTarget").value = TARGET;
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
-  built = (SAVED.names || []).map(byName).filter(Boolean);
+  // Older saved plans only kept names: work out whether each one works on the concept.
+  const items = SAVED.items || (SAVED.names || []).map(name => ({ name }));
+  built = items.map(it => { const e = byName(it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean);
   setForm(SAVED.form || B);
   showBuilt();
 }
 // Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
 $("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); refreshBuild(); });
-$("bForm").addEventListener("change", refreshBuild);
+$("bForm").addEventListener("change", e => {
+  if (e.target.id === "bTarget") { TARGET = e.target.value; clearSheet(); refreshBuild(); return; }   // the target only changes the time summary
+  refreshBuild();
+});
 $("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
 $("bPrint").addEventListener("click", () => printSession());
+$("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
+$("bBody").addEventListener("change", e => {
+  const s = e.target.closest("[data-org]"); if (!s || pending()) return;
+  built[+s.dataset.org].org = s.value; clearSheet(); refreshBuild();
+});
 $("bBody").addEventListener("click", e => {
+  const f = e.target.closest("[data-fix]");
+  if (f && MISS && !pending()) { setForm(Object.assign(readForm(), MISS.fixes[+f.dataset.fix].set)); build(); return; }
   const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
-  const k = +b.dataset.swap, old = built[k], next = choose(stage(old), built, B);
-  if (next) { built[k] = next; built.sort((a, b) => stage(a) - stage(b)); showBuilt(); }
+  const k = +b.dataset.swap, old = built[k], next = choose(poolFor(old.kind, B), stage(old.e), usedEx());
+  if (next) { built[k] = { e: next, kind: old.kind, org: "" }; built.sort((a, b) => stage(a.e) - stage(b.e)); showBuilt(); }
 });
 
 /* ---------- Printable session plan: a clean page layout, one block per exercise that never splits ---------- */
@@ -219,7 +309,8 @@ function printHTML(p) {
     <div class="pmeta">${p.meta}</div>
     ${p.notes ? `<p class="pnotes">${esc(p.notes)}</p>` : ""}
     <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
-      <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span></div></div>
+      <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span>${e.ptag ? `<span class="ptag">${esc(e.ptag)}</span>` : ""}</div></div>
+      ${e.porg ? `<p class="porg"><b>Organisation</b> ${esc(e.porg)}</p>` : ""}
       ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
       ${bodyHTML(e)}
     </li>`).join("")}</ol>
