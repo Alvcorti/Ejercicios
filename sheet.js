@@ -220,12 +220,41 @@
   // The list of small copies (thumbs/index.js), for a diagram stored in the site's main folder.
   S.thumbsOf = img => { const T = window.FSC_THUMBS; return T && img && !/[\/\\]|^https?:/i.test(img) && T[img] && (T[img].s || []).length ? T[img] : null; };
   // Attributes for <img>: src = the original, srcset = the small copies, sizes = how wide it shows on this page.
-  S.pic = (e, sizes) => {
+  // widths: which copies to offer (sessions and Post-Game skip 640, so the screen shows the same 960 px copy that prints).
+  S.pic = (e, sizes, widths) => {
     const src = S.imgSrc(e); if (!src) return "";
     const t = S.thumbsOf(e.img), stem = t ? encodeURIComponent(e.img.replace(/\.[^.]+$/, "")) : "";
-    return `src="${esc(src)}" data-full="${esc(src)}"` + (t ? ` srcset="${t.s.map(w => `thumbs/${stem}-${w}.jpg?v=${esc(t.v)} ${w}w`).join(", ")}" sizes="${esc(sizes)}"` +
+    const ws = t ? t.s.filter(w => !widths || widths.includes(w)) : [];
+    return `src="${esc(src)}" data-full="${esc(src)}"` + (ws.length ? ` srcset="${ws.map(w => `thumbs/${stem}-${w}.jpg?v=${esc(t.v)} ${w}w`).join(", ")}" sizes="${esc(sizes)}"` +
       (t.w && t.h ? ` width="${t.w}" height="${t.h}"` : "") : "");
   };
+  // Printing: browsers print at once, so a picture that isn't loaded yet comes out blank, and Safari may refuse a print
+  // that starts long after the click. The print layout therefore uses pictures that are already loaded: the 960 px
+  // copy (sharp on paper), loaded in the background once a plan is on screen, or else the copy the screen shows.
+  const READY = new Set(), LOADING = new Map();
+  S.printCopy = e => { const t = S.thumbsOf(e && e.img);
+    return t && t.s.includes(960) ? `thumbs/${encodeURIComponent(e.img.replace(/\.[^.]+$/, ""))}-960.jpg?v=${t.v}` : S.imgSrc(e); };
+  const fetchCopy = url => {
+    if (!url || READY.has(url) || LOADING.has(url)) return;
+    const im = new Image(); LOADING.set(url, im);
+    im.onload = () => { READY.add(url); LOADING.delete(url); }; im.onerror = () => LOADING.delete(url);
+    im.src = url;
+  };
+  // Called when a plan is shown: its print copies load after what the coach is looking at.
+  S.preparePrint = list => {
+    const go = () => (list || []).forEach(e => { if (e && e.img) fetchCopy(S.printCopy(e)); });
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 1200);
+  };
+  // What to print a diagram with: the print copy if it is loaded, else the copy on screen if that is loaded.
+  S.printSrc = e => {
+    const copy = S.printCopy(e); if (!copy) return "";
+    if (READY.has(copy)) return copy;
+    const full = S.imgSrc(e), shown = [...document.querySelectorAll("img[data-full]")].find(i => i.dataset.full === full && i.complete && i.naturalWidth);
+    return shown ? shown.currentSrc : copy;
+  };
+  // The logo already shown in the top bar (no extra download); logo.png if there is none.
+  S.printLogo = () => { const i = document.querySelector(".brand img"); return i && i.complete && i.naturalWidth ? i.currentSrc : "logo.png"; };
+
   // A small copy that fails to load falls back to the original before any other error handler sees the failure.
   document.addEventListener("error", ev => {
     const i = ev.target;

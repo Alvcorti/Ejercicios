@@ -96,7 +96,7 @@ const shownOpt = o => !o.url || (LIB_STATE === "ok" && !!drillOf(o.url) && drill
 // How wide the drill diagram shows in Post-Game (match-observation.css .mopost): one column up to 900 px.
 const DRILL_SIZES = "(max-width: 900px) calc(90vw - 40px), (max-width: 1240px) calc(50vw - 50px), 570px";
 const drillHTML = (d, alt) => `<figure class="modrill">
-    <img ${window.FSCSheet.pic({ img: d.img }, DRILL_SIZES)} alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
+    <img ${window.FSCSheet.pic({ img: d.img }, DRILL_SIZES, [480, 960])} alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
     <figcaption><span>Library drill${d.name ? ": <b>" + esc(d.name) + "</b>" : ""} · tap to enlarge</span><a href="${esc(d.href)}" target="_blank" rel="noopener">Open in the library ↗</a></figcaption>
   </figure>`;
 
@@ -345,6 +345,7 @@ function renderSugg() {
     ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}
     ${dr && view === "post" ? `<button type="button" class="btn moadd" id="moAddNext">Add to next session</button>
       <p class="mohint">Opens Build my session with this drill fixed, its rule and question. Your notes stay here.</p>` : ""}`;
+    if (dr) window.FSCSheet.preparePrint([{ img: dr.img }]);   // the printed summary shows this drill too
   };
   paint();
   $("moUse").hidden = false;
@@ -459,7 +460,7 @@ function reportText() {
 const lines = n => `<div class="pl-lines">${"<span></span>".repeat(n)}</div>`;
 function printHTML() {
   const c = card, d = draft, post = view === "post";
-  const head = `<div class="pl-head"><img src="logo.png" alt="" class="pl-logo"><div><div class="pl-club">${esc((window.CONFIG || {}).club || "Firebirds SC")}</div>
+  const head = `<div class="pl-head"><img src="${esc(window.FSCSheet.printLogo())}" alt="" class="pl-logo"><div><div class="pl-club">${esc((window.CONFIG || {}).club || "Firebirds SC")}</div>
     <div class="pl-kick">Match Observation · ${post ? "Post-Game summary" : "Pre-Game card"}</div></div></div>
     <dl class="pl-tags">${tagsHTML(c)}</dl>
     <p class="pl-match"><b>Match</b> ${esc(matchLabel())}</p>
@@ -481,7 +482,7 @@ function printHTML() {
     const cur = currentOpt(f);
     if (cur) { const p = cur.o, dr = drillOf(p.url);
       tail += `<section class="pl-sugg"><h3>Suggested training activity: ${esc(optName(p))}</h3>
-      ${dr ? `<img class="pl-drill" src="${esc(dr.src)}" alt="">` : ""}
+      ${dr ? `<img class="pl-drill" src="${esc(window.FSCSheet.printSrc({ img: dr.img }))}" alt="">` : ""}
       ${p.setup ? `<p><b>Setup</b> ${esc(cap1(p.setup))}</p>` : ""}${p.rule ? `<p><b>Rule</b> ${esc(cap1(p.rule))}</p>` : ""}${p.ask ? `<p><b>Ask the players</b> ${esc(p.ask)}</p>` : ""}</section>`; }
   }
   tail += pr ? `<section class="pl-prio"><h3>Next session priority</h3><p>${esc(pr)}</p></section>`

@@ -1,29 +1,29 @@
 after · Chromium 157.0.8103.78 · http://localhost:8765/Ejercicios/ · cold cache per page
 screen          page            req  all bytes  diagrams diagram bytes     logo  data dups on screen
 desktop         home             11      73 KB         0          0 KB    21 KB     3    0         0
-desktop         library          45     412 KB        32        350 KB     4 KB     3    0         4   after scrolling: 54 diagrams, 588 KB
-desktop         session-week     20     138 KB         4         61 KB     4 KB     4    0         2
-desktop         session-build    20     148 KB         4         71 KB     4 KB     4    0         3
-desktop         observation      19     127 KB         1         18 KB     4 KB     5    0         1
+desktop         library          45     413 KB        32        350 KB     4 KB     3    0         4   after scrolling: 54 diagrams, 588 KB
+desktop         session-week     20     184 KB         4        107 KB     4 KB     4    0         2
+desktop         session-build    20     193 KB         4        115 KB     4 KB     4    0         3
+desktop         observation      19     140 KB         1         30 KB     4 KB     5    0         1
 desktop-retina  home             11      73 KB         0          0 KB    21 KB     3    0         0
 desktop-retina  library          45     579 KB        32        516 KB     4 KB     3    0         4   after scrolling: 54 diagrams, 875 KB
-desktop-retina  session-week     20     183 KB         4        107 KB     4 KB     4    0         2
-desktop-retina  session-build    20     185 KB         4        108 KB     4 KB     4    0         3
-desktop-retina  observation      19     139 KB         1         30 KB     4 KB     5    0         1
+desktop-retina  session-week     20     184 KB         4        107 KB     4 KB     4    0         2
+desktop-retina  session-build    20     181 KB         4        104 KB     4 KB     4    0         3
+desktop-retina  observation      19     140 KB         1         30 KB     4 KB     5    0         1
 tablet          home             11      73 KB         0          0 KB    21 KB     3    0         0
-tablet          library          29     514 KB        16        452 KB     4 KB     3    0         2   after scrolling: 54 diagrams, 1.47 MB
-tablet          session-week     20     138 KB         4         61 KB     4 KB     4    0         3
-tablet          session-build    20     142 KB         4         66 KB     4 KB     4    0         4
-tablet          observation      19     139 KB         1         30 KB     4 KB     5    0         1
+tablet          library          29     515 KB        16        452 KB     4 KB     3    0         2   after scrolling: 54 diagrams, 1.47 MB
+tablet          session-week     20     184 KB         4        107 KB     4 KB     4    0         3
+tablet          session-build    20     188 KB         4        111 KB     4 KB     4    0         4
+tablet          observation      19     140 KB         1         30 KB     4 KB     5    0         1
 mobile          home             10      69 KB         0          0 KB    17 KB     3    0         0
 mobile          library          20     280 KB         7        204 KB    17 KB     3    0         0   after scrolling: 54 diagrams, 1.47 MB
-mobile          session-week     20     196 KB         4        107 KB    17 KB     4    0         1
-mobile          session-build    20     213 KB         4        123 KB    17 KB     4    0         2
-mobile          observation      19     152 KB         1         30 KB    17 KB     5    0         1
-journey (one visit, desktop, normal cache): 70 requests, 640 KB, exercise data requests 1 in 5 pages
+mobile          session-week     20     197 KB         4        107 KB    17 KB     4    0         1
+mobile          session-build    20     195 KB         4        105 KB    17 KB     4    0         2
+mobile          observation      19     153 KB         1         30 KB    17 KB     5    0         1
+journey (one visit, desktop, normal cache): 70 requests, 686 KB, exercise data requests 1 in 5 pages
    index.html                                                      11 req     73 KB · exercise data 1 · data {'Ejercicios': 1, 'Modules': 1, 'Quiz': 1}
    library.html                                                    38 req    378 KB · exercise data 0 · data {'Modules': 1, 'Quiz': 1}
-   sessions.html#week-2                                            11 req    101 KB · exercise data 0 · data {'Modules': 1, 'Quiz': 1, 'Sesiones': 1}
+   sessions.html#week-2                                            11 req    147 KB · exercise data 0 · data {'Modules': 1, 'Quiz': 1, 'Sesiones': 1}
    match-observation.html#post/u11-12-9v9-attacking-build-play      8 req     69 KB · exercise data 0 · data {'Modules': 1, 'Quiz': 1, 'Match Observation': 1, 'Match Observation Drills': 1}
    library.html                                                     2 req     19 KB · exercise data 0 · data {'Modules': 1, 'Quiz': 1}
 TARGET desktop first-view diagrams < 1 MB: met on every page

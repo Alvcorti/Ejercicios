@@ -93,17 +93,45 @@ with sync_playwright() as p:
     ctx, pg, g, errs = new(b)
     go(pg, "sessions.html#week-2")
     sx = imgs(pg, ".sxpic img")
-    ok("session week: diagrams are small copies (640 px on desktop) with the original kept", len(sx) == 4 and all(c["full"].endswith(".jpg") for c in sx) and chosen_w(sx[0]["cur"]) == 640, [c["cur"][-30:] for c in sx])
+    ok("session week: diagrams are small copies (960 px on desktop, the same copy the PDF uses) with the original kept", len(sx) == 4 and all(c["full"].endswith(".jpg") for c in sx) and chosen_w(sx[0]["cur"]) == 960, [c["cur"][-30:] for c in sx])
     ok("session week: diagrams keep their proportions (height auto)", all(abs(c["cw"] / 1.777 - pg.eval_on_selector(".sxpic img", "i => i.getBoundingClientRect().height")) < 25 for c in sx[:1]))
     pg.click(".sxpic img"); pg.wait_for_timeout(300)
     z = pg.eval_on_selector(".zoomv img", "i => i.src")
     ok("session: zoom on a small copy opens the original JPG", z.endswith("rondo-4v2.jpg") and "thumbs" not in z, z)
     pg.keyboard.press("Escape")
-    pg.evaluate("dispatchEvent(new Event('beforeprint'))"); pg.wait_for_timeout(300)
-    ps = pg.eval_on_selector_all("#printSheet img", "els => els.map(i => i.getAttribute('src'))")
-    ok("session: the printed plan uses the original JPGs", len([s for s in ps if s.endswith(".jpg")]) == 4 and not any("thumbs" in s for s in ps), ps)
-    pg.evaluate("dispatchEvent(new Event('afterprint'))")
     ok("session: no JS errors", not errs, errs[:2]); ctx.close()
+
+    # ---------- Printing: the PDF only uses pictures that are already loaded, so it opens at once with every diagram ----------
+    HOOK = "() => { window.__printed = null; window.print = () => { window.__printed = [...document.querySelectorAll('#printSheet img, #moPrint img')].map(i => ({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0})); }; }"
+    for path, btn in [("sessions.html#week-2", "#weekPrint"), ("sessions.html#build", "#bPrint")]:
+        ctx, pg, g, errs = new(b)
+        go(pg, path)
+        if btn == "#bPrint":
+            pg.select_option("#bAge", "U11-U12"); pg.select_option("#bPlayers", "12"); pg.click("#bN [data-n='4']"); pg.click("#bForm button[type=submit]"); pg.wait_for_timeout(300)
+            for i in range(pg.locator("[data-org]").count()): pg.locator("[data-org]").nth(i).select_option(index=1)
+        pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(2800)          # the print copies load in the background
+        pg.evaluate(HOOK)
+        printed = pg.evaluate(f"() => {{ document.querySelector('{btn}').click(); return window.__printed; }}")   # in the same click
+        diag = [x for x in printed or [] if "logo" not in x["src"]]
+        ok(f"{path}: Print opens at once, inside the click (Safari needs it)", printed is not None, printed)
+        ok(f"{path}: every diagram and the logo are loaded when the print starts", printed and all(x["ok"] for x in printed) and len(diag) == 4, printed)
+        ok(f"{path}: diagrams print with the 960 px copy (about 200 dpi on paper), the logo with the one in the top bar",
+           all(re.search(r"-960\.jpg\?v=", x["src"]) for x in diag) and any("thumbs/logo-96.png" in x["src"] for x in printed), [x["src"][-40:] for x in printed or []])
+        pg.evaluate("dispatchEvent(new Event('afterprint'))"); ctx.close()
+    # Ctrl+P before the print copies have loaded (a 1100 px screen shows the 480 px copies): the copies on screen are used.
+    ctx, pg, g, errs = new(b, 1100, 900, 1)
+    pg.route("**/*-960.jpg*", lambda r: r.abort())
+    go(pg, "sessions.html#week-2", 2800)
+    snap = pg.evaluate("() => { dispatchEvent(new Event('beforeprint')); return [...document.querySelectorAll('#printSheet img')].map(i => ({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0})); }")
+    ok("Ctrl+P / browser menu: printed at once with every picture loaded (the copies on screen if the print copies aren't ready)",
+       len(snap) == 5 and all(x["ok"] for x in snap) and all("-480.jpg" in x["src"] for x in snap if "logo" not in x["src"]), snap)
+    pg.evaluate("dispatchEvent(new Event('afterprint'))"); ctx.close()
+    # Post-Game summary print: the drill and the logo are loaded when printing.
+    ctx, pg, g, errs = new(b)
+    go(pg, f"match-observation.html#post/{CARD}"); pg.click("[data-focus='1']"); pg.wait_for_timeout(2800)
+    snap = pg.evaluate("() => { dispatchEvent(new Event('beforeprint')); return [...document.querySelectorAll('#moPrint img')].map(i => ({src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0})); }")
+    ok("Post-Game print: the drill (960 px copy) and the logo are loaded when printing", len(snap) == 2 and all(x["ok"] for x in snap) and any("3v2-build-up-960" in x["src"] for x in snap), snap)
+    ctx.close()
 
     ctx, pg, g, errs = new(b)
     go(pg, f"match-observation.html#post/{CARD}"); pg.click("[data-focus='1']"); pg.wait_for_timeout(600)
@@ -140,7 +168,7 @@ with sync_playwright() as p:
     # Which copy each screen gets: never blurry (copy at least ~90% of the pixels needed), never the full JPG.
     for (w, h, dpr, path, sel, want) in [(1440, 900, 2, "library.html", ".card .thumb img", 640), (768, 1024, 2, "library.html", ".card .thumb img", 960),
                                          (390, 844, 3, "library.html", ".card .thumb img", 960), (390, 844, 1, "library.html", ".card .thumb img", 480),
-                                         (1440, 900, 2, "sessions.html#week-2", ".sxpic img", 960), (390, 844, 2, "sessions.html#week-2", ".sxpic img", 640),
+                                         (1440, 900, 2, "sessions.html#week-2", ".sxpic img", 960), (390, 844, 2, "sessions.html#week-2", ".sxpic img", 960),
                                          (1100, 900, 1, "library.html", ".card .thumb img", 480), (1100, 900, 1, "sessions.html#week-2", ".sxpic img", 480)]:
         ctx, pg, g, errs = new(b, w, h, dpr)
         go(pg, path)

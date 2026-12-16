@@ -24,6 +24,7 @@ const minutes = s => { s = String(s); const m = s.match(/(\d+)\s*x\s*(\d+)/i); i
 // The original diagram (print and zoom); the page shows a small copy that fits the screen (sheet.js pic).
 const imgSrc = e => window.FSCSheet.imgSrc(e);
 // How wide a session diagram shows: one column up to 760 px, then next to the text (sessions.css .sx).
+// Copies of 480 and 960 px only: on most screens that is the 960 px copy, the same one the PDF uses (no second download).
 const SX_SIZES = "(max-width: 760px) calc(90vw - 88px), (max-width: 1290px) calc(47vw - 60px), 525px";
 let EX = [];
 // The library comes from the shared adapter (sheet.js): same columns, visibility and references as the other pages.
@@ -40,7 +41,7 @@ function exHTML(e, n, swap, extra = "", swapOff = "") {
     : /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   return `<article class="sx">
     <div class="sxn">${n}</div>
-    <div class="sxpic">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, SX_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async" data-zoom title="Tap to enlarge">` : ""}</div>
+    <div class="sxpic">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, SX_SIZES, [480, 960])} alt="${esc(e.name)}" loading="lazy" decoding="async" data-zoom title="Tap to enlarge">` : ""}</div>
     <div class="sxinfo">
       <span class="cat">${esc(e.cat)}</span>
       <h3>${esc(e.name)}</h3>
@@ -123,6 +124,7 @@ function renderWeek(ai, key) {
       ${s.notes ? `<p class="snotes">${esc(s.notes)}</p>` : ""}
     </div>` + (W.warn ? `<p class="note warn"><b>${esc(W.warn)}</b> The rest of the plan is below; check with your director before running it.</p>` : "")
     + ex.map((e, j) => e.missing ? `<p class="note">Exercise ${j + 1}: "${esc(e.name)}" isn't available in the library right now.</p>` : exHTML(e, j + 1, false)).join("");
+  window.FSCSheet.preparePrint(W.found);
 }
 $("weekPick").addEventListener("change", () => {
   clearSheet();
@@ -134,7 +136,7 @@ $("weekBody").addEventListener("click", e => {
   $("weekBody").innerHTML = `<p class="note">Loading…</p>`;
   window.FSCSheet.rows && loadSess().then(() => renderWeek(curAge(), curWeekKey()));
 });
-$("weekPrint").addEventListener("click", () => printSession());
+$("weekPrint").addEventListener("click", () => printSession($("weekPrint")));
 // The browser's own print (Cmd/Ctrl+P) uses the same source as the buttons: whatever this view shows now.
 window.addEventListener("beforeprint", () => fillSheet());
 window.addEventListener("afterprint", () => clearSheet());
@@ -298,6 +300,7 @@ function showBuilt() {
   }
   clearSheet();
   refreshBuild();
+  window.FSCSheet.preparePrint(built.map(x => x.e));
 }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
@@ -371,7 +374,7 @@ $("bForm").addEventListener("change", e => {
 });
 $("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
 $("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
-$("bPrint").addEventListener("click", () => printSession());
+$("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
 $("bBody").addEventListener("change", e => {
   const s = e.target.closest("[data-org]"); if (!s || pending()) return;
@@ -408,14 +411,14 @@ function bodyHTML(e) {
   const { text, pts } = splitDesc(e.desc);
   const side = pts.length ? `<div class="pside"><h3>Coaching points</h3><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`
     : `<div class="pside">${text ? `<p>${esc(text)}</p>` : "<i>No description yet.</i>"}</div>`;
-  return `<div class="pbody">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="">` : ""}${side}</div>${pts.length && text ? `<p class="ptext">${esc(text)}</p>` : ""}`;
+  return `<div class="pbody">${imgSrc(e) ? `<img src="${esc(window.FSCSheet.printSrc(e))}" alt="">` : ""}${side}</div>${pts.length && text ? `<p class="ptext">${esc(text)}</p>` : ""}`;
 }
 function printHTML(p) {
   const club = esc(C.club || "Firebirds SC");
   const facts = e => [["Players", e.players], ["Space", e.space], ["Time", e.dur], ["Equipment", e.equip]].filter(f => f[1])
     .map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join("");
   return `<header class="phead">
-      <img src="logo.png" alt="" class="plogo" onerror="this.remove()">
+      <img src="${esc(window.FSCSheet.printLogo())}" alt="" class="plogo" onerror="this.remove()">
       <div class="ptop"><span class="pclub">${club} · Session plan</span><span class="pkick">${esc(p.kicker)}</span></div>
     </header>
     <h1 class="ptitle">${esc(p.title)}</h1>
@@ -446,13 +449,20 @@ function fillSheet() {
   $("printSheet").innerHTML = plan ? printHTML(plan) : `<p class="pempty">${esc(empty)}</p>`;
   return plan;
 }
-function printSession() {
+function printSession(btn) {
   const plan = fillSheet();
   if (!plan) return;
-  const box = $("printSheet");
-  const imgs = [...box.querySelectorAll("img")].filter(i => !i.complete);
-  // Wait for the diagrams to load so none is missing from the PDF.
-  Promise.race([Promise.all(imgs.map(i => new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 4000))]).then(() => window.print());
+  const waiting = [...$("printSheet").querySelectorAll("img")].filter(i => !i.complete);
+  // Usually every picture is already loaded (sheet.js printSrc): print at once, still inside the click,
+  // which Safari needs to open its print window.
+  if (!waiting.length) return window.print();
+  // Otherwise wait for the diagrams so none is missing from the PDF, and show it on the button.
+  const label = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Preparing the PDF…"; }
+  Promise.race([Promise.all(waiting.map(i => new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 10000))]).then(() => {
+    if (btn) { btn.textContent = label; btn.disabled = false; if (btn.id === "bPrint") refreshBuild(); }
+    window.print();
+  });
 }
 
 /* ---------- Routing: #week-<age index> or #build ---------- */

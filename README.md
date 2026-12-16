@@ -30,7 +30,7 @@ La hoja tiene que estar compartida como **"Cualquier persona con el enlace → L
 - `index.html`, `styles.css`, `app.js`: la web.
 - `config.js`: el ID de la hoja y el nombre del club.
 - Las imágenes `.jpg`: diagramas de los ejercicios. `logo.png`: escudo del club.
-- `thumbs/`: copias pequeñas de los diagramas (480, 640 y 960 px) y del escudo, y `thumbs/index.js`, la lista que leen las páginas. Las crea `tools/make_thumbs.py`; no se editan a mano. La página elige la copia que corresponde a la pantalla; ampliar, descargar e imprimir usan siempre el JPG original.
+- `thumbs/`: copias pequeñas de los diagramas (480, 640 y 960 px) y del escudo, y `thumbs/index.js`, la lista que leen las páginas. Las crea `tools/make_thumbs.py`; no se editan a mano. La página elige la copia que corresponde a la pantalla; ampliar y descargar usan siempre el JPG original. El PDF de una sesión (Print / Save as PDF) usa la copia de 960 px, unos 200 ppp en papel, que ya está cargada: así se abre al momento y con todos los diagramas.
 - `.github/workflows/thumbs.yml`: ejecuta `tools/make_thumbs.py` cuando se sube o cambia un diagrama en `main`, guarda las copias y vuelve a publicar la web. También se puede lanzar a mano en *Actions → Diagram thumbnails → Run workflow*.
 - `content-check.html` (no está en el menú): incidencias de contenido, entre ellas los diagramas publicados que aún no tienen copias pequeñas.
 
