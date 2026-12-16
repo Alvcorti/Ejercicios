@@ -120,3 +120,4 @@
 @media print{.pl-match{margin:0 0 8px;font-size:10pt}.pl-match b{font:700 7.5pt Karla,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-right:4px}}
 .momatch input{text-transform:none;letter-spacing:0}
 @media(max-width:560px){.momatch .fsel:nth-child(2),.momatch .fsel:nth-child(3){flex:1 1 calc(50% - 6px)}}
+.moadd{margin-top:12px;width:100%;flex:none}

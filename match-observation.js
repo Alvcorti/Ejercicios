@@ -336,7 +336,9 @@ function renderSugg() {
       ${o.ask ? `<div><dt>Ask the players</dt><dd>“${esc(o.ask.replace(/^["“]|["”]$/g, ""))}”</dd></div>` : ""}
     </dl>
     ${dr && dr.desc ? `<details class="modesc"><summary>How the drill works</summary><p>${esc(dr.desc)}</p></details>` : ""}
-    ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}`;
+    ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}
+    ${dr && view === "post" ? `<button type="button" class="btn moadd" id="moAddNext">Add to next session</button>
+      <p class="mohint">Opens Build my session with this drill fixed, its rule and question. Your notes stay here.</p>` : ""}`;
   };
   paint();
   $("moUse").hidden = false;
@@ -360,7 +362,22 @@ $("moFocus").addEventListener("click", e => {
   $("moFocus").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.focus === draft.focus));
   renderSugg();
 });
+// Post-Game only: fix the drill shown, with its rule and question, in the next session (this device only, no notes).
+let adding = false;
+function addToNextSession() {
+  if (adding || view !== "post" || (draft.focus !== 0 && draft.focus !== 1)) return;   // a double click adds it once
+  const f = draft.focus, cur = currentOpt(f), dr = cur && drillOf(cur.o.url);
+  if (!dr || !dr.visible) return;
+  adding = true;
+  const alts = optionsFor(card, f).filter(o => o !== cur.o).map(o => ({ o, d: drillOf(o.url) })).filter(x => x.d && x.d.visible && x.d.key !== dr.key)
+    .map(x => ({ id: x.d.key, name: x.d.name, level: x.o.level, rule: cap1(x.o.rule), ask: x.o.ask }));
+  const pin = { id: dr.key, name: dr.name, card: card.id, age: curAgeOf(), principle: card.principle, watch: String(f + 1),
+    behaviour: card["watch_" + (f + 1)], level: cur.o.level, rule: cap1(cur.o.rule), ask: cur.o.ask, alts, fresh: true, added: Date.now() };
+  try { localStorage.setItem("fsc-s-pin", JSON.stringify(pin)); } catch (e) { adding = false; status("Couldn't save the block on this device (storage blocked)."); return; }
+  location.href = "sessions.html#build";
+}
 $("moSugg").addEventListener("click", e => {
+  if (e.target.closest("#moAddNext")) return addToNextSession();
   if (!e.target.closest("#moAlt") || (draft.focus !== 0 && draft.focus !== 1)) return;
   draft.alt[draft.focus] = (draft.alt[draft.focus] || 0) + 1; save();
   renderSugg();

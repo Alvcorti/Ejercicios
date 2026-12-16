@@ -10,6 +10,7 @@ const yes = v => !/^(no|false|0)$/i.test(fold(v || "yes"));
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("fsc-s-" + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem("fsc-s-" + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem("fsc-s-" + k); } catch (e) {} },
 };
 // Reads a column by the start of its header, in Spanish or English.
 const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return r[k]; } return ""; };
@@ -185,13 +186,54 @@ function choose(pool, target, used) {
 const poolFor = (kind, b) => kind === "match" ? EX.filter(e => fits(e, b, true))
   : kind === "general" ? EX.filter(e => fits(e, b, false) && !fitsObj(e, b)) : EX.filter(e => fits(e, b, false));
 const usedEx = () => built.map(x => x.e);
+
+/* ---------- A block chosen in a match observation (Post-Game "Add to next session") ----------
+   Saved on this device only: exercise ID, behaviour, rule and question. No notes, nothing in the URL. */
+let PIN = store.get("pin");
+const pinEx = () => PIN && byName(PIN.id);          // only if the library still publishes it
+// Can the block go into a session with these filters? If not, why, and what the coach can do instead.
+function pinCheck(b) {
+  if (!PIN) return null;
+  const e = pinEx(), fixes = [];
+  if (!e) return { ok: false, why: `"${PIN.name}" isn't published in the library right now.`, fixes: [{ label: "Remove the block", remove: true }] };
+  const probs = [];
+  if (b.age && !fitsAge(e, b)) { probs.push(`it is for ${e.age}, not ${b.age}`); if (PIN.age && PIN.age !== b.age) fixes.push({ label: `Use ${PIN.age}`, set: { age: PIN.age } }); }
+  if (b.players && !fitsPlayers(e, b)) { const need = (playerRange(e.players) || [0])[0]; probs.push(`it needs at least ${need} players and you have ${b.players}`); fixes.push({ label: `Use ${need} players`, set: { players: String(need) } }); }
+  (PIN.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
+  fixes.push({ label: "Remove the block", remove: true });
+  return { ok: !probs.length, e, why: probs.length ? `${e.name} can't go in this session: ${probs.join(" and ")}.` : "", fixes };
+}
+function renderPin() {
+  const box = $("bPin"); if (!box) return;
+  if (!PIN) { box.innerHTML = ""; return; }
+  const c = pinCheck(B), inPlan = built.some(x => x.kind === "pinned");
+  box.innerHTML = `<div class="spin${c.ok ? "" : " bad"}">
+    <p class="spink">From your match observation · ${esc(PIN.principle || "")}${PIN.watch ? ", Watch " + esc(PIN.watch) : ""}${PIN.age ? " · " + esc(PIN.age) : ""}</p>
+    <h3>${esc(PIN.name)}</h3>
+    ${PIN.behaviour ? `<p class="spinb">${esc(PIN.behaviour)}</p>` : ""}
+    ${!c.ok ? `<p class="spinw"><b>${esc(c.why)}</b> Choose an alternative:</p><div class="sfix">${c.fixes.map((f, i) => `<button type="button" class="btn ghost" data-pinfix="${i}">${esc(f.label)}</button>`).join("")}</div>`
+      : `<p class="spinok">${inPlan ? "It is fixed in your plan below; Generate again keeps it." : "Build the session to add it."}</p>`}
+    <div class="sfix"><a class="btn ghost" href="match-observation.html#post/${encodeURIComponent(PIN.card || "")}">← Back to the match</a>
+      ${c.ok ? `<button type="button" class="btn ghost" data-pinfix="remove">Remove from this session</button>` : ""}</div>
+    <p class="mohint">Removing the block doesn't touch your match notes.</p></div>`;
+}
+function removePin() {
+  PIN = null; store.del("pin");
+  built = built.filter(x => x.kind !== "pinned");
+  showBuilt();
+}
+
 function build() {
   B = readForm(); MISS = null;
-  const kind = B.obj ? "match" : "any", pool = poolFor(kind, B), used = [];
-  if (!pool.length) { built = []; MISS = diagnose(B); showBuilt(); return; }
+  const kind = B.obj ? "match" : "any", pc = pinCheck(B), pinned = pc && pc.ok ? pc.e : null;
+  const pool = poolFor(kind, B).filter(e => e !== pinned), used = pinned ? [pinned] : [];
+  // The pinned block takes the slot of the session closest to its stage; the others are chosen around it.
+  const targets = PLAN[B.n].slice();
+  if (pinned) targets.splice(targets.reduce((bi, t, j) => Math.abs(t - stage(pinned)) < Math.abs(targets[bi] - stage(pinned)) ? j : bi, 0), 1);
+  if (!pool.length) MISS = diagnose(B);
   // Only exercises that really work on the concept; never fill the plan with others without asking.
-  for (const t of PLAN[B.n]) { const e = choose(pool, t, used); if (e) used.push(e); }
-  built = used.sort((a, b) => stage(a) - stage(b)).map(e => ({ e, kind, org: "" }));
+  for (const t of targets) { const e = choose(pool, t, used); if (e) used.push(e); }
+  built = used.sort((a, b) => stage(a) - stage(b)).map(e => ({ e, kind: e === pinned ? "pinned" : kind, org: "" }));
   showBuilt();
 }
 // Adds general exercises (clearly marked as not working on the concept) to complete the number asked for.
@@ -228,22 +270,26 @@ function timeInfo(list) {
       (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
 }
 const orgNeeded = () => built.map((x, j) => ({ x, j, sq: squad(x.e, B) })).filter(o => o.sq && !o.x.org);
-const tagFor = x => x.kind === "match" ? `Works on ${B.obj}` : x.kind === "general" ? `General exercise · not ${B.obj}` : "";
+const tagFor = x => x.kind === "pinned" ? `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}`
+  : x.kind === "match" ? `Works on ${B.obj}` : x.kind === "general" ? `General exercise · not ${B.obj}` : "";
 function itemExtra(x, j) {
   const sq = squad(x.e, B), tag = tagFor(x);
-  return (tag ? `<p class="sxtag ${x.kind}">${esc(tag)}</p>` : "") + (sq ? `<label class="sxorg noprint"><span>Uses ${sq.active} of your ${sq.have} players. How will everybody take part?</span>
+  return (tag ? `<p class="sxtag ${x.kind}">${esc(tag)}</p>` : "") +
+    (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") + (sq ? `<label class="sxorg noprint"><span>Uses ${sq.active} of your ${sq.have} players. How will everybody take part?</span>
       <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === x.org ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "");
 }
 function showBuilt() {
-  if (MISS) {
+  renderPin();
+  if (MISS && !built.length) {
     $("bBody").innerHTML = `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}
       <p>We don't build a ${esc(B.obj || "")} session with exercises that don't work on it. Choose what to change:</p>
       <div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>`;
   } else {
-    $("bBody").innerHTML = built.length ? built.map((x, j) => {
-      const alt = poolFor(x.kind, B).filter(e => !usedEx().includes(e)).length;
-      return exHTML(x.e, j + 1, true, itemExtra(x, j), alt ? "" : "No other exercise fits these filters");
-    }).join("") : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`;
+    $("bBody").innerHTML = (built.length ? built.map((x, j) => {
+      const alt = x.kind === "pinned" ? 0 : poolFor(x.kind, B).filter(e => !usedEx().includes(e)).length;
+      return exHTML(x.e, j + 1, true, itemExtra(x, j), x.kind === "pinned" ? "Fixed from your match" : alt ? "" : "No other exercise fits these filters");
+    }).join("") : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`)
+      + (MISS ? `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}<div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>` : "");
   }
   clearSheet();
   refreshBuild();
@@ -265,6 +311,7 @@ function refreshBuild() {
   $("bBody").classList.toggle("stale", stale);
   $("bPrint").disabled = stale || !built.length || !!orgs.length;
   $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix]").forEach(b => { b.disabled = stale; });
+  if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale; });
   saveBuild();
 }
 // The plan the builder can print: only one that matches the filters on screen and is ready to run.
@@ -273,7 +320,8 @@ function buildPrint() {
   const T = timeInfo(built), matches = built.filter(x => x.kind === "match").length;
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
     title: B.obj ? B.obj + " session" : "Training session", notes: "",
-    ex: built.map(x => Object.assign({}, x.e, { ptag: tagFor(x), porg: x.org && `${B.players} players: ${x.org}` })),
+    ex: built.map(x => Object.assign({}, x.e, { ptag: tagFor(x), porg: x.org && `${B.players} players: ${x.org}`,
+      prule: x.kind === "pinned" && PIN ? PIN.rule : "", pask: x.kind === "pinned" && PIN ? PIN.ask : "", pbeh: x.kind === "pinned" && PIN ? PIN.behaviour : "" })),
     meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${matches} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
       `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
       T.target && `<span><b>Target</b> ${T.target} min (${T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over"})</span>`].filter(Boolean).join("") };
@@ -290,8 +338,15 @@ function initForm() {
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
   // Older saved plans only kept names: work out whether each one works on the concept.
   const items = SAVED.items || (SAVED.names || []).map(name => ({ name }));
-  built = items.map(it => { const e = byName(it.id || it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean);
+  built = items.map(it => { const e = byName(it.id || it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean)
+    .filter(x => x.kind !== "pinned" || (PIN && pinEx() === x.e));
   setForm(SAVED.form || B);
+  // Just arrived from Post-Game: use the age group of the observation and build with the block fixed.
+  if (PIN && PIN.fresh) {
+    PIN.fresh = false; store.set("pin", PIN);
+    if (PIN.age && AGES.some(a => a[0] === PIN.age)) $("bAge").value = PIN.age;
+    build(); return;
+  }
   showBuilt();
 }
 // Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
@@ -308,11 +363,22 @@ $("bBody").addEventListener("change", e => {
   const s = e.target.closest("[data-org]"); if (!s || pending()) return;
   built[+s.dataset.org].org = s.value; clearSheet(); refreshBuild();
 });
+$("bPin") && $("bPin").addEventListener("click", e => {
+  const b = e.target.closest("[data-pinfix]"); if (!b || pending()) return;
+  if (b.dataset.pinfix === "remove") return removePin();
+  const f = pinCheck(B).fixes[+b.dataset.pinfix]; if (!f) return;
+  if (f.remove) return removePin();
+  if (f.set) { setForm(Object.assign(readForm(), f.set)); build(); return; }
+  // Another drill written for the same behaviour, with its own rule and question.
+  const a = PIN.alts[f.alt]; PIN = Object.assign({}, PIN, { id: a.id, name: a.name, level: a.level, rule: a.rule, ask: a.ask, alts: PIN.alts.filter((_, i) => i !== f.alt).concat([{ id: PIN.id, name: PIN.name, level: PIN.level, rule: PIN.rule, ask: PIN.ask }]) });
+  store.set("pin", PIN); build();
+});
 $("bBody").addEventListener("click", e => {
   const f = e.target.closest("[data-fix]");
   if (f && MISS && !pending()) { setForm(Object.assign(readForm(), MISS.fixes[+f.dataset.fix].set)); build(); return; }
   const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
-  const k = +b.dataset.swap, old = built[k], next = choose(poolFor(old.kind, B), stage(old.e), usedEx());
+  const k = +b.dataset.swap, old = built[k]; if (old.kind === "pinned") return;
+  const next = choose(poolFor(old.kind, B), stage(old.e), usedEx());
   if (next) { built[k] = { e: next, kind: old.kind, org: "" }; built.sort((a, b) => stage(a.e) - stage(b.e)); showBuilt(); }
 });
 
@@ -344,6 +410,7 @@ function printHTML(p) {
     <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
       <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span>${e.ptag ? `<span class="ptag">${esc(e.ptag)}</span>` : ""}</div></div>
       ${e.porg ? `<p class="porg"><b>Organisation</b> ${esc(e.porg)}</p>` : ""}
+      ${e.pbeh ? `<p class="porg"><b>Behaviour</b> ${esc(e.pbeh)}</p>` : ""}${e.prule ? `<p class="porg"><b>Rule</b> ${esc(e.prule)}</p>` : ""}${e.pask ? `<p class="porg"><b>Ask the players</b> ${esc(e.pask)}</p>` : ""}
       ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
       ${bodyHTML(e)}
     </li>`).join("")}</ol>
