@@ -5,7 +5,8 @@
   function open(el) {
     close(); last = document.activeElement;
     box = document.createElement("div"); box.className = "zoomv"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Diagram, full screen"); box.setAttribute("aria-modal", "true");
-    const pic = el.tagName === "IMG" ? Object.assign(new Image(), { src: el.currentSrc || el.src, alt: el.alt }) : el.cloneNode(true);
+    // A diagram shown as a small copy (srcset) enlarges to its original JPG (data-full), never to the small copy.
+    const pic = el.tagName === "IMG" ? Object.assign(new Image(), { src: (el.dataset && el.dataset.full) || el.currentSrc || el.src, alt: el.alt }) : el.cloneNode(true);
     if (pic.tagName.toLowerCase() === "svg") { const vb = (el.getAttribute("viewBox") || "").split(/\s+/).map(Number); if (vb[3]) pic.style.setProperty("--ar", vb[2] / vb[3]); pic.removeAttribute("width"); pic.removeAttribute("height"); }
     const x = document.createElement("button"); x.type = "button"; x.className = "zoomx"; x.setAttribute("aria-label", "Close"); x.textContent = "✕";
     box.append(pic, x); document.body.appendChild(box); document.documentElement.style.overflow = "hidden"; x.focus();

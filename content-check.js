@@ -13,7 +13,8 @@ const normOpt = r => ({ card: col(r, "card_id", "id tarjeta"), watch: col(r, "wa
   url: col(r, "drill_url", "url ejercicio", "url"), rule: col(r, "rule"), ask: col(r, "ask"), row: col(r, "fila csv original") });
 let STATE = null;
 
-Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILLS || [], "card_id"), tab("Match Observation", window.MATCH_OBS || [], "watch_1"), tab("Sesiones", [])]).then(([L, D, C, SE]) => {
+// Always the sheet as it is now (not the copy kept on this device for coaches).
+Promise.all([S.library({ fresh: true }), tab("Match Observation Drills", window.MATCH_OBS_DRILLS || [], "card_id"), tab("Match Observation", window.MATCH_OBS || [], "watch_1"), tab("Sesiones", [])]).then(([L, D, C, SE]) => {
   const opts = D.rows.map(normOpt).filter(o => o.card && o.url);
   const cards = C.rows.map(r => ({ id: col(r, "id"), principle: col(r, "principle"), age: col(r, "age_group"), w1: col(r, "watch_1"), w2: col(r, "watch_2") })).filter(c => c.id);
   const dest = [...new Set(opts.map(o => S.refKey(o.url)))];
@@ -38,7 +39,7 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
   const n = bad.length + empty.length + missingDest.length + sess.length + orphan.length + clash.length + ageBad.length;
   $("ccOut").innerHTML = `
     <p>${n ? `<span class="ccbad">${n} incident${n === 1 ? "" : "s"} to review.</span>` : `<span class="ccok">No incidents.</span>`}
-      <span class="ccnote">Library read ${L.loadedAt.toLocaleString()}. Options from ${D.live ? "the sheet" : "the bundled copy (sheet tab not readable)"}; cards from ${C.live ? "the sheet" : "the bundled copy"}.</span></p>
+      <span class="ccnote">${L.error ? `<b class="ccbad">The sheet couldn't be read now (${esc(S.why(L.error))}): this is the copy saved on this device.</b> ` : ""}Library read ${L.loadedAt.toLocaleString()}. Options from ${D.live ? "the sheet" : "the bundled copy (sheet tab not readable)"}; cards from ${C.live ? "the sheet" : "the bundled copy"}.</span></p>
     <div class="ccsum">
       <div><b>${opts.length}</b>drill options</div><div><b>${dest.length}</b>library destinations</div>
       <div><b>${hiddenDest.length}</b>destinations hidden</div><div><b>${missingDest.length}</b>destinations not found</div>
@@ -58,10 +59,13 @@ Promise.all([S.library(), tab("Match Observation Drills", window.MATCH_OBS_DRILL
     <section class="ccsec"><h2>Options for a card that doesn't exist</h2>${table(["Card", "Watch", "Drill"], orphan.map(o => [o.card, o.watch, S.refKey(o.url)]))}</section>
     <section class="ccsec"><h2>Weekly sessions with a hidden or missing exercise</h2>${table(["Age", "Week", "Exercise", "State"], sess.map(x => [x.age, x.week, x.ref, x.rec ? "hidden" : "not in the library"]))}</section>
     <section class="ccsec"><h2>References shared by two exercises</h2>${table(["Reference", "Exercise", "Also"], clash)}</section>
+    <section class="ccsec"><h2>Published diagrams without small copies</h2><p class="ccnote">Not an error: these pages show the full-size JPG (slower to load) until tools/make_thumbs.py runs, which GitHub does by itself when a diagram is uploaded (Actions → Diagram thumbnails).
+      ${L.visible.filter(e => e.img && S.thumbsOf(e.img)).length} of ${L.visible.filter(e => e.img).length} published diagrams have small copies.</p>
+      ${table(["Exercise", "Diagram", "Why"], L.visible.filter(e => e.img && !S.thumbsOf(e.img)).map(e => [e.name, e.img, /^https?:/i.test(e.img) ? "image stored outside the site" : /[\/\\]/.test(e.img) ? "image in a subfolder" : "no small copies yet"]))}</section>
     <section class="ccsec"><h2>Pending resources (published exercises)</h2><p class="ccnote">Editorial list, not errors: the library shows these honestly (no empty player, no invented content).
       ${L.visible.filter(e => S.isVideo(e.vid)).length} of ${L.visible.length} published exercises have a real video.</p>
       ${table(["Exercise", "Missing or to review"], L.visible.map(e => [e.name, [!e.desc && "description", !e.vid && "video", e.vid && !S.isVideo(e.vid) && (/^https?:/i.test(e.vid) ? "video column links to a web page, not a video" : "video column has text, not a link"), !e.img && "diagram"].filter(Boolean).join(" · ")]).filter(r => r[1]))}</section>`;
-}).catch(e => { $("ccOut").innerHTML = `<p class="ccbad">Couldn't read the library: ${esc(e && e.message)}. Check the connection and that the sheet is shared.</p>`; });
+}).catch(e => { $("ccOut").innerHTML = `<p class="ccbad">Couldn't read the library: ${esc(S.why(e))}. Check the connection and that the sheet is shared.</p>`; });
 
 // Control file: compare by card, watch, level and drill.
 $("ccFile").addEventListener("change", ev => {

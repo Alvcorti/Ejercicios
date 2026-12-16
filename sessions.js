@@ -21,11 +21,14 @@ const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
 const STAGE = { "technical": 1, "rondo": 2, "possession game": 3, "position game": 3, "situation game": 4, "finishing": 4, "game": 5 };
 const stage = e => STAGE[fold(e.cat)] || 3;
 const minutes = s => { s = String(s); const m = s.match(/(\d+)\s*x\s*(\d+)/i); if (m) return m[1] * m[2]; const n = s.match(/\d+/); return n ? +n[0] : 0; };
-const imgSrc = e => !e.img ? "" : /^https:\/\//i.test(e.img) ? e.img : encodeURI(e.img);
+// The original diagram (print and zoom); the page shows a small copy that fits the screen (sheet.js pic).
+const imgSrc = e => window.FSCSheet.imgSrc(e);
+// How wide a session diagram shows: one column up to 760 px, then next to the text (sessions.css .sx).
+const SX_SIZES = "(max-width: 760px) calc(90vw - 88px), (max-width: 1290px) calc(47vw - 60px), 525px";
 let EX = [];
 // The library comes from the shared adapter (sheet.js): same columns, visibility and references as the other pages.
 let LIB = null;
-const loadEx = () => window.FSCSheet.library().then(L => { LIB = L; EX = L.visible; return EX; });
+const loadEx = fresh => (fresh ? window.FSCSheet.refreshLibrary() : window.FSCSheet.library()).then(L => { LIB = L; EX = L.visible; window.FSCSheet.syncLine($("libSync"), L); return EX; });
 // A published exercise from a name, image or ID; hidden or unknown references give nothing.
 const byName = n => { const e = LIB && LIB.resolve(n); return e && e.visible ? e : undefined; };
 
@@ -37,7 +40,7 @@ function exHTML(e, n, swap, extra = "", swapOff = "") {
     : /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   return `<article class="sx">
     <div class="sxn">${n}</div>
-    <div class="sxpic">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="${esc(e.name)}" loading="lazy" data-zoom title="Tap to enlarge">` : ""}</div>
+    <div class="sxpic">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, SX_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async" data-zoom title="Tap to enlarge">` : ""}</div>
     <div class="sxinfo">
       <span class="cat">${esc(e.cat)}</span>
       <h3>${esc(e.name)}</h3>
@@ -71,16 +74,16 @@ const weekRange = mon => { const a = new Date(mon * DAY), z = new Date((mon + 6)
   return a.getUTCMonth() === z.getUTCMonth() ? `${fmtDay(mon, false)}–${z.getUTCDate()}, ${z.getUTCFullYear()}` : `${fmtDay(mon, false)}–${fmtDay(mon + 6)}`; };
 // Status column (optional): only published sessions reach coaches. Older rows without it count as published.
 const statusOf = v => { v = fold(v); return /draft|borrador/.test(v) ? "draft" : /example|ejemplo/.test(v) ? "example" : "published"; };
-let SESS = [], SESS_ERR = false;
-const loadSess = () => window.FSCSheet.rows("Sesiones").then(rows => {
-  SESS_ERR = false;
+let SESS = [], SESS_ERR = null;
+const loadSess = () => window.FSCSheet.rows("Sesiones", { need: ["edad|age", "fecha|date|start", "ejercicio 1|exercise 1"] }).then(rows => {
+  SESS_ERR = null;
   SESS = rows.map(r => { const day = parseDay(pick(r, "fecha", "date", "start"));
     return { age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), day, mon: day == null ? null : mondayOf(day),
       title: pick(r, "titulo", "title"), obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
       ex: [1, 2, 3, 4, 5].map(i => pick(r, "ejercicio " + i, "exercise " + i)).filter(Boolean),
       visible: yes(pick(r, "visible")), status: statusOf(pick(r, "estado", "status")) }; })
     .filter(s => s.visible && s.status === "published" && s.day != null && s.ex.length);
-}).catch(() => { SESS = []; SESS_ERR = true; });
+}).catch(err => { SESS = []; SESS_ERR = err || window.FSCSheet.fail("network"); });
 // Published sessions for an age up to the current club week, newest first (future weeks stay hidden).
 function weeksFor(age) {
   const thisMon = mondayOf(clubToday());
@@ -106,7 +109,7 @@ function renderWeek(ai, key) {
   $("weekPick").innerHTML = list.map(s => `<option value="${ymd(s.day)}">${s.mon === W.thisMon ? "This week" : "Week " + esc(s.week || "")} · ${weekRange(s.mon)}</option>`).join("");
   $("weekPick").parentElement.hidden = $("weekPrint").hidden = !list.length;
   // A network failure is not the same as "no session": say which one it is.
-  if (SESS_ERR) { $("weekBody").innerHTML = `<div class="smiss"><h3>Couldn't load the weekly sessions</h3><p>Check your connection and try again. This doesn't mean there is no session for ${esc(age)}.</p><div class="sfix"><button type="button" class="btn ghost" id="weekRetry">Try again</button></div></div>`; return; }
+  if (SESS_ERR) { $("weekBody").innerHTML = `<div class="smiss"><h3>Couldn't load the weekly sessions</h3><p>${esc(window.FSCSheet.why(SESS_ERR).replace(/^./, c => c.toUpperCase()))}. Try again in a moment. This doesn't mean there is no session for ${esc(age)}.</p><div class="sfix"><button type="button" class="btn ghost" id="weekRetry">Try again</button></div></div>`; return; }
   if (!list.length) { $("weekBody").innerHTML = `<p class="note">There is no session published for ${esc(age)} yet.</p>`; return; }
   const s = W.s, ex = W.ex;
   $("weekPick").value = ymd(s.day);
@@ -144,6 +147,8 @@ const SAVED = store.get("build") || {};
 const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
 // built: [{ e: exercise, kind: "match" | "general" | "any", org: how all the players take part }]
 let B = asFilters(SAVED.applied || SAVED), built = [], MISS = null, TARGET = String(SAVED.target || "");
+// Exercises taken out of the plan because the library no longer publishes them (shown until the next build).
+let REMOVED = [];
 // The only place that reads the four values of the form.
 function readForm() {
   const on = $("bN").querySelector('[aria-checked="true"]');
@@ -224,7 +229,7 @@ function removePin() {
 }
 
 function build() {
-  B = readForm(); MISS = null;
+  B = readForm(); MISS = null; REMOVED = [];
   const kind = B.obj ? "match" : "any", pc = pinCheck(B), pinned = pc && pc.ok ? pc.e : null;
   const pool = poolFor(kind, B).filter(e => e !== pinned), used = pinned ? [pinned] : [];
   // The pinned block takes the slot of the session closest to its stage; the others are chosen around it.
@@ -298,7 +303,7 @@ function showBuilt() {
 function refreshBuild() {
   const stale = pending(), matches = built.filter(x => x.kind === "match").length, general = built.filter(x => x.kind === "general").length;
   const orgs = orgNeeded(), short = B.obj && !MISS && matches < B.n && built.length < B.n;
-  $("bBar").hidden = !built.length && !MISS;
+  $("bBar").hidden = !built.length && !MISS && !REMOVED.length;
   let note = "";
   if (stale) note = `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`;
   else if (built.length) {
@@ -306,6 +311,7 @@ function refreshBuild() {
     if (short) note += `<br><b>Only ${matches} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
     if (orgs.length) note += `<br><b>Before printing:</b> choose how all ${esc(B.players)} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`;
   }
+  if (REMOVED.length) note += (note ? "<br>" : "") + `<b>Taken out of your plan:</b> ${REMOVED.map(esc).join(", ")}. ${REMOVED.length === 1 ? "It is" : "They are"} no longer published in the library. Press <b>Generate again</b> to fill the gap.`;
   $("bNote").innerHTML = note;
   $("bNote").classList.toggle("warn", stale || !!orgs.length);
   $("bBody").classList.toggle("stale", stale);
@@ -326,18 +332,26 @@ function buildPrint() {
       `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
       T.target && `<span><b>Target</b> ${T.target} min (${T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over"})</span>`].filter(Boolean).join("") };
 }
+// Concepts offered in the form: the objectives of the published exercises.
+function fillObj() {
+  const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`, cur = $("bObj").value;
+  const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
+  $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
+  $("bObj").value = objs.includes(cur) ? cur : "";
+}
 function initForm() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   $("bAge").innerHTML = opt("", "All ages") + AGES.map(a => opt(a[0], a[0])).join("");
   let p = opt("", "Any number"); for (let n = 4; n <= 24; n++) p += opt(n, n + " players"); $("bPlayers").innerHTML = p;
-  const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
-  $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
+  fillObj();
   $("bN").innerHTML = [2, 3, 4, 5].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${n === +B.n}">${n}</button>`).join("");
   $("bTarget").innerHTML = opt("", "No target") + [45, 60, 75, 90, 105, 120].map(m => opt(m, m + " min")).join("");
   $("bTarget").value = TARGET;
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
   // Older saved plans only kept names: work out whether each one works on the concept.
   const items = SAVED.items || (SAVED.names || []).map(name => ({ name }));
+  // A saved exercise the library no longer publishes is not kept: it leaves the plan and the coach is told.
+  REMOVED = items.filter(it => !byName(it.id || it.name)).map(it => it.name || it.id).filter(Boolean);
   built = items.map(it => { const e = byName(it.id || it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean)
     .filter(x => x.kind !== "pinned" || (PIN && pinEx() === x.e));
   setForm(SAVED.form || B);
@@ -459,8 +473,24 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 $("crumbs").innerHTML = `<span>Sessions</span>`;
-Promise.all([loadEx(), loadSess()]).then(() => { SESS_READY = true; initForm(); route(); }).catch(() => {
-  clearSheet();
-  $("sEmpty").hidden = false; $("sEmpty").textContent = "Couldn't load the sessions. Check your connection and reload the page.";
+function start(fresh) {
+  $("sEmpty").hidden = true;
+  Promise.all([loadEx(fresh), loadSess()]).then(() => { SESS_READY = true; initForm(); route(); }).catch(err => {
+    clearSheet();
+    $("sEmpty").hidden = false;
+    $("sEmpty").innerHTML = `Couldn't load the exercise library: ${esc(window.FSCSheet.why(err))}. <button type="button" class="btn ghost" id="sRetry">Try again</button>`;
+  });
+}
+$("sEmpty").addEventListener("click", e => { if (e.target.closest("#sRetry")) { $("sEmpty").textContent = "Loading…"; start(true); } });
+// After Refresh: the newest library. An exercise it no longer publishes leaves the plan on screen, and the coach is told.
+window.addEventListener("fsc:library", ev => {
+  if (!SESS_READY) return;
+  LIB = ev.detail; EX = LIB.visible;
+  const gone = [];
+  built = built.map(x => { const e = byName(x.e.id); if (!e) gone.push(x.e.name); return e ? Object.assign(x, { e }) : null; }).filter(Boolean);
+  REMOVED = REMOVED.concat(gone.filter(n => !REMOVED.includes(n)));
+  fillObj();
+  if (isBuildRoute()) showBuilt(); else renderWeek(curAge(), curWeekKey());
 });
+start(false);
 }

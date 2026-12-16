@@ -9,7 +9,10 @@ let EX = [], cat = "";
 
 if (CFG.club) { $("clubName").textContent = CFG.club; $("footClub").textContent = CFG.club; }
 
-const imgSrc = e => !e.img ? "" : /^https:\/\//i.test(e.img) ? e.img : encodeURI(e.img);
+// The original diagram (download, the exercise view and zoom); the grid shows small copies that fit the card.
+const imgSrc = e => window.FSCSheet.imgSrc(e);
+// How wide a card's diagram shows: 1 column under 580 px, then 2, 3 and 4 columns (styles.css .grid).
+const CARD_SIZES = "(max-width: 579px) 90vw, (max-width: 910px) calc(45vw - 10px), (max-width: 1221px) calc(30vw - 14px), 287px";
 
 // Turns a YouTube or Google Drive link into an embeddable player.
 function embed(url) {
@@ -85,7 +88,7 @@ function render() {
   $("empty").hidden = list.length > 0;
   $("empty").textContent = "No exercises match your search.";
   grid.innerHTML = list.map(e => `<article class="card">
-    <button type="button" class="thumb" data-view="${e.i}" aria-label="View ${esc(e.name)}">${imgSrc(e) ? `<img src="${esc(imgSrc(e))}" alt="${esc(e.name)}" loading="lazy">` : ""}</button>
+    <button type="button" class="thumb" data-view="${e.i}" aria-label="View ${esc(e.name)}">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, CARD_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async">` : ""}</button>
     <div class="info"><h3 class="ttl">${esc(e.name)}</h3>
       <div class="tags"><span class="cat">${esc(e.cat)}</span>${hasVideo(e) ? '<span class="badge">▶ Video</span>' : ""}</div>
       ${e.players || e.dur ? `<p class="meta">${[e.players && esc(e.players) + " players", e.dur && esc(e.dur)].filter(Boolean).join(" · ")}</p>` : ""}
@@ -113,12 +116,14 @@ function openLb(e) {
   $("lbLink").innerHTML = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   $("lbLinkSec").hidden = !link;
   if (!lb.classList.contains("open")) opener = document.activeElement;
+  shownId = e.id;
   lb.classList.add("open"); lb.removeAttribute("aria-hidden"); lb.scrollTop = 0; document.body.style.overflow = "hidden";
   setBackground(true); $("lbClose").focus();
   history.replaceState(null, "", "#" + encodeURIComponent(e.id || e.i));
 }
 function closeLb() {
   if (!lb.classList.contains("open")) return;
+  shownId = null;
   lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); $("lbVid").innerHTML = ""; document.body.style.overflow = "";
   setBackground(false);
   history.replaceState(null, "", location.pathname + location.search);
@@ -127,7 +132,7 @@ function closeLb() {
   opener = null;
 }
 // While the exercise is open, the page behind can't be reached with the keyboard or a screen reader.
-let opener = null;
+let opener = null, shownId = null, opened = false;
 const BACK = () => [...document.body.children].filter(el => el !== lb && el.tagName !== "SCRIPT" && !el.classList.contains("zoomv"));
 function setBackground(off) { BACK().forEach(el => { if (off) el.setAttribute("inert", ""); else el.removeAttribute("inert"); }); }
 // Tab and Shift+Tab stay inside the open exercise.
@@ -148,19 +153,31 @@ lb.addEventListener("click", ev => { if (ev.target === lb) closeLb(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && lb.classList.contains("open")) closeLb(); });
 
 // The library comes from the shared adapter (sheet.js), so it reads the sheet exactly like the other pages.
-function load() {
-  window.FSCSheet.library().then(L => {
-    EX = L.visible.map((e, i) => Object.assign({}, e, { i }));
-    // Counts come from the data: only real videos count as "with video".
-    $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(hasVideo).length;
-    renderChips(); renderFilters(); render();
-    openFromHash(L);
-  }).catch(() => {
+function apply(L) {
+  EX = L.visible.map((e, i) => Object.assign({}, e, { i }));
+  if (cat && !EX.some(e => e.cat === cat)) cat = "";
+  // Counts come from the data: only real videos count as "with video".
+  $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(hasVideo).length;
+  renderChips(); renderFilters(); render();
+  window.FSCSheet.syncLine($("libSync"), L);
+}
+function load(fresh) {
+  $("count").textContent = "Loading exercises…"; $("empty").hidden = true;
+  (fresh ? window.FSCSheet.refreshLibrary() : window.FSCSheet.library()).then(L => {
+    if (!fresh) apply(L);                     // after a refresh, "fsc:library" below has already shown it
+    if (!opened) { opened = true; openFromHash(L); }
+  }).catch(err => {
     $("count").textContent = "";
     $("empty").hidden = false;
-    $("empty").textContent = "Couldn't load the library. Check your connection and reload the page.";
+    $("empty").innerHTML = `Couldn't load the library: ${esc(window.FSCSheet.why(err))}. <button type="button" class="btn ghost" id="libRetry">Try again</button>`;
   });
 }
+$("empty").addEventListener("click", ev => { if (ev.target.closest("#libRetry")) load(true); });
+// After Refresh: the newest list. Search, category and filters stay; an exercise that is no longer published closes.
+window.addEventListener("fsc:library", ev => {
+  apply(ev.detail);
+  if (shownId && !EX.some(e => e.id === shownId)) closeLb();
+});
 // A link to one exercise (library.html#<id>): open it if it's published; never show one that is hidden in the sheet.
 function openFromHash(L) {
   const h = location.hash.slice(1); if (!h) return;

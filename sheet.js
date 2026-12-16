@@ -18,25 +18,53 @@
     return rows;
   };
   const cache = {};
+  const low = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  // An error that says why a tab couldn't be read (err.kind), so pages can tell the coach.
+  const fail = (kind, detail) => Object.assign(new Error(kind), { kind, detail });
   window.FSCSheet = {
-    parseCSV,
+    parseCSV, fail,
     // Resolves to an array of objects keyed by lower-cased header text, or rejects if the tab can't be read.
-    rows(tab) {
-      if (cache[tab]) return cache[tab];
+    // err.kind: timeout, offline, network, http, not-shared, invalid (columns missing).
+    // opts.need: beginnings of headers the tab must have, e.g. ["ejercicio|exercise"]. Google answers an unknown tab
+    // name with the first tab of the sheet, so the columns are checked before the rows are trusted.
+    // opts.fresh: ask again even if this page already has the answer.
+    rows(tab, opts = {}) {
+      if (cache[tab] && !opts.fresh) return cache[tab];
       const C = window.CONFIG || {};
       const url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(C.sheetId || "") +
         "/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(tab) + "&t=" + Date.now();
-      const ctl = typeof AbortController === "function" ? new AbortController() : null;
-      const timer = ctl ? setTimeout(() => ctl.abort(), 8000) : null;
-      cache[tab] = fetch(url, ctl ? { signal: ctl.signal } : {}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
-        if (timer) clearTimeout(timer);
-        if (/^\s*</.test(t)) throw new Error("not shared");
-        const [head, ...body] = parseCSV(t);
-        const keys = head.map(h => h.trim().toLowerCase());
-        return body.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || "").trim()])));
+      const p = new Promise((resolve, reject) => {
+        const ctl = typeof AbortController === "function" ? new AbortController() : null;
+        let over = false;
+        const end = (f, v) => { if (over) return; over = true; clearTimeout(timer); f(v); };
+        // A sheet that doesn't answer in time is a failure the page can name and retry, not an endless "Loading…".
+        const timer = setTimeout(() => { end(reject, fail("timeout")); if (ctl) ctl.abort(); }, window.FSC_TIMEOUT || 8000);   // FSC_TIMEOUT: tests only
+        fetch(url, ctl ? { signal: ctl.signal } : {})
+          .then(r => { if (!r.ok) throw fail("http", r.status); return r.text(); })
+          .then(t => {
+            if (/^\s*</.test(t)) throw fail("not-shared");          // Google's sign-in page instead of the data
+            const [head = [], ...body] = parseCSV(t);
+            const keys = head.map(h => h.trim().toLowerCase());
+            const miss = (opts.need || []).filter(n => !n.split("|").some(a => keys.some(k => low(k).startsWith(a))));
+            if (miss.length) throw fail("invalid", miss.map(n => n.split("|")[0]).join(", "));
+            return body.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || "").trim()])));
+          })
+          .then(v => end(resolve, v), e => end(reject, e && e.kind ? e : fail(navigator.onLine === false ? "offline" : "network")));
       });
-      cache[tab].catch(() => { delete cache[tab]; });
-      return cache[tab];
+      cache[tab] = p;
+      p.catch(() => { if (cache[tab] === p) delete cache[tab]; });
+      return p;
+    },
+    // Why a tab couldn't be read, in words for the coach.
+    why(err) {
+      const k = err && err.kind, d = err && err.detail;
+      return k === "timeout" ? "the sheet took too long to answer"
+        : k === "offline" ? "this device is offline"
+        : k === "http" ? "Google Sheets answered with an error" + (d ? " (" + d + ")" : "")
+        : k === "not-shared" ? "the sheet isn't shared as “Anyone with the link can view”"
+        : k === "invalid" ? "the tab doesn't have the expected columns" + (d ? " (missing: " + d + ")" : "")
+        : k === "empty" ? "the tab has no exercises"
+        : "there is no connection to Google Sheets";
     },
     // Learning Path content: the sheet's Modules and Quiz tabs, or the bundled copy (learning-data.js) if the sheet can't be read.
     learning() {
@@ -106,22 +134,103 @@
   window.FSCSheet.isVideo = isVideo;
   window.FSCSheet.AGES = AGES; window.FSCSheet.ageRange = ageRange; window.FSCSheet.playerRange = playerRange;
   window.FSCSheet.fold = fold; window.FSCSheet.slug = slug; window.FSCSheet.refKey = refKey;
-  // Resolves to { all, visible, resolve(ref), loadedAt }. One request per page, whatever asks for it.
-  window.FSCSheet.library = function () {
-    if (this._library) return this._library;
-    const C = window.CONFIG || {};
-    this._library = this.rows(C.sheetName || "Ejercicios").then(rows => {
-      const idCol = hasCol(rows, "id");
-      const all = rows.map((r, i) => toRecord(r, i, idCol)).filter(e => e.name);
-      const index = new Map();
-      // First come first served: an ID wins over an alias that happens to be the same text.
-      all.forEach(e => { if (!index.has(e.id)) index.set(e.id, e); });
-      all.forEach(e => e.aliases.forEach(a => { if (!index.has(a)) index.set(a, e); }));
-      return { all, visible: all.filter(e => e.visible), loadedAt: new Date(),
-        // The record a reference points to, visible or not (callers decide what to show), or null if there is none.
-        resolve: ref => index.get(refKey(ref)) || null };
-    });
-    this._library.catch(() => { this._library = null; });
-    return this._library;
+  // The library is read once and kept on this device for KEEP_MIN minutes, so going from page to page doesn't download
+  // it again. Pages show when it was checked and until when it is kept, with a Refresh button.
+  // If the sheet can't be read, the last copy is used and marked as out of date, never shown as current.
+  const SAVE_KEY = "fsc-lib", KEEP_MIN = 10, KEEP = KEEP_MIN * 60000;
+  // The copy belongs to one sheet and tab: if config.js points elsewhere, it isn't used.
+  const source = () => { const C = window.CONFIG || {}; return (C.sheetId || "") + "/" + (C.sheetName || "Ejercicios"); };
+  const saved = () => { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.v === 1 && s.src === source() && Array.isArray(s.rows) && s.at > 0 ? s : null; } catch (e) { return null; } };
+  const keep = (rows, at) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, src: source(), at, rows })); } catch (e) {} };
+  const make = (rows, meta) => {
+    const idCol = hasCol(rows, "id");
+    const all = rows.map((r, i) => toRecord(r, i, idCol)).filter(e => e.name);
+    const index = new Map();
+    // First come first served: an ID wins over an alias that happens to be the same text.
+    all.forEach(e => { if (!index.has(e.id)) index.set(e.id, e); });
+    all.forEach(e => e.aliases.forEach(a => { if (!index.has(a)) index.set(a, e); }));
+    return Object.assign({ all, visible: all.filter(e => e.visible), rows, loadedAt: new Date(meta.at), savedAt: meta.at, keepUntil: meta.at + KEEP,
+      // The record a reference points to, visible or not (callers decide what to show), or null if there is none.
+      resolve: ref => index.get(refKey(ref)) || null }, meta);
   };
+  // Resolves to { all, visible, resolve(ref), loadedAt, savedAt, keepUntil, source: "sheet" | "device", stale, error }.
+  // One request per page at most, whatever asks for it; none while the copy on this device is still valid.
+  // opts.fresh: ask the sheet now (Refresh, Try again).
+  window.FSCSheet.library = function (opts = {}) {
+    if (this._library && !opts.fresh) return this._library;
+    const C = window.CONFIG || {}, copy = saved(), now = Date.now();
+    const p = !opts.fresh && copy && now >= copy.at && now - copy.at < KEEP
+      ? Promise.resolve(make(copy.rows, { at: copy.at, source: "device", stale: false, error: null }))
+      : this.rows(C.sheetName || "Ejercicios", { need: ["ejercicio|exercise", "imagen|image"], fresh: opts.fresh }).then(rows => {
+          if (!rows.some(r => pick(r, "ejercicio", "exercise"))) throw window.FSCSheet.fail("empty");
+          const at = Date.now(); keep(rows, at);
+          return make(rows, { at, source: "sheet", stale: false, error: null });
+        }).catch(err => {
+          // The last good copy (this device, or this page if the device can't store it), marked with what went wrong.
+          const last = copy || (this._last && { rows: this._last.rows, at: this._last.at });
+          if (!last) throw err;
+          return make(last.rows, { at: last.at, source: "device", stale: !(Date.now() >= last.at && Date.now() - last.at < KEEP), error: err });
+        });
+    this._library = p;
+    p.then(L => { if (!L.error) this._last = { rows: L.rows, at: L.savedAt }; }, () => { if (this._library === p) this._library = null; });
+    return p;
+  };
+  // Refresh / Try again: ask the sheet now; every part of the page that uses the library hears about it ("fsc:library").
+  window.FSCSheet.refreshLibrary = function () {
+    return this.library({ fresh: true }).then(L => { window.dispatchEvent(new CustomEvent("fsc:library", { detail: L })); return L; },
+      err => { window.dispatchEvent(new CustomEvent("fsc:library-failed", { detail: err })); throw err; });
+  };
+
+  // The line that tells the coach how current the exercises are (checked at, valid until) and lets him refresh them.
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const when = t => { const d = new Date(t), hm = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    return d.toDateString() === new Date().toDateString() ? hm : d.toLocaleDateString([], { month: "short", day: "numeric" }) + ", " + hm; };
+  const btn = label => `<button type="button" class="libbtn" data-libsync>${label}</button>`;
+  window.FSCSheet.syncLine = function (el, L, err) {
+    if (!el) return;
+    el.hidden = false; el.setAttribute("aria-live", "polite");
+    // Keyboard users who pressed Refresh stay on the button that replaces it.
+    const refocus = el.dataset.refocus === "1" || el.contains(document.activeElement); delete el.dataset.refocus;
+    setTimeout(() => { const b = refocus && el.querySelector("[data-libsync]"); if (b) b.focus(); });
+    const why = e => esc(window.FSCSheet.why(e));
+    const set = (bad, html) => { el.classList.add("libsync"); el.classList.toggle("bad", bad); el.innerHTML = html; };
+    if (!L) return set(true, `<b>Couldn't load the exercise library:</b> ${why(err)}. ${btn("Try again")}`);
+    if (L.error && L.stale) return set(true, `<b>Couldn't update the exercise library</b> (${why(L.error)}). Showing the copy saved on this device at ${when(L.savedAt)}, out of date since ${when(L.keepUntil)}: exercises hidden or changed after that may still appear. ${btn("Try again")}`);
+    if (L.error) return set(true, `<b>Couldn't refresh the exercise library</b> (${why(L.error)}). Still showing the copy checked at ${when(L.savedAt)}, valid until ${when(L.keepUntil)}. ${btn("Try again")}`);
+    set(false, `Exercise library checked at ${when(L.savedAt)} · valid until ${when(L.keepUntil)} · ${btn("Refresh")}`);
+  };
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest && ev.target.closest("[data-libsync]"); if (!b) return;
+    const line = b.closest(".libsync"); if (line) line.dataset.refocus = "1";
+    b.disabled = true; b.textContent = "Checking…";
+    window.FSCSheet.refreshLibrary().catch(() => {});
+  });
+  // Every line on the page follows the latest answer.
+  window.addEventListener("fsc:library", ev => document.querySelectorAll(".libsync[data-auto]").forEach(el => window.FSCSheet.syncLine(el, ev.detail)));
+  // Nothing at all to show (no copy anywhere): a line already on screen says why; otherwise the page's own message does.
+  window.addEventListener("fsc:library-failed", ev => document.querySelectorAll(".libsync[data-auto]:not([hidden])").forEach(el => window.FSCSheet.syncLine(el, null, ev.detail)));
+}
+
+// Diagrams: the page shows a small copy that fits the screen (thumbs/, made by tools/make_thumbs.py); zoom, download
+// and print use the original JPG. A diagram without small copies yet (just uploaded) shows the original.
+{
+  const S = window.FSCSheet;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  S.imgSrc = e => { const img = e && e.img; return !img ? "" : /^https?:\/\//i.test(img) ? img : encodeURI(img); };
+  // The list of small copies (thumbs/index.js), for a diagram stored in the site's main folder.
+  S.thumbsOf = img => { const T = window.FSC_THUMBS; return T && img && !/[\/\\]|^https?:/i.test(img) && T[img] && (T[img].s || []).length ? T[img] : null; };
+  // Attributes for <img>: src = the original, srcset = the small copies, sizes = how wide it shows on this page.
+  S.pic = (e, sizes) => {
+    const src = S.imgSrc(e); if (!src) return "";
+    const t = S.thumbsOf(e.img), stem = t ? encodeURIComponent(e.img.replace(/\.[^.]+$/, "")) : "";
+    return `src="${esc(src)}" data-full="${esc(src)}"` + (t ? ` srcset="${t.s.map(w => `thumbs/${stem}-${w}.jpg?v=${esc(t.v)} ${w}w`).join(", ")}" sizes="${esc(sizes)}"` +
+      (t.w && t.h ? ` width="${t.w}" height="${t.h}"` : "") : "");
+  };
+  // A small copy that fails to load falls back to the original before any other error handler sees the failure.
+  document.addEventListener("error", ev => {
+    const i = ev.target;
+    if (!i || i.tagName !== "IMG" || !i.dataset || !i.dataset.full || !i.hasAttribute("srcset")) return;
+    ev.stopImmediatePropagation(); ev.stopPropagation();
+    i.removeAttribute("srcset"); i.removeAttribute("sizes");
+  }, true);
 }

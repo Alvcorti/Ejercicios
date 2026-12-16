@@ -15,9 +15,9 @@ Todo se hace en la hoja **Firebirds – Librería de ejercicios**, en la pestañ
 | Vídeo (link) | Link de YouTube (puede ser "no listado") o de Google Drive |
 | Visible | `Sí` (o `Yes`) para mostrarlo, `No` para ocultarlo sin borrarlo |
 
-Los cambios salen en la web al recargar la página.
+Cada dispositivo guarda la lista de ejercicios 10 minutos para no descargarla en cada página. Biblioteca, sesiones y Post-Game muestran «Exercise library checked at … · valid until …» con un botón **Refresh**: los cambios de la hoja salen en un máximo de 10 minutos, o al momento con Refresh. Si la hoja no responde, se muestra la última copia avisando de que puede estar desactualizada, con **Try again**.
 
-**Para un ejercicio nuevo:** sube su imagen a este repositorio y añade una fila en la hoja con ese nombre de archivo.
+**Para un ejercicio nuevo:** sube su imagen a este repositorio y añade una fila en la hoja con ese nombre de archivo. GitHub crea solo las copias pequeñas del diagrama (carpeta `thumbs/`, acción *Diagram thumbnails*); hasta entonces la web muestra la imagen original, más lenta pero correcta.
 
 **Vídeos de Google Drive:** compártelos como "Cualquier persona con el enlace" para que se puedan ver.
 
@@ -30,6 +30,9 @@ La hoja tiene que estar compartida como **"Cualquier persona con el enlace → L
 - `index.html`, `styles.css`, `app.js`: la web.
 - `config.js`: el ID de la hoja y el nombre del club.
 - Las imágenes `.jpg`: diagramas de los ejercicios. `logo.png`: escudo del club.
+- `thumbs/`: copias pequeñas de los diagramas (480, 640 y 960 px) y del escudo, y `thumbs/index.js`, la lista que leen las páginas. Las crea `tools/make_thumbs.py`; no se editan a mano. La página elige la copia que corresponde a la pantalla; ampliar, descargar e imprimir usan siempre el JPG original.
+- `.github/workflows/thumbs.yml`: ejecuta `tools/make_thumbs.py` cuando se sube o cambia un diagrama en `main`, guarda las copias y vuelve a publicar la web. También se puede lanzar a mano en *Actions → Diagram thumbnails → Run workflow*.
+- `content-check.html` (no está en el menú): incidencias de contenido, entre ellas los diagramas publicados que aún no tienen copias pequeñas.
 
 ## Match Observation
 

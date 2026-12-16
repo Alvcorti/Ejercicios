@@ -15,7 +15,7 @@
 .snotes{margin:10px 0 0;max-width:75ch;white-space:pre-wrap}
 .sx{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;break-inside:avoid}
 .sxn{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px Oswald,sans-serif}
-.sxpic img{width:100%;border-radius:10px;display:block;background:#fff}
+.sxpic img{width:100%;height:auto;border-radius:10px;display:block;background:#fff}
 .sxinfo h3{font:600 22px/1.15 Oswald,sans-serif;margin:8px 0 10px}
 .sxfacts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}
 .sxfacts div{display:grid}

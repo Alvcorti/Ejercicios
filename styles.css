@@ -150,3 +150,11 @@ details[open]>summary>.caret{transform:rotate(180deg)}
 .fchk input{width:18px;height:18px;accent-color:var(--red)}
 .fchk small{color:var(--muted);font-weight:500}
 #lbImg:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+/* How current the exercise library is (sheet.js syncLine): a quiet line, or a warning when it couldn't be updated */
+.libsync{margin:0 0 10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.libsync.bad{color:var(--ink);font-size:15px;background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:4px solid var(--red);padding:10px 14px;border-radius:8px}
+.libbtn{border:0;background:none;padding:6px 2px;min-height:32px;font:inherit;font-weight:700;color:light-dark(var(--red2),#ff7a73);text-decoration:underline;cursor:pointer}
+.libbtn:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.empty .btn{margin-left:6px}
+@media print{.libsync{display:none!important}}

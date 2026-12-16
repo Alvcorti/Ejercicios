@@ -1,0 +1,5161 @@
+{
+ "label": "after",
+ "base": "http://localhost:8765/Ejercicios/",
+ "results": [
+  {
+   "page": "home",
+   "screen": "desktop",
+   "first_view": {
+    "requests": 11,
+    "bytes": 74248,
+    "diagrams": 0,
+    "diagram_bytes": 0,
+    "logo_requests": 2,
+    "logo_bytes": 21002,
+    "data_requests": 3,
+    "data_tabs": {
+     "Ejercicios": 1,
+     "Modules": 1,
+     "Quiz": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 0,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/index.html",
+     "type": "document",
+     "bytes": 2816,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435616465",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435616469",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435616473",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "library",
+   "screen": "desktop",
+   "first_view": {
+    "requests": 45,
+    "bytes": 422250,
+    "diagrams": 32,
+    "diagram_bytes": 358464,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 4,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/library.html",
+     "type": "document",
+     "bytes": 1661,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/app.js?v=7",
+     "type": "script",
+     "bytes": 5186,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435617917",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435617918",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435617921",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-competition-480.jpg?v=58be2a8ddd",
+     "type": "image",
+     "bytes": 13928,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-7v5-switch-to-progress-480.jpg?v=e03fff46c3",
+     "type": "image",
+     "bytes": 10464,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-break-the-line-480.jpg?v=d853fe8c8c",
+     "type": "image",
+     "bytes": 14677,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-profiles-480.jpg?v=d545367aac",
+     "type": "image",
+     "bytes": 12071,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-480.jpg?v=fcb3ddc5a2",
+     "type": "image",
+     "bytes": 10612,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-squares-480.jpg?v=6f837300f1",
+     "type": "image",
+     "bytes": 12530,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-build-up-480.jpg?v=bb9d0f13ff",
+     "type": "image",
+     "bytes": 13577,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-finishing-rondo-480.jpg?v=6dae563c4d",
+     "type": "image",
+     "bytes": 9658,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-8v6-480.jpg?v=268fd579d3",
+     "type": "image",
+     "bytes": 10836,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-8v5-480.jpg?v=d7649d8717",
+     "type": "image",
+     "bytes": 10244,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/u11-red-attacking-situation-480.jpg?v=cb9da9bc0e",
+     "type": "image",
+     "bytes": 13623,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/individual-defense-game-480.jpg?v=92789c4d9b",
+     "type": "image",
+     "bytes": 10609,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-transition-to-8v4-480.jpg?v=3bc0df4455",
+     "type": "image",
+     "bytes": 12929,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-5v5-plus-3-480.jpg?v=854a7a2e2d",
+     "type": "image",
+     "bytes": 11365,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/6v6-small-sided-480.jpg?v=1838553947",
+     "type": "image",
+     "bytes": 8903,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/break-the-line-4v2-480.jpg?v=ccbd638887",
+     "type": "image",
+     "bytes": 12878,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5-team-rondo-480.jpg?v=6ed6b7d904",
+     "type": "image",
+     "bytes": 10023,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-finishing-480.jpg?v=9f24323c54",
+     "type": "image",
+     "bytes": 11121,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-4-overloads-480.jpg?v=548b45ba02",
+     "type": "image",
+     "bytes": 9574,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/conditional-rondo-480.jpg?v=875a047f07",
+     "type": "image",
+     "bytes": 11051,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-2-480.jpg?v=b8c9530662",
+     "type": "image",
+     "bytes": 11247,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/penetrating-pass-rondo-480.jpg?v=c3deea7f7d",
+     "type": "image",
+     "bytes": 10127,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-5v2-480.jpg?v=3e52de1729",
+     "type": "image",
+     "bytes": 13584,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-480.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 11602,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v1-480.jpg?v=b7b66d1dbf",
+     "type": "image",
+     "bytes": 8151,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transfer-and-score-rondo-480.jpg?v=cb38cba002",
+     "type": "image",
+     "bytes": 10501,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-480.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 8283,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transitional-rondo-480.jpg?v=9c82dc12c7",
+     "type": "image",
+     "bytes": 11168,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-4v2-rondo-480.jpg?v=ae7a082920",
+     "type": "image",
+     "bytes": 10614,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-team-fitness-rondo-480.jpg?v=046fff5dfd",
+     "type": "image",
+     "bytes": 12244,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-2-3-1-rondo-480.jpg?v=1b77170f91",
+     "type": "image",
+     "bytes": 9867,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-rondo-480.jpg?v=76435e5dc9",
+     "type": "image",
+     "bytes": 10403,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/mannequin-rondo-480.jpg?v=d4462b672e",
+     "type": "image",
+     "bytes": 8897,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breakout-finish-rondo-480.jpg?v=94c52384f1",
+     "type": "image",
+     "bytes": 11593,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/overloads-directional-rondo-480.jpg?v=b21f0ad9b8",
+     "type": "image",
+     "bytes": 11134,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/finishing-rondo-480.jpg?v=2349e3182d",
+     "type": "image",
+     "bytes": 10133,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/progressive-rondo-480.jpg?v=e35ea820dc",
+     "type": "image",
+     "bytes": 12951,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/switching-play-fitness-rondos-480.jpg?v=a96be670d1",
+     "type": "image",
+     "bytes": 11473,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-plus-4-480.jpg?v=8c099cca44",
+     "type": "image",
+     "bytes": 8682,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-lateral-cross-and-counter-480.jpg?v=3925593e21",
+     "type": "image",
+     "bytes": 11510,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-overloads-480.jpg?v=f54be733f9",
+     "type": "image",
+     "bytes": 10614,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-6v3-480.jpg?v=d2c82dbf02",
+     "type": "image",
+     "bytes": 9338,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-breaking-the-line-480.jpg?v=31f5ec72bf",
+     "type": "image",
+     "bytes": 13574,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v1-possession-transfers-480.jpg?v=1e18cedd5f",
+     "type": "image",
+     "bytes": 10886,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-480.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 11813,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v2-build-up-480.jpg?v=c40ad82ec6",
+     "type": "image",
+     "bytes": 12193,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-finishing-480.jpg?v=897ec6707d",
+     "type": "image",
+     "bytes": 9909,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-plus-2-creating-opportunities-central-480.jpg?v=a49dd2d4c7",
+     "type": "image",
+     "bytes": 10038,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-positional-possession-480.jpg?v=224dd46638",
+     "type": "image",
+     "bytes": 10563,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breaking-lines-position-game-480.jpg?v=e8a7b0b5bd",
+     "type": "image",
+     "bytes": 13583,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-center-midfields-480.jpg?v=262a7743fb",
+     "type": "image",
+     "bytes": 11920,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-480.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 10387,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-4v4-plus-3-480.jpg?v=d2b2c5ebbb",
+     "type": "image",
+     "bytes": 9523,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-480.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 12950,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    }
+   ],
+   "after_scrolling": {
+    "requests": 67,
+    "bytes": 665914,
+    "diagrams": 54,
+    "diagram_bytes": 602128,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   }
+  },
+  {
+   "page": "session-week",
+   "screen": "desktop",
+   "first_view": {
+    "requests": 20,
+    "bytes": 141357,
+    "diagrams": 4,
+    "diagram_bytes": 62958,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 2,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435621759",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435621759",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435621762",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435621765",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-640.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 17246,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-640.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 12313,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-640.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 15341,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "session-build",
+   "screen": "desktop",
+   "first_view": {
+    "requests": 20,
+    "bytes": 151485,
+    "diagrams": 4,
+    "diagram_bytes": 73086,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 3,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435623247",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435623248",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435623274",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435623274",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transitional-rondo-640.jpg?v=9c82dc12c7",
+     "type": "image",
+     "bytes": 16640,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-640.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 19350,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/break-the-line-4v2-640.jpg?v=ccbd638887",
+     "type": "image",
+     "bytes": 19038,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "observation",
+   "screen": "desktop",
+   "first_view": {
+    "requests": 19,
+    "bytes": 130120,
+    "diagrams": 1,
+    "diagram_bytes": 18058,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 5,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Match Observation": 1,
+     "Match Observation Drills": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 1,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.html",
+     "type": "document",
+     "bytes": 1752,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.css?v=7",
+     "type": "stylesheet",
+     "bytes": 2474,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation-data.js?v=5",
+     "type": "script",
+     "bytes": 15817,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.js?v=9",
+     "type": "script",
+     "bytes": 11587,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435625753",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435625754",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation&t=1797435625790",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation%20Drills&t=1797435625792",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435625794",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "home",
+   "screen": "desktop-retina",
+   "first_view": {
+    "requests": 11,
+    "bytes": 74248,
+    "diagrams": 0,
+    "diagram_bytes": 0,
+    "logo_requests": 2,
+    "logo_bytes": 21002,
+    "data_requests": 3,
+    "data_tabs": {
+     "Ejercicios": 1,
+     "Modules": 1,
+     "Quiz": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 0,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/index.html",
+     "type": "document",
+     "bytes": 2816,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435628153",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435628155",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435628155",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "library",
+   "screen": "desktop-retina",
+   "first_view": {
+    "requests": 45,
+    "bytes": 592510,
+    "diagrams": 32,
+    "diagram_bytes": 528724,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 4,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/library.html",
+     "type": "document",
+     "bytes": 1661,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/app.js?v=7",
+     "type": "script",
+     "bytes": 5186,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435629661",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435629661",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435629669",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-competition-640.jpg?v=58be2a8ddd",
+     "type": "image",
+     "bytes": 20344,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-640.jpg?v=fcb3ddc5a2",
+     "type": "image",
+     "bytes": 15071,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-profiles-640.jpg?v=d545367aac",
+     "type": "image",
+     "bytes": 17957,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-break-the-line-640.jpg?v=d853fe8c8c",
+     "type": "image",
+     "bytes": 21162,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-7v5-switch-to-progress-640.jpg?v=e03fff46c3",
+     "type": "image",
+     "bytes": 14350,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-squares-640.jpg?v=6f837300f1",
+     "type": "image",
+     "bytes": 17863,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-4-overloads-640.jpg?v=548b45ba02",
+     "type": "image",
+     "bytes": 14138,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-build-up-640.jpg?v=bb9d0f13ff",
+     "type": "image",
+     "bytes": 19740,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-finishing-rondo-640.jpg?v=6dae563c4d",
+     "type": "image",
+     "bytes": 14393,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-8v6-640.jpg?v=268fd579d3",
+     "type": "image",
+     "bytes": 16025,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/6v6-small-sided-640.jpg?v=1838553947",
+     "type": "image",
+     "bytes": 14223,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/individual-defense-game-640.jpg?v=92789c4d9b",
+     "type": "image",
+     "bytes": 15637,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-5v5-plus-3-640.jpg?v=854a7a2e2d",
+     "type": "image",
+     "bytes": 17223,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/u11-red-attacking-situation-640.jpg?v=cb9da9bc0e",
+     "type": "image",
+     "bytes": 20685,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/break-the-line-4v2-640.jpg?v=ccbd638887",
+     "type": "image",
+     "bytes": 19038,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-transition-to-8v4-640.jpg?v=3bc0df4455",
+     "type": "image",
+     "bytes": 19284,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-8v5-640.jpg?v=d7649d8717",
+     "type": "image",
+     "bytes": 14720,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-finishing-640.jpg?v=9f24323c54",
+     "type": "image",
+     "bytes": 16667,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5-team-rondo-640.jpg?v=6ed6b7d904",
+     "type": "image",
+     "bytes": 14373,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/conditional-rondo-640.jpg?v=875a047f07",
+     "type": "image",
+     "bytes": 15930,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-2-640.jpg?v=b8c9530662",
+     "type": "image",
+     "bytes": 16588,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/penetrating-pass-rondo-640.jpg?v=c3deea7f7d",
+     "type": "image",
+     "bytes": 14689,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v1-640.jpg?v=b7b66d1dbf",
+     "type": "image",
+     "bytes": 12101,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-5v2-640.jpg?v=3e52de1729",
+     "type": "image",
+     "bytes": 20135,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-640.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 17246,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transfer-and-score-rondo-640.jpg?v=cb38cba002",
+     "type": "image",
+     "bytes": 15268,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-640.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 12313,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transitional-rondo-640.jpg?v=9c82dc12c7",
+     "type": "image",
+     "bytes": 16640,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-2-3-1-rondo-640.jpg?v=1b77170f91",
+     "type": "image",
+     "bytes": 14545,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-team-fitness-rondo-640.jpg?v=046fff5dfd",
+     "type": "image",
+     "bytes": 18917,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-4v2-rondo-640.jpg?v=ae7a082920",
+     "type": "image",
+     "bytes": 15825,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-rondo-640.jpg?v=76435e5dc9",
+     "type": "image",
+     "bytes": 15634,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breakout-finish-rondo-640.jpg?v=94c52384f1",
+     "type": "image",
+     "bytes": 17341,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/finishing-rondo-640.jpg?v=2349e3182d",
+     "type": "image",
+     "bytes": 15204,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/mannequin-rondo-640.jpg?v=d4462b672e",
+     "type": "image",
+     "bytes": 13316,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/overloads-directional-rondo-640.jpg?v=b21f0ad9b8",
+     "type": "image",
+     "bytes": 16729,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-lateral-cross-and-counter-640.jpg?v=3925593e21",
+     "type": "image",
+     "bytes": 17413,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/progressive-rondo-640.jpg?v=e35ea820dc",
+     "type": "image",
+     "bytes": 19463,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/switching-play-fitness-rondos-640.jpg?v=a96be670d1",
+     "type": "image",
+     "bytes": 17036,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-plus-4-640.jpg?v=8c099cca44",
+     "type": "image",
+     "bytes": 12757,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-overloads-640.jpg?v=f54be733f9",
+     "type": "image",
+     "bytes": 16356,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-6v3-640.jpg?v=d2c82dbf02",
+     "type": "image",
+     "bytes": 14049,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-breaking-the-line-640.jpg?v=31f5ec72bf",
+     "type": "image",
+     "bytes": 20462,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v1-possession-transfers-640.jpg?v=1e18cedd5f",
+     "type": "image",
+     "bytes": 16494,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-plus-2-creating-opportunities-central-640.jpg?v=a49dd2d4c7",
+     "type": "image",
+     "bytes": 15420,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v2-build-up-640.jpg?v=c40ad82ec6",
+     "type": "image",
+     "bytes": 18487,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-finishing-640.jpg?v=897ec6707d",
+     "type": "image",
+     "bytes": 14633,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-positional-possession-640.jpg?v=224dd46638",
+     "type": "image",
+     "bytes": 16449,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-640.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 15341,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breaking-lines-position-game-640.jpg?v=e8a7b0b5bd",
+     "type": "image",
+     "bytes": 20872,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-center-midfields-640.jpg?v=262a7743fb",
+     "type": "image",
+     "bytes": 17661,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-4v4-plus-3-640.jpg?v=d2b2c5ebbb",
+     "type": "image",
+     "bytes": 13968,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-640.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 19350,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    }
+   ],
+   "after_scrolling": {
+    "requests": 67,
+    "bytes": 959369,
+    "diagrams": 54,
+    "diagram_bytes": 895583,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   }
+  },
+  {
+   "page": "session-week",
+   "screen": "desktop-retina",
+   "first_view": {
+    "requests": 20,
+    "bytes": 187622,
+    "diagrams": 4,
+    "diagram_bytes": 109223,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 2,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435633514",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435633516",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435633518",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435633518",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-960.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 21281,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-960.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 30429,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-960.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 27287,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "session-build",
+   "screen": "desktop-retina",
+   "first_view": {
+    "requests": 20,
+    "bytes": 189350,
+    "diagrams": 4,
+    "diagram_bytes": 110951,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 3,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435635000",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435635000",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435635002",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435635003",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-7v5-switch-to-progress-960.jpg?v=e03fff46c3",
+     "type": "image",
+     "bytes": 26466,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-4v2-rondo-960.jpg?v=ae7a082920",
+     "type": "image",
+     "bytes": 27535,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-overloads-960.jpg?v=f54be733f9",
+     "type": "image",
+     "bytes": 26724,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "observation",
+   "screen": "desktop-retina",
+   "first_view": {
+    "requests": 19,
+    "bytes": 142288,
+    "diagrams": 1,
+    "diagram_bytes": 30226,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 5,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Match Observation": 1,
+     "Match Observation Drills": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 1,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.html",
+     "type": "document",
+     "bytes": 1752,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.css?v=7",
+     "type": "stylesheet",
+     "bytes": 2474,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation-data.js?v=5",
+     "type": "script",
+     "bytes": 15817,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.js?v=9",
+     "type": "script",
+     "bytes": 11587,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435637379",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435637380",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation&t=1797435637384",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation%20Drills&t=1797435637385",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435637385",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "home",
+   "screen": "tablet",
+   "first_view": {
+    "requests": 11,
+    "bytes": 74248,
+    "diagrams": 0,
+    "diagram_bytes": 0,
+    "logo_requests": 2,
+    "logo_bytes": 21002,
+    "data_requests": 3,
+    "data_tabs": {
+     "Ejercicios": 1,
+     "Quiz": 1,
+     "Modules": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 0,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/index.html",
+     "type": "document",
+     "bytes": 2816,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435639694",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435639699",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435639698",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "library",
+   "screen": "tablet",
+   "first_view": {
+    "requests": 29,
+    "bytes": 526714,
+    "diagrams": 16,
+    "diagram_bytes": 462928,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 2,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/library.html",
+     "type": "document",
+     "bytes": 1661,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/app.js?v=7",
+     "type": "script",
+     "bytes": 5186,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435641126",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435641128",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435641149",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-competition-960.jpg?v=58be2a8ddd",
+     "type": "image",
+     "bytes": 33940,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-960.jpg?v=fcb3ddc5a2",
+     "type": "image",
+     "bytes": 26556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-7v5-switch-to-progress-960.jpg?v=e03fff46c3",
+     "type": "image",
+     "bytes": 26466,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-4-overloads-960.jpg?v=548b45ba02",
+     "type": "image",
+     "bytes": 24791,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-break-the-line-960.jpg?v=d853fe8c8c",
+     "type": "image",
+     "bytes": 33743,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-profiles-960.jpg?v=d545367aac",
+     "type": "image",
+     "bytes": 31683,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-squares-960.jpg?v=6f837300f1",
+     "type": "image",
+     "bytes": 32168,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-build-up-960.jpg?v=bb9d0f13ff",
+     "type": "image",
+     "bytes": 32153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-8v6-960.jpg?v=268fd579d3",
+     "type": "image",
+     "bytes": 26795,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/u11-red-attacking-situation-960.jpg?v=cb9da9bc0e",
+     "type": "image",
+     "bytes": 34375,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-finishing-rondo-960.jpg?v=6dae563c4d",
+     "type": "image",
+     "bytes": 25369,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/individual-defense-game-960.jpg?v=92789c4d9b",
+     "type": "image",
+     "bytes": 27257,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-8v5-960.jpg?v=d7649d8717",
+     "type": "image",
+     "bytes": 25366,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-transition-to-8v4-960.jpg?v=3bc0df4455",
+     "type": "image",
+     "bytes": 31820,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-5v5-plus-3-960.jpg?v=854a7a2e2d",
+     "type": "image",
+     "bytes": 28191,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/6v6-small-sided-960.jpg?v=1838553947",
+     "type": "image",
+     "bytes": 22255,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/break-the-line-4v2-960.jpg?v=ccbd638887",
+     "type": "image",
+     "bytes": 33158,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-finishing-960.jpg?v=9f24323c54",
+     "type": "image",
+     "bytes": 27960,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5-team-rondo-960.jpg?v=6ed6b7d904",
+     "type": "image",
+     "bytes": 26027,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/conditional-rondo-960.jpg?v=875a047f07",
+     "type": "image",
+     "bytes": 28191,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/penetrating-pass-rondo-960.jpg?v=c3deea7f7d",
+     "type": "image",
+     "bytes": 25529,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-2-960.jpg?v=b8c9530662",
+     "type": "image",
+     "bytes": 28675,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-960.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 30429,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-5v2-960.jpg?v=3e52de1729",
+     "type": "image",
+     "bytes": 36216,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-960.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 21281,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v1-960.jpg?v=b7b66d1dbf",
+     "type": "image",
+     "bytes": 20947,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-4v2-rondo-960.jpg?v=ae7a082920",
+     "type": "image",
+     "bytes": 27535,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transfer-and-score-rondo-960.jpg?v=cb38cba002",
+     "type": "image",
+     "bytes": 27624,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transitional-rondo-960.jpg?v=9c82dc12c7",
+     "type": "image",
+     "bytes": 28443,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-team-fitness-rondo-960.jpg?v=046fff5dfd",
+     "type": "image",
+     "bytes": 32864,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-2-3-1-rondo-960.jpg?v=1b77170f91",
+     "type": "image",
+     "bytes": 25079,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-rondo-960.jpg?v=76435e5dc9",
+     "type": "image",
+     "bytes": 26963,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breakout-finish-rondo-960.jpg?v=94c52384f1",
+     "type": "image",
+     "bytes": 29377,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/finishing-rondo-960.jpg?v=2349e3182d",
+     "type": "image",
+     "bytes": 25519,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/overloads-directional-rondo-960.jpg?v=b21f0ad9b8",
+     "type": "image",
+     "bytes": 29862,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/progressive-rondo-960.jpg?v=e35ea820dc",
+     "type": "image",
+     "bytes": 35346,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/mannequin-rondo-960.jpg?v=d4462b672e",
+     "type": "image",
+     "bytes": 23067,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/switching-play-fitness-rondos-960.jpg?v=a96be670d1",
+     "type": "image",
+     "bytes": 28206,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-plus-4-960.jpg?v=8c099cca44",
+     "type": "image",
+     "bytes": 22362,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-lateral-cross-and-counter-960.jpg?v=3925593e21",
+     "type": "image",
+     "bytes": 29679,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-overloads-960.jpg?v=f54be733f9",
+     "type": "image",
+     "bytes": 26724,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-6v3-960.jpg?v=d2c82dbf02",
+     "type": "image",
+     "bytes": 23924,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-breaking-the-line-960.jpg?v=31f5ec72bf",
+     "type": "image",
+     "bytes": 37211,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-plus-2-creating-opportunities-central-960.jpg?v=a49dd2d4c7",
+     "type": "image",
+     "bytes": 26529,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v1-possession-transfers-960.jpg?v=1e18cedd5f",
+     "type": "image",
+     "bytes": 28507,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-finishing-960.jpg?v=897ec6707d",
+     "type": "image",
+     "bytes": 26073,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v2-build-up-960.jpg?v=c40ad82ec6",
+     "type": "image",
+     "bytes": 33359,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-960.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 27287,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-positional-possession-960.jpg?v=224dd46638",
+     "type": "image",
+     "bytes": 28383,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-center-midfields-960.jpg?v=262a7743fb",
+     "type": "image",
+     "bytes": 29489,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breaking-lines-position-game-960.jpg?v=e8a7b0b5bd",
+     "type": "image",
+     "bytes": 37685,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-4v4-plus-3-960.jpg?v=d2b2c5ebbb",
+     "type": "image",
+     "bytes": 24584,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-960.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 32901,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    }
+   ],
+   "after_scrolling": {
+    "requests": 67,
+    "bytes": 1609935,
+    "diagrams": 54,
+    "diagram_bytes": 1546149,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   }
+  },
+  {
+   "page": "session-week",
+   "screen": "tablet",
+   "first_view": {
+    "requests": 20,
+    "bytes": 141357,
+    "diagrams": 4,
+    "diagram_bytes": 62958,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 3,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435646109",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435646110",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435646113",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435646113",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-640.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 17246,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-640.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 12313,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-640.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 15341,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "session-build",
+   "screen": "tablet",
+   "first_view": {
+    "requests": 20,
+    "bytes": 145811,
+    "diagrams": 4,
+    "diagram_bytes": 67412,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 4,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435647577",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435647577",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435647581",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435647581",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/overloads-directional-rondo-640.jpg?v=b21f0ad9b8",
+     "type": "image",
+     "bytes": 16729,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-4-overloads-640.jpg?v=548b45ba02",
+     "type": "image",
+     "bytes": 14138,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v2-build-up-640.jpg?v=c40ad82ec6",
+     "type": "image",
+     "bytes": 18487,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-640.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 18058,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "observation",
+   "screen": "tablet",
+   "first_view": {
+    "requests": 19,
+    "bytes": 142288,
+    "diagrams": 1,
+    "diagram_bytes": 30226,
+    "logo_requests": 1,
+    "logo_bytes": 3862,
+    "data_requests": 5,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Match Observation": 1,
+     "Match Observation Drills": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 1,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.html",
+     "type": "document",
+     "bytes": 1752,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.css?v=7",
+     "type": "stylesheet",
+     "bytes": 2474,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-96.png",
+     "type": "image",
+     "bytes": 3862,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.js?v=9",
+     "type": "script",
+     "bytes": 11587,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation-data.js?v=5",
+     "type": "script",
+     "bytes": 15817,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435650010",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435650011",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation&t=1797435650013",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation%20Drills&t=1797435650014",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435650014",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "home",
+   "screen": "mobile",
+   "first_view": {
+    "requests": 10,
+    "bytes": 70386,
+    "diagrams": 0,
+    "diagram_bytes": 0,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 3,
+    "data_tabs": {
+     "Ejercicios": 1,
+     "Modules": 1,
+     "Quiz": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 0,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/index.html",
+     "type": "document",
+     "bytes": 2816,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435652304",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435652307",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435652307",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "library",
+   "screen": "mobile",
+   "first_view": {
+    "requests": 20,
+    "bytes": 286411,
+    "diagrams": 7,
+    "diagram_bytes": 209347,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 0,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/library.html",
+     "type": "document",
+     "bytes": 1661,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/app.js?v=7",
+     "type": "script",
+     "bytes": 5186,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435653737",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435653739",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435653741",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-960.jpg?v=fcb3ddc5a2",
+     "type": "image",
+     "bytes": 26556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-competition-960.jpg?v=58be2a8ddd",
+     "type": "image",
+     "bytes": 33940,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-profiles-960.jpg?v=d545367aac",
+     "type": "image",
+     "bytes": 31683,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-7v5-switch-to-progress-960.jpg?v=e03fff46c3",
+     "type": "image",
+     "bytes": 26466,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-break-the-line-960.jpg?v=d853fe8c8c",
+     "type": "image",
+     "bytes": 33743,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/pass-and-move-squares-960.jpg?v=6f837300f1",
+     "type": "image",
+     "bytes": 32168,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-4-overloads-960.jpg?v=548b45ba02",
+     "type": "image",
+     "bytes": 24791,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/game-7v7-build-up-960.jpg?v=bb9d0f13ff",
+     "type": "image",
+     "bytes": 32153,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-8v6-960.jpg?v=268fd579d3",
+     "type": "image",
+     "bytes": 26795,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-finishing-rondo-960.jpg?v=6dae563c4d",
+     "type": "image",
+     "bytes": 25369,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/u11-red-attacking-situation-960.jpg?v=cb9da9bc0e",
+     "type": "image",
+     "bytes": 34375,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/individual-defense-game-960.jpg?v=92789c4d9b",
+     "type": "image",
+     "bytes": 27257,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-8v5-960.jpg?v=d7649d8717",
+     "type": "image",
+     "bytes": 25366,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-transition-to-8v4-960.jpg?v=3bc0df4455",
+     "type": "image",
+     "bytes": 31820,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/possession-5v5-plus-3-960.jpg?v=854a7a2e2d",
+     "type": "image",
+     "bytes": 28191,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/6v6-small-sided-960.jpg?v=1838553947",
+     "type": "image",
+     "bytes": 22255,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/break-the-line-4v2-960.jpg?v=ccbd638887",
+     "type": "image",
+     "bytes": 33158,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-finishing-960.jpg?v=9f24323c54",
+     "type": "image",
+     "bytes": 27960,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5-team-rondo-960.jpg?v=6ed6b7d904",
+     "type": "image",
+     "bytes": 26027,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/conditional-rondo-960.jpg?v=875a047f07",
+     "type": "image",
+     "bytes": 28191,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/directional-rondo-2-960.jpg?v=b8c9530662",
+     "type": "image",
+     "bytes": 28675,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/penetrating-pass-rondo-960.jpg?v=c3deea7f7d",
+     "type": "image",
+     "bytes": 25529,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-960.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 30429,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-5v2-960.jpg?v=3e52de1729",
+     "type": "image",
+     "bytes": 36216,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v1-960.jpg?v=b7b66d1dbf",
+     "type": "image",
+     "bytes": 20947,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-960.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 21281,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transfer-and-score-rondo-960.jpg?v=cb38cba002",
+     "type": "image",
+     "bytes": 27624,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/transitional-rondo-960.jpg?v=9c82dc12c7",
+     "type": "image",
+     "bytes": 28443,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-4v2-rondo-960.jpg?v=ae7a082920",
+     "type": "image",
+     "bytes": 27535,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-team-fitness-rondo-960.jpg?v=046fff5dfd",
+     "type": "image",
+     "bytes": 32864,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4-2-3-1-rondo-960.jpg?v=1b77170f91",
+     "type": "image",
+     "bytes": 25079,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/7v4-rondo-960.jpg?v=76435e5dc9",
+     "type": "image",
+     "bytes": 26963,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breakout-finish-rondo-960.jpg?v=94c52384f1",
+     "type": "image",
+     "bytes": 29377,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/finishing-rondo-960.jpg?v=2349e3182d",
+     "type": "image",
+     "bytes": 25519,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/mannequin-rondo-960.jpg?v=d4462b672e",
+     "type": "image",
+     "bytes": 23067,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/overloads-directional-rondo-960.jpg?v=b21f0ad9b8",
+     "type": "image",
+     "bytes": 29862,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/progressive-rondo-960.jpg?v=e35ea820dc",
+     "type": "image",
+     "bytes": 35346,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/switching-play-fitness-rondos-960.jpg?v=a96be670d1",
+     "type": "image",
+     "bytes": 28206,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/1v1-plus-4-960.jpg?v=8c099cca44",
+     "type": "image",
+     "bytes": 22362,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-lateral-cross-and-counter-960.jpg?v=3925593e21",
+     "type": "image",
+     "bytes": 29679,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/2v2-overloads-960.jpg?v=f54be733f9",
+     "type": "image",
+     "bytes": 26724,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-6v3-960.jpg?v=d2c82dbf02",
+     "type": "image",
+     "bytes": 23924,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3-team-possession-breaking-the-line-960.jpg?v=31f5ec72bf",
+     "type": "image",
+     "bytes": 37211,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v1-possession-transfers-960.jpg?v=1e18cedd5f",
+     "type": "image",
+     "bytes": 28507,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v3-plus-2-creating-opportunities-central-960.jpg?v=a49dd2d4c7",
+     "type": "image",
+     "bytes": 26529,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v2-build-up-960.jpg?v=c40ad82ec6",
+     "type": "image",
+     "bytes": 33359,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-finishing-960.jpg?v=897ec6707d",
+     "type": "image",
+     "bytes": 26073,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/4v4-plus-3-positional-possession-960.jpg?v=224dd46638",
+     "type": "image",
+     "bytes": 28383,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-960.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 27287,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breaking-lines-position-game-960.jpg?v=e8a7b0b5bd",
+     "type": "image",
+     "bytes": 37685,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/build-up-center-midfields-960.jpg?v=262a7743fb",
+     "type": "image",
+     "bytes": 29489,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-960.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 32901,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-4v4-plus-3-960.jpg?v=d2b2c5ebbb",
+     "type": "image",
+     "bytes": 24584,
+     "network": true,
+     "status": 200,
+     "phase": "scroll"
+    }
+   ],
+   "after_scrolling": {
+    "requests": 67,
+    "bytes": 1623213,
+    "diagrams": 54,
+    "diagram_bytes": 1546149,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 3,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   }
+  },
+  {
+   "page": "session-week",
+   "screen": "mobile",
+   "first_view": {
+    "requests": 20,
+    "bytes": 200900,
+    "diagrams": 4,
+    "diagram_bytes": 109223,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 1,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435661351",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435661351",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435661354",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435661356",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/rondo-4v2-960.jpg?v=f817af072a",
+     "type": "image",
+     "bytes": 21281,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/positional-rondo-960.jpg?v=d2ca151dbb",
+     "type": "image",
+     "bytes": 30429,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/5v5-plus-2-possession-game-960.jpg?v=2537eb7509",
+     "type": "image",
+     "bytes": 27287,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "session-build",
+   "screen": "mobile",
+   "first_view": {
+    "requests": 20,
+    "bytes": 218018,
+    "diagrams": 4,
+    "diagram_bytes": 126341,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 4,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Ejercicios": 1,
+     "Sesiones": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 2,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.html",
+     "type": "document",
+     "bytes": 1359,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.css?v=8",
+     "type": "stylesheet",
+     "bytes": 2100,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sessions.js?v=12",
+     "type": "script",
+     "bytes": 13556,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435662816",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435662817",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435662818",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Sesiones&t=1797435662819",
+     "type": "fetch",
+     "bytes": 292,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/penetrating-pass-rondo-960.jpg?v=c3deea7f7d",
+     "type": "image",
+     "bytes": 25529,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/position-game-attacking-mid-third-960.jpg?v=eff63239e0",
+     "type": "image",
+     "bytes": 32901,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/breaking-lines-position-game-960.jpg?v=e8a7b0b5bd",
+     "type": "image",
+     "bytes": 37685,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  },
+  {
+   "page": "observation",
+   "screen": "mobile",
+   "first_view": {
+    "requests": 19,
+    "bytes": 155566,
+    "diagrams": 1,
+    "diagram_bytes": 30226,
+    "logo_requests": 1,
+    "logo_bytes": 17140,
+    "data_requests": 5,
+    "data_tabs": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Match Observation": 1,
+     "Match Observation Drills": 1,
+     "Ejercicios": 1
+    },
+    "failed": []
+   },
+   "diagrams_on_screen": 1,
+   "duplicates": {},
+   "errors": [],
+   "requests": [
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.html",
+     "type": "document",
+     "bytes": 1752,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/styles.css?v=7",
+     "type": "stylesheet",
+     "bytes": 3847,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/methodology.css?v=4",
+     "type": "stylesheet",
+     "bytes": 4153,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.css?v=7",
+     "type": "stylesheet",
+     "bytes": 2474,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/logo-400.png",
+     "type": "image",
+     "bytes": 17140,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/index.js",
+     "type": "script",
+     "bytes": 1611,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/config.js",
+     "type": "script",
+     "bytes": 299,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap",
+     "type": "stylesheet",
+     "bytes": 0,
+     "network": false,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/sheet.js?v=7",
+     "type": "script",
+     "bytes": 6996,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation-data.js?v=5",
+     "type": "script",
+     "bytes": 15817,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/menu.js?v=6",
+     "type": "script",
+     "bytes": 2295,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/match-observation.js?v=9",
+     "type": "script",
+     "bytes": 11587,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/zoom.js?v=6",
+     "type": "script",
+     "bytes": 1036,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/learning-data.js",
+     "type": "script",
+     "bytes": 7983,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Modules&t=1797435665246",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Quiz&t=1797435665247",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation&t=1797435665251",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Match%20Observation%20Drills&t=1797435665253",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Yvi2AcDDA0l6RN-tic8qRWnV27H_y0CjHfQLw-up6QE/gviz/tq?tqx=out:csv&sheet=Ejercicios&t=1797435665253",
+     "type": "fetch",
+     "bytes": 9670,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    },
+    {
+     "url": "http://localhost:8765/Ejercicios/thumbs/3v2-build-up-960.jpg?v=8e79c12bb7",
+     "type": "image",
+     "bytes": 30226,
+     "network": true,
+     "status": 200,
+     "phase": "first"
+    }
+   ]
+  }
+ ],
+ "browser": "Chromium 157.0.8103.78",
+ "journey": {
+  "steps": [
+   {
+    "page": "index.html",
+    "requests": 11,
+    "bytes": 74248,
+    "exercise_data": 1,
+    "data": {
+     "Ejercicios": 1,
+     "Modules": 1,
+     "Quiz": 1
+    }
+   },
+   {
+    "page": "library.html",
+    "requests": 38,
+    "bytes": 387298,
+    "exercise_data": 0,
+    "data": {
+     "Modules": 1,
+     "Quiz": 1
+    }
+   },
+   {
+    "page": "sessions.html#week-2",
+    "requests": 11,
+    "bytes": 103758,
+    "exercise_data": 0,
+    "data": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Sesiones": 1
+    }
+   },
+   {
+    "page": "match-observation.html#post/u11-12-9v9-attacking-build-play",
+    "requests": 8,
+    "bytes": 70310,
+    "exercise_data": 0,
+    "data": {
+     "Modules": 1,
+     "Quiz": 1,
+     "Match Observation": 1,
+     "Match Observation Drills": 1
+    }
+   },
+   {
+    "page": "library.html",
+    "requests": 2,
+    "bytes": 19340,
+    "exercise_data": 0,
+    "data": {
+     "Modules": 1,
+     "Quiz": 1
+    }
+   }
+  ],
+  "exercise_data_total": 1,
+  "requests_total": 70,
+  "bytes_total": 654954,
+  "repeated_files": {}
+ }
+}

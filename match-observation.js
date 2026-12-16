@@ -75,23 +75,28 @@ function loadOpts() {
 
 /* ---------- Library drills: a drill_url points to a library exercise (library.html#<id>, image name or exercise name) ---------- */
 // The library comes from the shared adapter (sheet.js). A drill is only shown if the sheet publishes it (Visible).
-let LIBR = null, LIB_STATE = "loading", LIB = null;
+let LIBR = null, LIB_STATE = "loading", LIB = null, LIB_ERR = null;
 function loadLib() {
   if (!LIB) LIB = (window.FSCSheet && window.FSCSheet.library ? window.FSCSheet.library() : Promise.reject(new Error("no adapter")))
-    .then(L => { LIBR = L; LIB_STATE = "ok"; return L; })
-    .catch(() => { LIB_STATE = "failed"; LIB = null; return null; });
+    .then(L => { LIBR = L; LIB_STATE = "ok"; window.FSCSheet.syncLine($("libSync"), L); return L; })
+    .catch(err => { LIB_STATE = "failed"; LIB_ERR = err; LIB = null; return null; });
   return LIB;
 }
+// Refresh / Try again (sheet.js): the drills shown follow the newest library; a drill it no longer publishes disappears.
+window.addEventListener("fsc:library", ev => { LIBR = ev.detail; LIB_STATE = "ok"; LIB = Promise.resolve(LIBR); if (card && view === "post") renderSugg(); });
+window.addEventListener("fsc:library-failed", ev => { if (LIB_STATE !== "ok") { LIB_STATE = "failed"; LIB_ERR = ev.detail; if (card && view === "post") renderSugg(); } });
 function drillOf(url) {
   const rec = LIBR && url ? LIBR.resolve(url) : null; if (!rec) return null;
   const img = rec.img || rec.key + ".jpg";
   return { key: rec.id, href: "library.html#" + encodeURIComponent(rec.id), name: rec.name, desc: rec.desc, visible: rec.visible,
-    src: /^https:\/\//i.test(img) ? img : encodeURI(img) };
+    img, src: window.FSCSheet.imgSrc({ img }) };
 }
 // An option can be shown when it has no drill (text only) or its drill is published in the library.
 const shownOpt = o => !o.url || (LIB_STATE === "ok" && !!drillOf(o.url) && drillOf(o.url).visible);
+// How wide the drill diagram shows in Post-Game (match-observation.css .mopost): one column up to 900 px.
+const DRILL_SIZES = "(max-width: 900px) calc(90vw - 40px), (max-width: 1240px) calc(50vw - 50px), 570px";
 const drillHTML = (d, alt) => `<figure class="modrill">
-    <img src="${esc(d.src)}" alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" onerror="this.closest('figure').hidden=true">
+    <img ${window.FSCSheet.pic({ img: d.img }, DRILL_SIZES)} alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
     <figcaption><span>Library drill${d.name ? ": <b>" + esc(d.name) + "</b>" : ""} · tap to enlarge</span><a href="${esc(d.href)}" target="_blank" rel="noopener">Open in the library ↗</a></figcaption>
   </figure>`;
 
@@ -313,10 +318,11 @@ function renderSugg() {
   if (!cur) {
     // Honest state: say why there is nothing to show, and let the coach write his own priority.
     const written = allOptionsFor(card, f).length, why = LIB_STATE === "loading" ? "Checking the library…"
-      : LIB_STATE === "failed" && written ? "We couldn't load the library to check the drills for this behaviour. Check your connection and reload the page."
+      : LIB_STATE === "failed" && written ? `We couldn't load the library to check the drills for this behaviour: ${window.FSCSheet.why(LIB_ERR)}.`
       : written ? "None of the drills for this behaviour is published in the library right now."
       : "There is no suggested activity for this behaviour yet.";
-    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">${esc(why)} Write your own priority in the box.</p>${neHTML(f)}`;
+    const retry = LIB_STATE === "failed" && written ? ` <button type="button" class="libbtn" data-libsync>Try again</button>` : "";
+    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">${esc(why)}${retry} Write your own priority in the box.</p>${neHTML(f)}`;
     $("moUse").hidden = true;
     if (LIB_STATE === "loading") loadLib().then(() => { if (draft.focus === f) renderSugg(); });
     return;

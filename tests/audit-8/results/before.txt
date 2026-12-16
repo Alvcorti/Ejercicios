@@ -1,0 +1,30 @@
+before · Chromium 157.0.8103.78 · http://localhost:8766/Ejercicios/ · cold cache per page
+screen          page            req  all bytes  diagrams diagram bytes     logo  data dups on screen
+desktop         home             10     138 KB         0          0 KB    89 KB     3    0         0
+desktop         library          44    4.23 MB        32       4.09 MB    89 KB     3    0         4   after scrolling: 54 diagrams, 6.59 MB
+desktop         session-week     19     593 KB         4        437 KB    89 KB     4    0         2
+desktop         session-build    19     609 KB         4        453 KB    89 KB     4    0         3
+desktop         observation      18     318 KB         1        129 KB    89 KB     5    0         1
+desktop-retina  home             10     138 KB         0          0 KB    89 KB     3    0         0
+desktop-retina  library          44    4.23 MB        32       4.09 MB    89 KB     3    0         4   after scrolling: 54 diagrams, 6.59 MB
+desktop-retina  session-week     19     593 KB         4        437 KB    89 KB     4    0         2
+desktop-retina  session-build    19     678 KB         4        522 KB    89 KB     4    0         3
+desktop-retina  observation      18     318 KB         1        129 KB    89 KB     5    0         1
+tablet          home             10     138 KB         0          0 KB    89 KB     3    0         0
+tablet          library          28    2.46 MB        16       2.32 MB    89 KB     3    0         2   after scrolling: 54 diagrams, 6.59 MB
+tablet          session-week     19     593 KB         4        437 KB    89 KB     4    0         3
+tablet          session-build    19     614 KB         4        458 KB    89 KB     4    0         3
+tablet          observation      18     318 KB         1        129 KB    89 KB     5    0         1
+mobile          home             10     138 KB         0          0 KB    89 KB     3    0         0
+mobile          library          19    1.16 MB         7       1.02 MB    89 KB     3    0         0   after scrolling: 54 diagrams, 6.59 MB
+mobile          session-week     19     593 KB         4        437 KB    89 KB     4    0         1
+mobile          session-build    19     686 KB         4        530 KB    89 KB     4    0         2
+mobile          observation      18     318 KB         1        129 KB    89 KB     5    0         1
+journey (one visit, desktop, normal cache): 72 requests, 4.65 MB, exercise data requests 5 in 5 pages
+   index.html                                                      10 req    138 KB · exercise data 1 · data {'Ejercicios': 1, 'Modules': 1, 'Quiz': 1}
+   library.html                                                    39 req   4.13 MB · exercise data 1 · data {'Modules': 1, 'Quiz': 1, 'Ejercicios': 1}
+   sessions.html#week-2                                            11 req    289 KB · exercise data 1 · data {'Modules': 1, 'Quiz': 1, 'Sesiones': 1, 'Ejercicios': 1}
+   match-observation.html#post/u11-12-9v9-attacking-build-play      9 req     78 KB · exercise data 1 · data {'Modules': 1, 'Quiz': 1, 'Match Observation': 1, 'Match Observation Drills': 1, 'Ejercicios': 1}
+   library.html                                                     3 req     28 KB · exercise data 1 · data {'Modules': 1, 'Quiz': 1, 'Ejercicios': 1}
+   downloaded again: {'/Ejercicios/styles.css': 3}
+TARGET desktop first-view diagrams < 1 MB: NOT met: desktop library 4.09 MB, desktop-retina library 4.09 MB

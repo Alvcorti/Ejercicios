@@ -1,0 +1,41 @@
+# Small copies of the exercise diagrams (folder thumbs/) whenever a diagram is uploaded or changed on main.
+# The pages work without them (they show the full-size JPG), so if this ever fails nothing breaks: it is only slower.
+# You can also run it by hand: Actions → Diagram thumbnails → Run workflow.
+name: Diagram thumbnails
+on:
+  push:
+    branches: [main]
+    paths: ["*.jpg", "*.jpeg", "*.png", "*.JPG", "*.JPEG", "*.PNG", "tools/make_thumbs.py"]
+  workflow_dispatch:
+permissions:
+  contents: write   # save the small copies in the repository
+  pages: write      # ask GitHub Pages to publish them (a commit made by this workflow doesn't do it by itself)
+concurrency:
+  group: diagram-thumbnails
+  cancel-in-progress: false
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python tools/make_thumbs.py
+      - name: Save the small copies
+        id: save
+        run: |
+          git add thumbs
+          if git diff --cached --quiet; then echo "No new copies."; echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Small copies of new or changed diagrams"
+          git push
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish the site with them
+        if: steps.save.outputs.changed == 'yes'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
