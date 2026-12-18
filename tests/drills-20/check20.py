@@ -3,7 +3,7 @@ import json, csv, io, re, sys, unicodedata
 from playwright.sync_api import sync_playwright
 old = json.load(open(sys.argv[1]))["values"]
 new = json.load(open("rows.json"))
-H, OLD = old[0], [r + [""] * (len(old[0]) - len(r)) for r in old[1:]]
+H, OLD = old[0], [r + [""] * (len(old[0]) - len(r)) for r in old[1:] if r[0] not in {n[0] for n in new}]   # a dump taken after the write already has them
 NEW = [r[:5] + ["Sí"] + r[6:] for r in new]
 def tocsv(rows):
     o = io.StringIO(); csv.writer(o, quoting=csv.QUOTE_ALL).writerows([H] + rows); return o.getvalue()
