@@ -74,7 +74,7 @@
   "title": "Continuous 3v2 Waves",
   "players": true,
   "age": true,
-  "objective": null,
+  "objective": true,
   "combined": true,
   "builder": true,
   "builder_fewer_players": false
