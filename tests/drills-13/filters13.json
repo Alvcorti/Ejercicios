@@ -1,0 +1,132 @@
+[
+ {
+  "n": 1,
+  "title": "Finish, Recover and Attack Again",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 2,
+  "title": "1v1 Defending Against Crosses",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 3,
+  "title": "1v1 Finishing After a Change of Direction",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 4,
+  "title": "4v3 Counterattack After a Misplaced Pass",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 5,
+  "title": "5v3 Positional Game with Counterpressing",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 6,
+  "title": "6v6 Counterattacking Game",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 7,
+  "title": "6v6 Timing Runs Behind the Line",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 8,
+  "title": "Continuous 3v2 Waves",
+  "players": true,
+  "age": true,
+  "objective": null,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 9,
+  "title": "Half-Pitch Build-Up in Parallel Channels",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 10,
+  "title": "High Press Small-Sided Game",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 11,
+  "title": "8v5 Overload Possession in Six Zones",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 12,
+  "title": "Possession to Break Lines and Finish",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 13,
+  "title": "Switch of Play Rondo",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ }
+]
