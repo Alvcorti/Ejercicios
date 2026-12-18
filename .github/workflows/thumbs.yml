@@ -5,7 +5,7 @@ name: Diagram thumbnails
 on:
   push:
     branches: [main]
-    paths: ["*.jpg", "*.jpeg", "*.png", "*.JPG", "*.JPEG", "*.PNG", "tools/make_thumbs.py"]
+    paths: ["*.jpg", "*.jpeg", "*.png", "*.webp", "*.JPG", "*.JPEG", "*.PNG", "*.WEBP", "tools/make_thumbs.py"]
   workflow_dispatch:
 permissions:
   contents: write   # save the small copies in the repository

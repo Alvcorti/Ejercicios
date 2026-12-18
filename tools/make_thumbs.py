@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Small copies of the exercise diagrams for the pages (folder thumbs/), and thumbs/index.js, the list the pages read.
 
-- Each diagram (.jpg/.jpeg/.png in the main folder) gets copies 480, 640 and 960 pixels wide. The page picks the one
+- Each diagram (.jpg/.jpeg/.png/.webp in the main folder) gets copies 480, 640 and 960 pixels wide. The page picks the one
   that fits the screen. The original stays as it is: zoom, download and print keep using it.
 - A diagram without copies (just uploaded, or this script hasn't run yet) still works: the page shows the original.
 - logo.png gets two light copies for the top bar (96 px) and the home crest (400 px).
@@ -20,7 +20,7 @@ INDEX = os.path.join(OUT, "index.js")
 WIDTHS = (480, 640, 960)
 QUALITY = 80
 LOGO, LOGO_SIZES = "logo.png", (96, 400)
-DIAGRAM = re.compile(r"\.(jpe?g|png)$", re.I)
+DIAGRAM = re.compile(r"\.(jpe?g|png|webp)$", re.I)
 
 
 def fingerprint(path):
