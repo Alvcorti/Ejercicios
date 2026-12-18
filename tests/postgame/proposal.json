@@ -1,0 +1,612 @@
+[
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#attack-final-third-3v2",
+  "The ball can only reach the attacking zone through the player in the central channel; a pass that finds him facing forward counts double.",
+  "Who is free between their lines, and can you find him with one pass?",
+  "4v2 Possession into 3v2 Final Third Attack",
+  "When a 6/8 or a wide forward is free between the opponent's lines, does the player on the ball see him and play the line-breaking pass?"
+ ],
+ [
+  "u13-19-11v11-attacking-progress-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#attack-final-third-3v2",
+  "The ball can only reach the attacking zone through the player in the central channel; a pass that finds him facing forward counts double.",
+  "When the ball goes into the 9, where are you?",
+  "4v2 Possession into 3v2 Final Third Attack",
+  "Do we find the 9 as a target, with the 10 or the 8 close enough to play underneath?"
+ ],
+ [
+  "u11-12-9v9-attacking-finish",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#waves-1v0-to-4v4",
+  "In every wave, the first player with a clear view of goal must shoot; a shot within 2 touches scores an extra point.",
+  "After the shot, where do you go?",
+  "Attacking Waves: 1v0 to 4v4",
+  "When a chance appears in or near the box, do our players shoot quickly and follow up to compete for the rebound?"
+ ],
+ [
+  "u9-10-7v7-attacking-finish",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#waves-1v0-to-4v4",
+  "In every wave, the first player with a clear view of goal must shoot; a shot within 2 touches scores an extra point.",
+  "Is it time to shoot?",
+  "Attacking Waves: 1v0 to 4v4",
+  "When a player has a chance to shoot, does he shoot with confidence instead of passing it away?"
+ ],
+ [
+  "u11-12-9v9-defending-deny-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-2-sided-game",
+  "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in.",
+  "Do you need to win the ball now, or delay him until help arrives?",
+  "1v1 Two-Sided Game",
+  "When an opponent attacks our box with the ball, does the nearest defender delay him and force him wide or backward, without diving in?"
+ ],
+ [
+  "u9-10-7v7-defending-deny-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-2-sided-game",
+  "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in.",
+  "Do you need to win the ball now, or slow him down until help arrives?",
+  "1v1 Two-Sided Game",
+  "When an opponent dribbles toward our goal, does the closest defender stay on his feet and slow him down?"
+ ],
+ [
+  "u11-12-9v9-defending-deny-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "The defender wins a point each time he forces the attacker to turn back or away from both goals while staying on his feet.",
+  "Do you need to win the ball now, or delay him until help arrives?",
+  "1v1 Changing Direction",
+  "When an opponent attacks our box with the ball, does the nearest defender delay him and force him wide or backward, without diving in?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "A change of direction only counts if the attacker then goes past the defender; a goal after beating him counts double.",
+  "Is it a moment to go 1v1 or to combine?",
+  "1v1 Changing Direction",
+  "When the ball goes to the 7 or 11, does he take on his defender 1v1 or combine with the full back or the 10?"
+ ],
+ [
+  "u9-10-7v7-attacking-create-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "A change of direction only counts if the attacker then goes past the defender; a goal after beating him counts double.",
+  "When you face your defender, what can you do to get past him?",
+  "1v1 Changing Direction",
+  "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?"
+ ],
+ [
+  "u11-12-9v9-defending-deny-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "The defender wins a point if the attacker can't pass out through a gate and he stayed on his feet; he shows the attacker away from the gates instead of diving in.",
+  "Do you need to win the ball now, or delay him until help arrives?",
+  "1v1 Different Directions",
+  "When an opponent attacks our box with the ball, does the nearest defender delay him and force him wide or backward, without diving in?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "The attacker must try to beat the defender before passing out; a pass after dribbling past him counts double, a pass without trying counts zero.",
+  "Is it a moment to go 1v1 or to combine?",
+  "1v1 Different Directions",
+  "When the ball goes to the 7 or 11, does he take on his defender 1v1 or combine with the full back or the 10?"
+ ],
+ [
+  "u9-10-7v7-attacking-create-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "The attacker must try to beat the defender before passing out; a pass after dribbling past him counts double, a pass without trying counts zero.",
+  "When you face your defender, what can you do to get past him?",
+  "1v1 Different Directions",
+  "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#2v2-4-small-sided-game",
+  "A pass that splits the two defenders and reaches a teammate or neutral facing forward counts as a point; a goal straight after it counts double.",
+  "Who is free between their lines, and can you find him with one pass?",
+  "2v2 + 4 Small-Sided Game",
+  "When a 6/8 or a wide forward is free between the opponent's lines, does the player on the ball see him and play the line-breaking pass?"
+ ],
+ [
+  "u9-10-7v7-attacking-progress-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#2v2-4-small-sided-game",
+  "The two attackers and the nearest neutrals must make a triangle around the ball; a goal after a pass that splits the two defenders counts double.",
+  "Where do you stand so your teammate has two passes?",
+  "2v2 + 4 Small-Sided Game",
+  "When a teammate has the ball, do the closest players make a triangle around him so he always has two passes?"
+ ],
+ [
+  "u11-12-9v9-attacking-finish",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3-phase-attacking-final-third",
+  "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double.",
+  "Which post are you attacking, and when do you start your run?",
+  "3-Phase Attacking in the Final Third",
+  "When the ball goes wide for a cross, do our attackers time their runs to the near post and the far post, instead of waiting at the penalty spot?"
+ ],
+ [
+  "u13-19-11v11-attacking-finish",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3-phase-attacking-final-third",
+  "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double.",
+  "Which space are you attacking, and when do you start your run?",
+  "3-Phase Attacking in the Final Third",
+  "On crosses, do we have players attacking the near post, the far post and the edge of the box?"
+ ],
+ [
+  "u11-12-9v9-attacking-finish",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v2-race",
+  "Each attack must end in a shot within 8 seconds; a goal from a rebound counts double, so the other attackers follow every shot.",
+  "After the shot, where do you go?",
+  "3v2 Attacking Race",
+  "When a chance appears in or near the box, do our players shoot quickly and follow up to compete for the rebound?"
+ ],
+ [
+  "u9-10-7v7-attacking-finish",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v2-race",
+  "Each attack must end in a shot within 8 seconds; a goal from a rebound counts double, so the other attackers follow every shot.",
+  "After the shot, where do you go?",
+  "3v2 Attacking Race",
+  "After a shot, do our players follow up for the rebound?"
+ ],
+ [
+  "u11-12-9v9-attacking-create-opportunities",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v3-2-attacking-mid-third",
+  "When a midfielder receives facing forward, one teammate offers beyond (the bouncer), one between and one beside the defenders; a goal from that shape counts double.",
+  "What type of run can you make to attack the space?",
+  "3v3 + 2 Attacking in the Middle Third",
+  "When a 6/8 has the ball in the final third, do teammates offer support beyond, between and beside the defenders' lines?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v3-2-attacking-mid-third",
+  "When a midfielder receives facing forward, a teammate must run beyond the defenders toward the bouncer; a goal after that run counts double.",
+  "What type of run can you make to attack the space?",
+  "3v3 + 2 Attacking in the Middle Third",
+  "When the 10 or the 8 has the ball facing forward, do we get runners beyond the last line?"
+ ],
+ [
+  "u11-12-9v9-transition-to-defend-regroup",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v3-small-sided-game",
+  "After every goal the scorer sprints around a pole and back goal-side; a goal conceded before he is goal-side counts double.",
+  "When we can't win it back, where do you run first?",
+  "3v3 Small-Sided Game with Recovery Runs",
+  "After we lose the ball in our half, do the players near the ball sprint back goal-side, instead of chasing from behind or stopping?"
+ ],
+ [
+  "u9-10-7v7-transition-to-defend-regroup",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#3v3-small-sided-game",
+  "After every goal the scorer sprints around a pole; the two left behind must keep running back, and a goal conceded while one of them has stopped counts double.",
+  "If your teammate is beaten, what do you do?",
+  "3v3 Small-Sided Game with Recovery Runs",
+  "When our first press is beaten, do the other players recover quickly instead of stopping?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "Draw the defenders toward one target, then switch; a goal or a dribble through the gate after a switch of play counts double.",
+  "When do we keep the ball and change side, and when do we go forward?",
+  "4v4 Progressing Forward",
+  "When the forward pass is not on, does the team recycle the ball (back or across) and look for the free side, instead of forcing it?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "Dribbling through the gate counts double, so a wide player who receives in space must attack his defender 1v1.",
+  "Is it a moment to go 1v1 or to combine?",
+  "4v4 Progressing Forward",
+  "When the ball goes to the 7 or 11, does he take on his defender 1v1 or combine with the full back or the 10?"
+ ],
+ [
+  "u9-10-7v7-attacking-create-opportunities",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "Dribbling through the gate counts double, so a wide player who receives in space must attack his defender 1v1.",
+  "When you face your defender, what can you do to get past him?",
+  "4v4 Progressing Forward",
+  "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?"
+ ],
+ [
+  "u11-12-9v9-attacking-create-opportunities",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v4-4-break-the-line-with-bouncers",
+  "When a player receives facing forward, teammates offer support beyond (a bouncer), between and beside the defenders; a goal after a bouncer's lay-off to a runner counts double.",
+  "What type of run can you make to attack the space?",
+  "4v4 + 4 Breaking Lines with Bouncers",
+  "When a 6/8 has the ball in the final third, do teammates offer support beyond, between and beside the defenders' lines?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v4-4-break-the-line-with-bouncers",
+  "After a forward pass to a bouncer, at least one player must run beyond the defenders; a goal from that runner counts double.",
+  "What type of run can you make to attack the space?",
+  "4v4 + 4 Breaking Lines with Bouncers",
+  "When the 10 or the 8 has the ball facing forward, do we get runners beyond the last line?"
+ ],
+ [
+  "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#7v3-hexagonal-posession",
+  "When a player is pressed, the two nearest teammates must offer a pass beside or behind him; a pass that escapes the pressure to another side counts double.",
+  "If your teammate can't play forward, where do you go to help him keep it?",
+  "7v3 Hexagonal Possession",
+  "When the forward option is closed, do the nearest teammates offer a safe pass beside or behind the ball so we can keep it?"
+ ],
+ [
+  "u13-19-11v11-transition-to-attack-retain-possession-or-hold-shape",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#7v3-hexagonal-posession",
+  "The central player must offer a safe pass straight away whenever a teammate is pressed; a sequence of 10 passes that includes him counts double.",
+  "When we win it, where do you go to help?",
+  "7v3 Hexagonal Possession",
+  "Does the 6 or the nearest teammate offer a safe pass straight away so we secure our shape?"
+ ],
+ [
+  "u11-12-9v9-attacking-build-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-4v2-small-sided",
+  "The goalkeeper, the two defenders and the midfielder must always give the player on the ball a pass behind or beside him; a forward pass after drawing the press counts double.",
+  "Where do you stand so the player on the ball always has a safe pass behind or beside him?",
+  "4v2 Small-Sided Build-Up Game",
+  "When the 2, 3 or 4 has the ball under pressure, does a teammate (the goalkeeper, the 4 or a 6/8) offer a passing line behind or beside the ball?"
+ ],
+ [
+  "u13-19-11v11-attacking-build-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-4v2-small-sided",
+  "The goalkeeper, the two defenders and the midfielder must always give the player on the ball a pass behind or beside him; a forward pass after drawing the press counts double.",
+  "Where do you stand so the centre back always has a safe pass?",
+  "4v2 Small-Sided Build-Up Game",
+  "When a centre back (4 or 5) is pressed, does the 6 or the other centre back offer a pass behind or beside the ball?"
+ ],
+ [
+  "u11-12-9v9-attacking-build-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-7v5-using-full-backs",
+  "The fullbacks start narrow and open wide only once the goalkeeper has the ball; a goal on the flank after the fullback received beyond the first presser counts double.",
+  "When is the right moment to open wide: before or after the middle is closed?",
+  "7v5 Build-Up Using Fullbacks",
+  "When the ball is in the middle of our first third, do the outside backs (2/3) open wide beyond the opponent's first line of pressure before the central pass is closed?"
+ ],
+ [
+  "u13-19-11v11-attacking-build-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-7v5-using-full-backs",
+  "The fullbacks start narrow and open wide only once the goalkeeper has the ball; a goal on the flank after the fullback received beyond the first presser counts double.",
+  "When is the right moment to open wide?",
+  "7v5 Build-Up Using Fullbacks",
+  "Do the full backs (2 and 3) give width beyond the first line of pressure, so the centre backs can play around the press?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-centrally-8v5",
+  "A pass to a midfielder who is free between the pressing lines scores a point; a goal straight after that pass counts double.",
+  "Who is free between their lines, and can you find him with one pass?",
+  "8v5 Building Up Centrally",
+  "When a 6/8 or a wide forward is free between the opponent's lines, does the player on the ball see him and play the line-breaking pass?"
+ ],
+ [
+  "u13-19-11v11-attacking-build-play",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-centrally-8v5",
+  "When a centre back is pressed, the 6 or the other centre back must offer a pass beside or behind him; a goal after playing through the middle counts double.",
+  "Where do you stand so the centre back always has a safe pass?",
+  "8v5 Building Up Centrally",
+  "When a centre back (4 or 5) is pressed, does the 6 or the other centre back offer a pass behind or beside the ball?"
+ ],
+ [
+  "u11-12-9v9-attacking-build-play",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#build-up-using-zones",
+  "When a defender is pressed, the 6/8 in the zone must offer a pass behind or beside him; a goal after the ball went through the zone counts double.",
+  "Where do you stand so the player on the ball always has a safe pass behind or beside him?",
+  "Build-Up Using Designated Zones",
+  "When the 2, 3 or 4 has the ball under pressure, does a teammate (the goalkeeper, the 4 or a 6/8) offer a passing line behind or beside the ball?"
+ ],
+ [
+  "u11-12-9v9-transition-to-defend-regroup",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-2v2",
+  "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double.",
+  "When we can't win it back, where do you run first?",
+  "Finish, Recover and Attack Again",
+  "After we lose the ball in our half, do the players near the ball sprint back goal-side, instead of chasing from behind or stopping?"
+ ],
+ [
+  "u9-10-7v7-transition-to-defend-regroup",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-2v2",
+  "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double.",
+  "When you lose the ball, where do you run?",
+  "Finish, Recover and Attack Again",
+  "After we lose the ball, do the players get goal-side quickly, running back between the ball and our goal?"
+ ],
+ [
+  "u11-12-9v9-defending-deny-opportunities",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "Where do you stand to defend the cross?",
+  "1v1 Defending Against Crosses",
+  "When the ball goes wide near our box, do our defenders stop the cross or shot and protect the box?"
+ ],
+ [
+  "u13-19-11v11-defending-deny-opportunities",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "Where do you stand to defend the cross?",
+  "1v1 Defending Against Crosses",
+  "Do we defend crosses aggressively and clear the danger?"
+ ],
+ [
+  "u9-10-7v7-defending-deny-opportunities",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "Where do you stand to block the shot?",
+  "1v1 Defending Against Crosses",
+  "Do our players block shots and clear the ball away from danger when needed?"
+ ],
+ [
+  "u13-19-11v11-transition-to-defend-regroup",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#1v1-finishing-situation",
+  "After shooting, the first runner must get goal-side of the second runner before he reaches the box; a goal conceded while he is not goal-side counts double.",
+  "When we can't win it back, where do you run first?",
+  "1v1 Finishing After a Change of Direction",
+  "If our first press is beaten, do the nearest players recover quickly behind the ball?"
+ ],
+ [
+  "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v3-attacking-final-third",
+  "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double.",
+  "When we win it, where do you run?",
+  "4v3 Counterattack After a Misplaced Pass",
+  "When we win it, do our nearest teammates run forward into space before the opponent can recover?"
+ ],
+ [
+  "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#4v3-attacking-final-third",
+  "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double.",
+  "When we win it, where do you run?",
+  "4v3 Counterattack After a Misplaced Pass",
+  "When we win it, do the 9, the 10 and the wide players attack the space behind before the opponent recovers?"
+ ],
+ [
+  "u11-12-9v9-transition-to-defend-counter-press",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#5v3-positional-game",
+  "When the three win the ball, both end-line players must step in at once; winning it back within 5 seconds scores a point for the five.",
+  "When your teammate presses the ball, what is your job?",
+  "5v3 Positional Game with Counterpressing",
+  "While the nearest player presses, do the teammates around him step in to close the space and win the second ball?"
+ ],
+ [
+  "u13-19-11v11-transition-to-defend-counter-press",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#5v3-positional-game",
+  "When the three win the ball, both end-line players must step in at once; winning it back within 5 seconds scores a point for the five.",
+  "When your teammate presses, what is your job?",
+  "5v3 Positional Game with Counterpressing",
+  "Do the teammates around the presser cover and balance to close the next pass and win the second ball?"
+ ],
+ [
+  "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#6v6-counter-attacking-game",
+  "After a regain, the first pass or carry must go forward; a goal within 10 seconds of winning the ball counts double.",
+  "What did you look at first when you won the ball?",
+  "6v6 Counterattacking Game",
+  "When we win the ball high up the field, does the player who wins it look forward first and pass or carry forward straight away?"
+ ],
+ [
+  "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#6v6-counter-attacking-game",
+  "After a regain, the first pass or carry must go forward; a goal within 10 seconds of winning the ball counts double.",
+  "What did you look at first when you won the ball?",
+  "6v6 Counterattacking Game",
+  "When we win the ball high, does the first pass or carry go forward straight away?"
+ ],
+ [
+  "u11-12-9v9-attacking-create-opportunities",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided-game-attacking-runs",
+  "A goal counts double when the runner arrives behind the line at the same time as the ball; a runner who waits behind the line can't score.",
+  "When the ball is out wide, who attacks the box and where?",
+  "6v6 Timing Runs Behind the Line",
+  "When the ball reaches the final third, do we get two or three players attacking the box, with runs into the gaps between defenders?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided-game-attacking-runs",
+  "A goal counts double when the runner arrives behind the line at the same time as the ball; a runner who waits behind the line can't score.",
+  "What type of run can you make to attack the space?",
+  "6v6 Timing Runs Behind the Line",
+  "When the 10 or the 8 has the ball facing forward, do we get runners beyond the last line?"
+ ],
+ [
+  "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#continuous-3v2",
+  "As soon as a trio receives, all three run forward into space; the trio must get past the two defenders within 6 seconds.",
+  "When we win it, where do you run?",
+  "Continuous 3v2 Waves",
+  "When we win it, do our nearest teammates run forward into space before the opponent can recover?"
+ ],
+ [
+  "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#continuous-3v2",
+  "As soon as a trio receives, all three run forward into space; the trio must get past the two defenders within 6 seconds.",
+  "When we win it, where do you run?",
+  "Continuous 3v2 Waves",
+  "When we win it, do the teammates spread out and run forward into space?"
+ ],
+ [
+  "u13-19-11v11-attacking-build-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#half-pitch-build-up",
+  "The fullback must be wide beyond the first presser when the goalkeeper starts play; a goal after a pass around the press to the fullback counts double.",
+  "When is the right moment to open wide?",
+  "Half-Pitch Build-Up in Parallel Channels",
+  "Do the full backs (2 and 3) give width beyond the first line of pressure, so the centre backs can play around the press?"
+ ],
+ [
+  "u11-12-9v9-defending-limit-space",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "The press can only start on a trigger: a backward pass, a heavy touch or a pass to the touchline; a regain in the pressing zone after a trigger scores a point even without a goal.",
+  "What did you see that told you it was time to press?",
+  "High Press Small-Sided Game",
+  "When the opponent plays a backward pass, takes a heavy touch or passes to the touchline, does the nearest player jump to press at that moment?"
+ ],
+ [
+  "u13-19-11v11-defending-limit-space",
+  "1",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "The press can only start on a trigger: a backward pass, a heavy touch or a pass to the touchline; a regain in the pressing zone after a trigger scores a point even without a goal.",
+  "What did you see that told you it was time to press?",
+  "High Press Small-Sided Game",
+  "Do we press together on a clear trigger: a backward pass, a heavy touch or a pass to the full back?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#overload-possession",
+  "When a box is crowded, the team must play back or across to a free box; a goal after moving the ball from one side to the other counts double.",
+  "When do we keep the ball and change side, and when do we go forward?",
+  "8v5 Overload Possession in Six Zones",
+  "When the forward pass is not on, does the team recycle the ball (back or across) and look for the free side, instead of forcing it?"
+ ],
+ [
+  "u13-19-11v11-attacking-progress-play",
+  "2",
+  "Game-like",
+  "https://alvcorti.github.io/Ejercicios/library.html#overload-possession",
+  "When a box is crowded, the team must play back or across to a free box; a goal after moving the ball from one side to the other counts double.",
+  "When do we keep the ball and change side, and when do we go forward?",
+  "8v5 Overload Possession in Six Zones",
+  "When the forward pass isn't on, does the 6 recycle the ball and change the side of play instead of forcing it?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "1",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#possession-to-progess-between-lines",
+  "Only a pass through a gap to a runner facing forward can release him; a pass forced into a closed gap gives the ball to the other team.",
+  "Who is free between their lines, and can you find him with one pass?",
+  "Possession to Break Lines and Finish",
+  "When a 6/8 or a wide forward is free between the opponent's lines, does the player on the ball see him and play the line-breaking pass?"
+ ],
+ [
+  "u13-19-11v11-attacking-create-opportunities",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#possession-to-progess-between-lines",
+  "The runner starts in the middle and arrives in the gap as the pass travels; a goal from a first-time finish counts double.",
+  "What type of run can you make to attack the space?",
+  "Possession to Break Lines and Finish",
+  "When the 10 or the 8 has the ball facing forward, do we get runners beyond the last line?"
+ ],
+ [
+  "u11-12-9v9-attacking-progress-play",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#rondo-switch-of-play",
+  "If the direct switch is blocked, the trio recycles back or across and switches through an outlet; a switch after recycling scores a point.",
+  "When do we keep the ball and change side, and when do we go forward?",
+  "Switch of Play Rondo",
+  "When the forward pass is not on, does the team recycle the ball (back or across) and look for the free side, instead of forcing it?"
+ ],
+ [
+  "u13-19-11v11-attacking-progress-play",
+  "2",
+  "Simpler",
+  "https://alvcorti.github.io/Ejercicios/library.html#rondo-switch-of-play",
+  "If the direct switch is blocked, the trio recycles back or across and switches through an outlet; a switch after recycling scores a point.",
+  "When do we keep the ball and change side, and when do we go forward?",
+  "Switch of Play Rondo",
+  "When the forward pass isn't on, does the 6 recycle the ball and change the side of play instead of forcing it?"
+ ]
+]
