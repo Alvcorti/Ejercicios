@@ -23,8 +23,9 @@ with sync_playwright() as p:
         title, (pl, age, obj) = r[0], r[6:9]; n = int(pl.rstrip("+")); line = {"n": i + 1, "title": title}
         line["players"] = shown(title, str(n)) and shown(title, str(n + 4)) and not shown(title, str(n - 1))
         line["age"] = all(shown(title, age=a) for a in AG[age]) and not shown(title, age=OUT[age])
-        line["objective"] = shown(title, obj=obj) if obj else None
-        line["combined"] = all(shown(title, str(n), a, obj) for a in AG[age])
+        objs = [o.strip() for o in obj.split(",") if o.strip()]   # an exercise can have two objectives
+        line["objective"] = all(shown(title, obj=o) for o in objs) if objs else None
+        line["combined"] = all(shown(title, str(n), a, o) for a in AG[age] for o in (objs or [""]))
         table.append(line)
         ok(f"library #{i+1:02} {title}: players (from {pl}), each age in {age}" + (f", objective {obj}" if obj else ", no objective") + ", combined",
            line["players"] and line["age"] and line["combined"] and line["objective"] is not False, line)
@@ -39,7 +40,7 @@ with sync_playwright() as p:
         title, (pl, age, obj) = r[0], r[6:9]; n = int(pl.rstrip("+"))
         res = []
         for a in AG[age]:
-            for o_ in ([obj, ""] if obj else [""]):
+            for o_ in [o.strip() for o in obj.split(",") if o.strip()] + [""]:
                 pg.select_option("#bAge", a); pg.select_option("#bPlayers", str(n)); pg.select_option("#bObj", o_)
                 res.append(pg.evaluate("t => { const f = __fsc.readForm(); return __fsc.poolFor(f.obj ? 'match' : 'any', f).some(e => e.name === t); }", title))
         fewer = False
