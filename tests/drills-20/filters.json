@@ -1,0 +1,202 @@
+[
+ {
+  "n": 1,
+  "title": "Third-Man Passing Activation",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 2,
+  "title": "4v2 Possession into 3v2 Final Third Attack",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 3,
+  "title": "Attacking Waves: 1v0 to 4v4",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 4,
+  "title": "Wheel of Passes: 1-2 Combinations",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 5,
+  "title": "Wheel of Passes: Progressive Passing",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 6,
+  "title": "1v1 Two-Sided Game",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 7,
+  "title": "1v1 Changing Direction",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 8,
+  "title": "1v1 Different Directions",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 9,
+  "title": "2v2 + 4 Small-Sided Game",
+  "players": true,
+  "age": true,
+  "objective": null,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 10,
+  "title": "3-Phase Attacking in the Final Third",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 11,
+  "title": "3v2 Attacking Race",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 12,
+  "title": "3v3 + 2 Attacking in the Middle Third",
+  "players": true,
+  "age": true,
+  "objective": null,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 13,
+  "title": "3v3 Small-Sided Game with Recovery Runs",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 14,
+  "title": "4v4 Progressing Forward",
+  "players": true,
+  "age": true,
+  "objective": null,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 15,
+  "title": "4v4 + 4 Breaking Lines with Bouncers",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 16,
+  "title": "7v3 Hexagonal Possession",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 17,
+  "title": "4v2 Small-Sided Build-Up Game",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 18,
+  "title": "7v5 Build-Up Using Fullbacks",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 19,
+  "title": "8v5 Building Up Centrally",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ },
+ {
+  "n": 20,
+  "title": "Build-Up Using Designated Zones",
+  "players": true,
+  "age": true,
+  "objective": true,
+  "combined": true,
+  "builder": true,
+  "builder_fewer_players": false
+ }
+]
