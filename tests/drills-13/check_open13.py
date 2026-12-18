@@ -2,7 +2,7 @@
 import json, csv, io, re, sys, unicodedata
 from playwright.sync_api import sync_playwright
 old = json.load(open(sys.argv[1]))["values"]
-new = [r for r in json.load(open("rows13.json")) if r[2] != "Rondo Switch of Play.jpg"]   # the 12 with a diagram
+new = json.load(open("rows13.json"))   # all 13
 H, OLD = old[0], [r + [""] * (len(old[0]) - len(r)) for r in old[1:] if r[0] not in {n[0] for n in new}]   # a dump taken after the write already has them
 NEW = [r[:5] + ["Sí"] + r[6:] for r in new]
 def tocsv(rows):
@@ -22,7 +22,7 @@ with sync_playwright() as p:
         pg.route("**/docs.google.com/**", lambda r: r.fulfill(status=200, content_type="text/csv", body=CSV))
         pg.goto(B + "library.html"); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(500)
         n = pg.locator(".card").count()
-        ok(f"{w}px: library shows the published ones + 12", n == len([r for r in OLD if r[5] == "Sí"]) + 12, n)
+        ok(f"{w}px: library shows the published ones + 13", n == len([r for r in OLD if r[5] == "Sí"]) + 13, n)
         for i, r in enumerate(new):
             title, img, desc = r[0], r[2], r[3]
             if i % 2 == 0:   # half opened from a shared link (#id), half with View on the card
@@ -44,7 +44,7 @@ with sync_playwright() as p:
         pg.evaluate("async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } }"); pg.wait_for_timeout(800)
         th = pg.eval_on_selector_all(".card .thumb img", "els => els.map(i => ({src: decodeURIComponent(i.getAttribute('src')), cur: decodeURIComponent(i.currentSrc), w: i.naturalWidth}))")
         mine = [t for t in th if t["src"] in {r[2] for r in new}]
-        ok(f"{w}px: the 20 new cards show their small copy (not the full image)", len(mine) == 12 and all("/thumbs/" in t["cur"] and t["w"] > 0 for t in mine), [t for t in mine if "/thumbs/" not in t["cur"] or not t["w"]][:3])
+        ok(f"{w}px: the 20 new cards show their small copy (not the full image)", len(mine) == 13 and all("/thumbs/" in t["cur"] and t["w"] > 0 for t in mine), [t for t in mine if "/thumbs/" not in t["cur"] or not t["w"]][:3])
         ok(f"{w}px: no JS errors", not errs, errs[:2]); ctx.close()
     b.close()
 print("\n".join(R)); print(sum(r.startswith("FAIL") for r in R), "fails")

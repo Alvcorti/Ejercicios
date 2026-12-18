@@ -58,6 +58,7 @@ window.FSC_THUMBS = {
 "High Press Small Sided Game.jpg":{"h":1449,"s":[480,640,960],"v":"f80bfd2890","w":2576},
 "Overload Possession.jpg":{"h":1449,"s":[480,640,960],"v":"6173cd289c","w":2576},
 "Possession to Progess between lines.jpg":{"h":1449,"s":[480,640,960],"v":"15dcd50806","w":2576},
+"Rondo Switch of Play.jpg":{"h":1449,"s":[480,640,960],"v":"629ee319a6","w":2576},
 "Waves 1v0 to 4v4.webp":{"h":1152,"s":[480,640,960],"v":"a749a0b87c","w":2048},
 "Wheel of Pass Progression Pass.webp":{"h":1152,"s":[480,640,960],"v":"0b90431a55","w":2048},
 "Wheel of Passes 1&2\u00b4s.webp":{"h":1152,"s":[480,640,960],"v":"9fff51a6a2","w":2048},
