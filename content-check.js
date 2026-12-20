@@ -29,17 +29,28 @@ Promise.all([S.library({ fresh: true }), tab("Match Observation Drills", window.
   const ageOk = (cardAge, rec) => !rec || !rec.ageRange || String(cardAge).split(/[,;]/).map(a => S.ageRange(a.trim())).filter(Boolean).every(a => !(rec.ageRange[1] < a[0] || rec.ageRange[0] > a[1]));
   const ageBad = opts.map(o => ({ o, c: cards.find(c => c.id === o.card), r: recOf(o.url) })).filter(x => x.c && x.r && !ageOk(x.c.age, x.r));
   const noSimpler = beh.filter(b => b.list.length && !b.list.some(o => S.fold(o.level) === "simpler" && (recOf(o.url) || {}).visible));
-  // Sessions: exercises named in the Sesiones tab that are hidden or not in the library.
-  const sess = SE.rows.flatMap(r => [1, 2, 3, 4, 5].map(i => ({ age: col(r, "edad", "age"), week: col(r, "semana", "week"), ref: col(r, "ejercicio " + i, "exercise " + i) })))
-    .filter(x => x.ref).map(x => ({ ...x, rec: recOf(x.ref) })).filter(x => !x.rec || !x.rec.visible);
+  // Sessions: every row of the Sesiones tab, read like the Sessions page does (sheet.js sessionRow), and whether coaches see it.
+  // An unknown tab name makes Google return the first tab: without a start-date column it isn't the Sesiones tab.
+  const seOk = SE.live && (!SE.rows.length || Object.keys(SE.rows[0]).some(h => /^(fecha|date|start)/.test(S.fold(h))));
+  const sessRows = seOk ? SE.rows.map((r, i) => Object.assign(S.sessionRow(r), { row: i + 2 })) : [];
+  const monday = d => d - (new Date(d * S.DAY).getUTCDay() + 6) % 7, iso = d => new Date(d * S.DAY).toISOString().slice(0, 10);
+  // Estado values the page understands; anything else counts as published, so it is listed.
+  const knownEstado = v => !S.fold(v) || /draft|borrador|example|ejemplo|publi|^(si|yes|ok|live)$/.test(S.fold(v));
+  const oddEstado = sessRows.filter(x => x.state === "shown" && !knownEstado(x.estado));
+  const WHY = { hidden: "No · Visible = No", draft: "No · Estado: draft", example: "No · Estado: example",
+    template: "No · template (the title starts with EXAMPLE · or EJEMPLO ·)", "no-date": "No · no valid start date", "no-exercises": "No · no exercises" };
+  const coachesSee = x => x.state === "shown" ? `Yes · from the week of ${iso(monday(x.day))}${knownEstado(x.estado) ? "" : ` · Estado "${x.estado}" isn't a known value, so it counts as published`}` : WHY[x.state];
+  // Exercises named in a session that are hidden or not in the library (sessions coaches see count as incidents).
+  const sess = sessRows.flatMap(x => x.ex.map(ref => ({ x, ref, rec: recOf(ref) }))).filter(y => !y.rec || !y.rec.visible);
+  const sessShown = sess.filter(y => y.x.state === "shown");
   // Two exercises answering to the same reference.
   const seen = new Map(), clash = [];
   L.all.forEach(e => e.aliases.forEach(a => { if (seen.has(a) && seen.get(a) !== e) clash.push([a, seen.get(a).name, e.name]); else seen.set(a, e); }));
   STATE = { opts, L };
-  const n = bad.length + empty.length + missingDest.length + sess.length + orphan.length + clash.length + ageBad.length;
+  const n = bad.length + empty.length + missingDest.length + sessShown.length + oddEstado.length + orphan.length + clash.length + ageBad.length;
   $("ccOut").innerHTML = `
     <p>${n ? `<span class="ccbad">${n} incident${n === 1 ? "" : "s"} to review.</span>` : `<span class="ccok">No incidents.</span>`}
-      <span class="ccnote">${L.error ? `<b class="ccbad">The sheet couldn't be read now (${esc(S.why(L.error))}): this is the copy saved on this device.</b> ` : ""}Library read ${L.loadedAt.toLocaleString()}. Options from ${D.live ? "the sheet" : "the bundled copy (sheet tab not readable)"}; cards from ${C.live ? "the sheet" : "the bundled copy"}.</span></p>
+      <span class="ccnote">${L.error ? `<b class="ccbad">The sheet couldn't be read now (${esc(S.why(L.error))}): this is the copy saved on this device.</b> ` : ""}Library read ${L.loadedAt.toLocaleString()}. Options from ${D.live ? "the sheet" : "the bundled copy (sheet tab not readable)"}; cards from ${C.live ? "the sheet" : "the bundled copy"}; weekly sessions ${seOk ? "from the sheet" : '<b class="ccbad">not checked: the Sesiones tab couldn\'t be read</b>'}.</span></p>
     <div class="ccsum">
       <div><b>${opts.length}</b>drill options</div><div><b>${dest.length}</b>library destinations</div>
       <div><b>${hiddenDest.length}</b>destinations hidden</div><div><b>${missingDest.length}</b>destinations not found</div>
@@ -57,7 +68,9 @@ Promise.all([S.library({ fresh: true }), tab("Match Observation Drills", window.
     <section class="ccsec"><h2>Destinations not found</h2>${table(["Reference", "Options using it"], missingDest.map(k => [k, opts.filter(o => S.refKey(o.url) === k).length]))}</section>
     <section class="ccsec"><h2>Behaviours without any option</h2>${table(["Card", "Watch", "Behaviour"], noOpts.map(b => [b.c.id, b.w, b.c["w" + b.w]]))}</section>
     <section class="ccsec"><h2>Options for a card that doesn't exist</h2>${table(["Card", "Watch", "Drill"], orphan.map(o => [o.card, o.watch, S.refKey(o.url)]))}</section>
-    <section class="ccsec"><h2>Weekly sessions with a hidden or missing exercise</h2>${table(["Age", "Week", "Exercise", "State"], sess.map(x => [x.age, x.week, x.ref, x.rec ? "hidden" : "not in the library"]))}</section>
+    <section class="ccsec"><h2>Weekly sessions: what coaches see</h2><p class="ccnote">Coaches only see a row that is Visible, isn't marked Draft or Example in the optional Estado column, whose title doesn't start with EXAMPLE · or EJEMPLO ·, and that has a start date and at least one exercise. A week is shown from its Monday. To keep a template or a model session in the sheet, write <b>Example</b> in the Estado column (or <b>Draft</b> while you prepare it); starting its title with EXAMPLE · also keeps it hidden. <b>Every row, hidden or not, can be read in the sheet's public CSV: never write private comments (players, families, staff) in this tab.</b></p>
+      ${table(["Row", "Age", "Week", "Start date", "Title", "Shown to coaches"], sessRows.map(x => [x.row, x.age, x.week, x.day == null ? "" : iso(x.day), x.title, coachesSee(x)]))}</section>
+    <section class="ccsec"><h2>Weekly sessions with a hidden or missing exercise</h2><p class="ccnote">Fix these before publishing a session: coaches see an incomplete plan. Rows not shown to coaches are listed for reference.</p>${table(["Row", "Age", "Week", "Exercise", "State", "Session shown to coaches"], sess.map(y => [y.x.row, y.x.age, y.x.week, y.ref, y.rec ? "hidden" : "not in the library", y.x.state === "shown" ? "Yes" : "No"]))}</section>
     <section class="ccsec"><h2>References shared by two exercises</h2>${table(["Reference", "Exercise", "Also"], clash)}</section>
     <section class="ccsec"><h2>Published diagrams without small copies</h2><p class="ccnote">Not an error: these pages show the full-size JPG (slower to load) until tools/make_thumbs.py runs, which GitHub does by itself when a diagram is uploaded (Actions → Diagram thumbnails).
       ${L.visible.filter(e => e.img && S.thumbsOf(e.img)).length} of ${L.visible.filter(e => e.img).length} published diagrams have small copies.</p>
