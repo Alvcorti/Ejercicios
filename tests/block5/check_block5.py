@@ -8,7 +8,7 @@ def csv_of(v):
     n = max(map(len, v)); o = io.StringIO(); csv.writer(o, quoting=csv.QUOTE_ALL).writerows([r + [""] * (n - len(r)) for r in v]); return o.getvalue()
 TABS = {"Ejercicios": csv_of(json.load(open("lib_20dec.json"))["values"]), "Match Observation": csv_of(json.load(open("cards_20dec.json"))["values"]),
         "Match Observation Drills": csv_of(json.load(open("drills_20dec.json"))["values"])}
-git = lambda f: subprocess.run(["git", "show", "main:" + f], capture_output=True, text=True, cwd="../..").stdout
+git = lambda f: subprocess.run(["git", "show", "c180ad6^:" + f], capture_output=True, text=True, cwd="../..").stdout
 OLD_DATA = git("match-observation-data.js")          # the copy published before this block: 158 options, no date
 JS = git("match-observation.js") if OLD else open("../../match-observation.js", encoding="utf-8").read()
 src = JS.rstrip(); assert src.endswith("}")

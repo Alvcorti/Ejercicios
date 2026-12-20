@@ -28,7 +28,7 @@ SECRET = ["Building out from the back", "Example row", "EXAMPLE ·", "EJEMPLO ·
 B = "http://localhost:8765/Ejercicios/"
 R = []
 def ok(n, c, x=""): R.append(("PASS " if c else "FAIL ") + n + ("" if c else " · " + str(x)[:300]))
-git = lambda f: subprocess.run(["git", "show", "main:" + f], capture_output=True, text=True, cwd="../..").stdout
+git = lambda f: subprocess.run(["git", "show", "3fa8e13^:" + f], capture_output=True, text=True, cwd="../..").stdout
 OLDJS = {"sessions.js": git("sessions.js"), "sheet.js": git("sheet.js")} if OLD else {}
 
 with sync_playwright() as p:

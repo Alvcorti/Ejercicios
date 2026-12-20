@@ -13,7 +13,7 @@ B = "http://localhost:8765/Ejercicios/"
 TXT = "Defending from the front, Playing out of the back"
 R = []
 def ok(n, c, x=""): R.append(("PASS " if c else "FAIL ") + n + ("" if c else " · " + str(x)[:300]))
-OLDDATA = subprocess.run(["git", "show", "main:methodology-data.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
+OLDDATA = subprocess.run(["git", "show", "3060882^:methodology-data.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
 node = lambda f: json.loads(subprocess.run(["node", "-e", f'global.window={{}};require("{f}");console.log(JSON.stringify(window.METHODOLOGY.curriculum))'], capture_output=True, text=True).stdout)
 CUR = node("/home/claude/ejercicios/methodology-data.js")
 with sync_playwright() as p:

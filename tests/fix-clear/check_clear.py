@@ -16,7 +16,7 @@ def ok(n, c, x=""): R.append(("PASS " if c else "FAIL ") + n + ("" if c else " Â
 def serve(route):
     tab = urllib.parse.parse_qs(urllib.parse.urlparse(route.request.url).query).get("sheet", ["Ejercicios"])[0]
     route.fulfill(status=200, content_type="text/csv", body=TABS.get(tab, TABS["Ejercicios"]))
-OLDJS = subprocess.run(["git", "show", "main:match-observation.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
+OLDJS = subprocess.run(["git", "show", "ffc2454^:match-observation.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
 
 with sync_playwright() as p:
     b = p.chromium.launch()

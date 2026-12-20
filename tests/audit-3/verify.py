@@ -7,7 +7,8 @@ ROOT="http://localhost:8765/Ejercicios/"
 R=[]
 def ok(n,c,extra=""): R.append(("PASS " if c else "FAIL ")+n+(" · "+str(extra) if extra else ""))
 vis={im:r for r,im in zip(RS.ROWS,RS.IMGS)}
-dest=json.loads(subprocess.run(["node","-e",'global.window={};require("./match-observation-data.js");console.log(JSON.stringify([...new Set(window.MATCH_OBS_DRILLS.map(o=>o.drill_url.split("#")[1]))]))'],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
+BUNDLE_15DEC=subprocess.run(["git","show","c180ad6^:match-observation-data.js"],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")).stdout
+dest=json.loads(subprocess.run(["node","-e",'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify([...new Set(window.MATCH_OBS_DRILLS.map(o=>o.drill_url.split("#")[1]))]))'],input=BUNDLE_15DEC,capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
 with sync_playwright() as p:
     b=p.chromium.launch()
     # 1) every destination from an empty tab opens the right exercise, or says it isn't published
@@ -31,7 +32,7 @@ with sync_playwright() as p:
     ok("old style reference by name still opens (alias)", pg.locator("#lb.open").count()==1 and pg.inner_text("#lbTtl")=="3v2 Build Up" and pg.url.endswith("#3v2-build-up"))
     # 2) Match Observation never shows a hidden drill; 5 behaviours show an honest state with the priority box
     MO=ROOT+"match-observation.html"
-    data=json.loads(subprocess.run(["node","-e",'global.window={};require("./match-observation-data.js");console.log(JSON.stringify(window.MATCH_OBS.map(c=>c.id)))'],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
+    data=json.loads(subprocess.run(["node","-e",'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.MATCH_OBS.map(c=>c.id)))'],input=BUNDLE_15DEC,capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
     shown_hidden=[]; honest=[]; total=0
     hidden_keys={k for k in dest if vis[k][2]!="Sí"}
     for cid in data:
@@ -74,7 +75,7 @@ with sync_playwright() as p:
     ok("content check: 158 options, 56 destinations, 11 hidden, 33 affected, 5 behaviours", all(x in sm for x in ["158 drill options","56 library destinations","11 destinations hidden","33 options affected","5 behaviours with no visible drill"]), sm)
     # control file compared by card/watch/level/drill, not by row: shuffled copy with one row removed and one rule changed
     import csv, io, random
-    o=json.loads(subprocess.run(["node","-e",'global.window={};require("./match-observation-data.js");console.log(JSON.stringify(window.MATCH_OBS_DRILLS))'],capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
+    o=json.loads(subprocess.run(["node","-e",'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.MATCH_OBS_DRILLS))'],input=BUNDLE_15DEC,capture_output=True,text=True,cwd=os.path.join(os.path.dirname(__file__),"../..")).stdout)
     random.seed(3); random.shuffle(o); removed=o.pop(); o[0]=dict(o[0],rule="changed rule")
     buf=io.StringIO(); w=csv.DictWriter(buf,fieldnames=["card_id","watch","level","drill_url","rule","ask"]); w.writeheader(); w.writerows(o)
     open("/tmp/Control_Post_Game_test.csv","w").write(buf.getvalue())

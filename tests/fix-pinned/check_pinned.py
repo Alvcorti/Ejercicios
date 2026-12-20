@@ -23,7 +23,7 @@ SAVED = {"applied": F12, "form": F12, "target": "", "items": [
     {"id": "build-up-4v2-small-sided", "name": "4v2 Small-Sided Build-Up Game", "kind": "match", "org": "9 play, the other 3 rotate in every few minutes"}]}
 R = []
 def ok(n, c, x=""): R.append(("PASS " if c else "FAIL ") + n + ("" if c else " · " + str(x)[:400]))
-OLDJS = subprocess.run(["git", "show", "main:sessions.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
+OLDJS = subprocess.run(["git", "show", "15e3912^:sessions.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
 def serve(route):
     tab = urllib.parse.parse_qs(urllib.parse.urlparse(route.request.url).query).get("sheet", ["Ejercicios"])[0]
     route.fulfill(status=200, content_type="text/csv", body=TABS.get(tab, TABS["Ejercicios"]))

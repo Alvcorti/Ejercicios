@@ -85,7 +85,11 @@ def csv_text():
     for (n,c,v,p,a,ob,d),im in zip(ROWS,IMGS): w.writerow([n,c,im+".jpg","","",v,p,a,ob,"","",d])
     return o.getvalue()
 SE='"Edad","Semana","Fecha inicio","Título","Objetivo","Ejercicio 1","Visible"\n'
+# The drill options bundled with the site on 15 Dec (unchanged until 20 Dec, before block 5 refreshed the copy).
+import subprocess as _sp, os as _os
+BUNDLE=_sp.run(['git','show','c180ad6^:match-observation-data.js'],capture_output=True,text=True,cwd=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'..','..')).stdout
 def route(page):
     page.route('**/fonts.g*/**',lambda r: r.abort())
+    page.route('**/match-observation-data.js*',lambda r: r.fulfill(status=200,content_type='application/javascript',body=BUNDLE))
     body=csv_text()
     page.route('**/docs.google.com/**',lambda r: r.fulfill(status=200,content_type="text/csv",body=SE if "Sesiones" in r.request.url else body))

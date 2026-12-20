@@ -16,7 +16,7 @@ NEW_TXT = "You rated this Inconsistent. Focus on one cue from the match. Repeat 
 NAME = {"6v6-small-sided": "6v6 Small Sided", "high-press-small-sided-game": "High Press Small-Sided Game"}
 R = []
 def ok(n, c, x=""): R.append(("PASS " if c else "FAIL ") + n + ("" if c else " · " + str(x)[:300]))
-OLDJS = subprocess.run(["git", "show", "main:match-observation.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
+OLDJS = subprocess.run(["git", "show", "6a0fef5^:match-observation.js"], capture_output=True, text=True, cwd="../..").stdout if OLD else None
 with sync_playwright() as p:
     b = p.chromium.launch()
     def fresh(drills_csv):
