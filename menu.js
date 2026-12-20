@@ -62,8 +62,15 @@
       `<li><a href="${pre}#m-${esc(x.id)}/${k}" data-route="m-${esc(x.id)}/${k}" data-learn="1">${label}</a></li>`).join("")}</ul></details>`).join("")}</details>`).join("");
     mark();
   });
-  const open = () => { drawer.hidden = shade.hidden = false; requestAnimationFrame(() => document.body.classList.add("menu-open")); btn.setAttribute("aria-expanded", "true"); mark(); drawer.querySelector(".dclose").focus(); };
-  const close = () => { document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", "false"); setTimeout(() => { drawer.hidden = shade.hidden = true; }, 250); btn.focus(); };
+  // While the menu is open, the page behind it can't be reached with Tab or a screen reader (like an open exercise).
+  // Only what the menu itself made inert is released when it closes.
+  let behind = [];
+  const setBehind = off => {
+    if (off) { behind = [...document.body.children].filter(el => el !== drawer && el !== shade && el.tagName !== "SCRIPT" && !el.hasAttribute("inert")); behind.forEach(el => el.setAttribute("inert", "")); }
+    else { behind.forEach(el => el.removeAttribute("inert")); behind = []; }
+  };
+  const open = () => { drawer.hidden = shade.hidden = false; setBehind(true); requestAnimationFrame(() => document.body.classList.add("menu-open")); btn.setAttribute("aria-expanded", "true"); mark(); drawer.querySelector(".dclose").focus(); };
+  const close = () => { document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", "false"); setBehind(false); setTimeout(() => { drawer.hidden = shade.hidden = true; }, 250); btn.focus(); };
   btn.addEventListener("click", open);
   shade.addEventListener("click", close);
   drawer.querySelector(".dclose").addEventListener("click", close);

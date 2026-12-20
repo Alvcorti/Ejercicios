@@ -440,7 +440,12 @@ function printHTML(p) {
 }
 // What this view would print now, worked out from the route and the plan on screen (never kept between views).
 function currentPrint() {
-  if (isBuildRoute()) return { plan: buildPrint(), empty: pending() ? "The filters changed. Build the session again before printing it." : "Build a session first, then print it." };
+  if (isBuildRoute()) {
+    const orgs = !pending() && built.length ? orgNeeded() : [];
+    return { plan: buildPrint(), empty: pending() ? "The filters changed. Build the session again before printing it."
+      : orgs.length ? `Before printing, choose how all ${B.players} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`
+      : "Build a session first, then print it." };
+  }
   if (!$("weekView").hidden && SESS_READY) {
     const W = weekPlan(curAge(), curWeekKey());
     return { plan: W.s ? W.print : null, empty: `There is no session published for ${W.age} yet.` };
