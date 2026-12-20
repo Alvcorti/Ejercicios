@@ -1,201 +1,9 @@
-// Match Observation cards: the bundled copy, used when the "Match Observation" tab of the club's Google Sheet
-// can't be read. Same columns as the sheet tab. age_group can list several ages: "U13-U14, U15-U19".
+// Saved copy of the club sheet's "Match Observation" and "Match Observation Drills" tabs. The site uses it only when the
+// sheet can't be read, and says so. Made by tools/update_match_obs_backup.py from approved exports: don't edit by hand.
+window.MATCH_OBS_DATES = {"cards": "2026-12-20", "drills": "2026-12-20"};
+
+// Match Observation cards. Same columns as the sheet tab. age_group can list several ages: "U13-U14, U15-U19".
 window.MATCH_OBS = [
- {
-  "id": "u9-10-7v7-attacking-build-play",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Attacking",
-  "principle": "Build play",
-  "when_to_watch": "When our goalkeeper or the 2 and 3 have the ball near our own goal.",
-  "watch_1": "When the goalkeeper has the ball, do the 2 and 3 spread out wide and does the 8 show in the middle to receive?",
-  "watch_2": "When the 2 or 3 has the ball, does he look forward first and step forward with the ball when there is space?",
-  "training_idea_1": "Game 7v7 Build Up | Rule: Every restart is a goal kick. A goal counts double if the goalkeeper's first pass went to a defender who was spread out wide. | Ask: Where do you go so the goalkeeper can pass to you?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
-  "training_idea_2": "4v2 Build Up | Rule: A defender who dribbles into the middle zone when it is free scores an extra point. | Ask: Is there space in front of you? Then what do you do?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
-  "source_reference": "FSC System of Play 7v7 · Attacking principles, Build play. In possession: Spread out when we win the ball; Look forward first, then keep the ball. 2/3 step forward with the ball."
- },
- {
-  "id": "u9-10-7v7-attacking-progress-play",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Attacking",
-  "principle": "Progress play",
-  "when_to_watch": "When we have the ball in the middle of the field.",
-  "watch_1": "When a teammate has the ball, do the closest players make a triangle around him so he always has two passes?",
-  "watch_2": "After passing the ball, does the player move to a new space instead of standing still?",
-  "training_idea_1": "4v4+4 Overloads | Rule: The player on the ball must always have two teammates close by making a triangle; a pass to a neutral that comes straight back scores a point. | Ask: Where do you stand so your teammate has two passes?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
-  "training_idea_2": "Pass and Move Squares | Rule: After every pass, the player must move to a new cone straight away. | Ask: Where do you go after you pass the ball?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#pass-and-move-squares",
-  "source_reference": "FSC System of Play 7v7 · Attacking principles, Progress play. In possession: Create a triangle around the player in possession; Move after every pass."
- },
- {
-  "id": "u9-10-7v7-attacking-create-opportunities",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Attacking",
-  "principle": "Create opportunities",
-  "when_to_watch": "When we have the ball in the opponent's half.",
-  "watch_1": "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?",
-  "watch_2": "When the ball is out wide, do the 9 and the 8 run toward the box to give an option?",
-  "training_idea_1": "1v1 Competition | Rule: Beating the defender with a change of speed or direction scores 2 points. | Ask: When you face your defender, what can you do to get past him?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#1v1-competition",
-  "training_idea_2": "2v2 Overloads | Rule: A goal only counts if a player ran into the scoring zone to receive the pass. | Ask: When the ball is wide, where do you run?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "source_reference": "FSC System of Play 7v7 · Attacking principles, Create opportunities. In possession: Use the wide players to create 1v1 moments. 9: Stretch the field and score goals."
- },
- {
-  "id": "u9-10-7v7-attacking-finish",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Attacking",
-  "principle": "Finish",
-  "when_to_watch": "When we have the ball near the opponent's goal.",
-  "watch_1": "When a player has a chance to shoot, does he shoot with confidence instead of passing it away?",
-  "watch_2": "After a shot, do our players follow up for the rebound?",
-  "training_idea_1": "2v2 Overloads | Rule: Once inside the scoring zone, the player must shoot within 2 touches; every shot on target scores a point. | Ask: Is it time to shoot?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "training_idea_2": "6v6 Small Sided | Rule: A goal from a rebound counts double, so somebody always follows the shot. | Ask: After the shot, where do you go?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "source_reference": "FSC System of Play 7v7 · Attacking principles, Finish. In possession: Finish with confidence and follow rebounds."
- },
- {
-  "id": "u9-10-7v7-transition-to-defend-regroup",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Transition to Defend",
-  "principle": "Regroup",
-  "when_to_watch": "When we lose the ball in our own half.",
-  "watch_1": "After we lose the ball, do the players get goal-side quickly, running back between the ball and our goal?",
-  "watch_2": "When our first press is beaten, do the other players recover quickly instead of stopping?",
-  "training_idea_1": "Mirror 1v1 Defense | Rule: The defender starts one yard behind the attacker and must recover goal-side before he can win a point. | Ask: When you lose the ball, where do you run?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "training_idea_2": "3 Team 4v2 Rondo | Rule: When a defender is beaten, he must sprint back into the grid straight away to help his partner. | Ask: If your teammate is beaten, what do you do?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "source_reference": "FSC System of Play 7v7 · Transitions, Lose it in the middle or defensive third: Regroup. Out of possession: Get goal-side and protect the middle; Recover quickly if the first press is beaten."
- },
- {
-  "id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Transition to Defend",
-  "principle": "Reorganize behind the ball",
-  "when_to_watch": "Once everyone is back behind the ball.",
-  "watch_1": "Once we are back, is everybody behind the ball and close together, protecting the middle?",
-  "watch_2": "When the ball moves to one side, does the whole team move across together?",
-  "training_idea_1": "7v7 Compact Defending Game | Rule: When we defend, all our players must stay inside 2 neighbouring lanes; a goal after a pass into our empty lane counts double. | Ask: How close should you be to your teammate?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "training_idea_2": "6v6 Small Sided | Rule: Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double. | Ask: When the ball moves, how fast do we move with it?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "source_reference": "FSC System of Play 7v7 · Transition to Defend, Reorganize behind the ball. Out of possession: Everyone else becomes compact and helps."
- },
- {
-  "id": "u9-10-7v7-transition-to-defend-counter-press",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Transition to Defend",
-  "principle": "Counter-press",
-  "when_to_watch": "In the first five seconds after we lose the ball near the opponent's goal.",
-  "watch_1": "After we lose the ball, does the closest player press straight away?",
-  "watch_2": "While he presses, do the teammates around him move closer to help win the ball back?",
-  "training_idea_1": "Rondo 4v2 | Rule: The player who loses the ball becomes a defender and must press straight away; winning it back within 5 seconds scores a point. | Ask: Who presses first after we lose it?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "training_idea_2": "5 Team Rondo | Rule: When the pair loses the ball, one presses the ball and the partner moves closer to block the nearest pass. | Ask: When your teammate presses, what is your job?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#5-team-rondo",
-  "source_reference": "FSC System of Play 7v7 · Transitions, Lose it in the attacking third: Counter-press. Out of possession: Closest player applies pressure; Everyone else becomes compact and helps."
- },
- {
-  "id": "u9-10-7v7-defending-press-the-opponent",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Defending",
-  "principle": "Press the opponent",
-  "when_to_watch": "When the opponent's goalkeeper or defenders have the ball.",
-  "watch_1": "When their goalkeeper or a defender has the ball, does our 9 press him and show him toward the sideline?",
-  "watch_2": "When the 9 presses, do the 7, 8 and 11 move up to close the passes near the ball?",
-  "training_idea_1": "2v2 Overloads | Rule: The defending pair scores a point if they win the ball before the scoring zone; one presses and shows the ball to the side, the other covers. | Ask: Which way are you showing the player on the ball?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "training_idea_2": "3 Team 4v2 Rondo | Rule: The two defenders work together: one presses, the other closes the closest pass; a win before 4 passes scores 2. | Ask: When your teammate presses, which pass do you close?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "source_reference": "FSC System of Play 7v7 · Defending principles, Press when the opposition builds out. Out of possession: Show the opponent toward the sideline. 9: Lead the press."
- },
- {
-  "id": "u9-10-7v7-defending-limit-space",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Defending",
-  "principle": "Limit space",
-  "when_to_watch": "When the opponent has the ball in the middle of the field.",
-  "watch_1": "When the opponent has the ball, does the closest player press him while the others stay close behind?",
-  "watch_2": "Do we protect the middle and make the opponent play toward the sideline?",
-  "training_idea_1": "Rondo 4v2 | Rule: One defender presses the ball and the other covers behind him; a win scores a point. | Ask: Am I pressing, covering or balancing for the team?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "training_idea_2": "7v7 Compact Defending Game | Rule: The defending team must keep the middle lane closed; a goal after a pass through the middle lane counts double. | Ask: How do we stop them playing through the middle?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "source_reference": "FSC System of Play 7v7 · Defending principles, Limit space. Out of possession: Get goal-side and protect the middle; Closest player applies pressure; Show the opponent toward the sideline."
- },
- {
-  "id": "u9-10-7v7-defending-concede-space-compact",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Defending",
-  "principle": "Concede space / compact",
-  "when_to_watch": "When the opponent gets past our first press and comes into our half.",
-  "watch_1": "When our first press is beaten, do we drop back together and stay close to each other?",
-  "watch_2": "Do we keep showing the opponent toward the sideline, away from the middle?",
-  "training_idea_1": "7v7 Compact Defending Game | Rule: When the opponent enters our half, all our players must be behind the ball within 5 seconds; if not, their goal counts double. | Ask: When do we drop back, and how far?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "training_idea_2": "Mirror 1v1 Defense | Rule: The defender scores a point if he forces the attacker to the sideline without being beaten. | Ask: Which way do you want him to go?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "source_reference": "FSC System of Play 7v7 · Defending principles, Concede space / compact. Out of possession: Everyone else becomes compact and helps; Show the opponent toward the sideline."
- },
- {
-  "id": "u9-10-7v7-defending-deny-opportunities",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Defending",
-  "principle": "Deny opportunities",
-  "when_to_watch": "When the opponent has the ball near our goal.",
-  "watch_1": "When an opponent dribbles toward our goal, does the closest defender stay on his feet and slow him down?",
-  "watch_2": "Do our players block shots and clear the ball away from danger when needed?",
-  "training_idea_1": "Mirror 1v1 Defense | Rule: The defender wins a point if the attacker doesn't get past him within 10 seconds, without diving in. | Ask: Do you need to win the ball now, or slow him down until help arrives?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "training_idea_2": "2v2 Overloads | Rule: Focus on the defending pair: a blocked shot or a clearance out of the scoring zone scores a point. | Ask: Where do you stand to block the shot?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "source_reference": "FSC System of Play 7v7 · Defending principles, Deny opportunities. 2/3: Protect the middle. Out of possession: Get goal-side and protect the middle."
- },
- {
-  "id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Transition to Attack",
-  "principle": "Counterattack / play forward",
-  "when_to_watch": "In the first five seconds after we win the ball near the opponent's goal.",
-  "watch_1": "When we win the ball, does the player look forward first and pass or dribble toward goal?",
-  "watch_2": "When we win it, do the teammates spread out and run forward into space?",
-  "training_idea_1": "3 Team 4v2 Rondo | Rule: When the defenders win the ball, a forward pass to their team in the other grid within 5 seconds scores 2. | Ask: What did you look at first when you won the ball?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "training_idea_2": "Game 7v7 Break the Line | Rule: When we win the ball, a goal within 8 seconds counts double if two players ran forward. | Ask: When we win it, where do you run?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
-  "source_reference": "FSC System of Play 7v7 · Transitions, Win it in the attacking third: Counterattack immediately. In possession: Spread out when we win the ball; Look forward first."
- },
- {
-  "id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
-  "age_group": "U9-U10",
-  "format": "7v7",
-  "phase": "Transition to Attack",
-  "principle": "Retain possession or hold shape",
-  "when_to_watch": "When we win the ball near our own goal and the opponent is close.",
-  "watch_1": "When we win the ball under pressure and can't go forward, do we keep it with a safe pass?",
-  "watch_2": "When we win it, do the teammates spread out and find space to receive?",
-  "training_idea_1": "Rondo 4v2 | Rule: After a defender wins the ball and swaps into the outside, his first pass must be a safe one; losing it straight away gives the defenders a point. | Ask: When is it better to keep the ball than to go forward?",
-  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "training_idea_2": "Conditional Rondo | Rule: When the ball is won, the teammates must move to an open space straight away to receive. | Ask: When we win it, where do you go to help?",
-  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#conditional-rondo",
-  "source_reference": "FSC System of Play 7v7 · Transitions, Win it in the middle or defensive third: Retain possession or hold shape. Out of possession: When we win it, find space and play."
- },
  {
   "id": "u11-12-9v9-attacking-build-play",
   "age_group": "U11-U12",
@@ -390,6 +198,201 @@ window.MATCH_OBS = [
   "training_idea_2": "Directional Rondo 2 | Rule: when the defenders win the ball, their teammates must offer two passing options straight away; a transfer to their own grid within 5 seconds scores 2. | Ask: If your teammate can't play forward, where do you go to help him keep it?",
   "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#directional-rondo-2",
   "source_reference": "FSC System of Play 9v9 · Transitions, Win it in the middle or defensive third: Assess pressure; play forward if available, otherwise retain possession, exploit space or secure team shape."
+ },
+ {
+  "id": "u9-10-7v7-attacking-build-play",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "when_to_watch": "When our goalkeeper or the 2 and 3 have the ball near our own goal.",
+  "watch_1": "When the goalkeeper has the ball, do the 2 and 3 spread out wide and does the 8 show in the middle to receive?",
+  "watch_2": "When the 2 or 3 has the ball, does he look forward first and step forward with the ball when there is space?",
+  "training_idea_1": "Game 7v7 Build Up | Rule: Every restart is a goal kick. A goal counts double if the goalkeeper's first pass went to a defender who was spread out wide. | Ask: Where do you go so the goalkeeper can pass to you?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
+  "training_idea_2": "4v2 Build Up | Rule: A defender who dribbles into the middle zone when it is free scores an extra point. | Ask: Is there space in front of you? Then what do you do?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
+  "source_reference": "FSC System of Play 7v7 · Attacking principles, Build play. In possession: Spread out when we win the ball; Look forward first, then keep the ball. 2/3 step forward with the ball."
+ },
+ {
+  "id": "u9-10-7v7-attacking-progress-play",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "when_to_watch": "When we have the ball in the middle of the field.",
+  "watch_1": "When a teammate has the ball, do the closest players make a triangle around him so he always has two passes?",
+  "watch_2": "After passing the ball, does the player move to a new space instead of standing still?",
+  "training_idea_1": "4v4+4 Overloads | Rule: The player on the ball must always have two teammates close by making a triangle; a pass to a neutral that comes straight back scores a point. | Ask: Where do you stand so your teammate has two passes?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
+  "training_idea_2": "Pass and Move Squares | Rule: After every pass, the player must move to a new cone straight away. | Ask: Where do you go after you pass the ball?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#pass-and-move-squares",
+  "source_reference": "FSC System of Play 7v7 · Attacking principles, Progress play. In possession: Create a triangle around the player in possession; Move after every pass."
+ },
+ {
+  "id": "u9-10-7v7-attacking-create-opportunities",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "when_to_watch": "When we have the ball in the opponent's half.",
+  "watch_1": "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?",
+  "watch_2": "When the ball is out wide, do the 9 and the 8 run toward the box to give an option?",
+  "training_idea_1": "1v1 Competition | Rule: Beating the defender with a change of speed or direction scores 2 points. | Ask: When you face your defender, what can you do to get past him?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#1v1-competition",
+  "training_idea_2": "2v2 Overloads | Rule: A goal only counts if a player ran into the scoring zone to receive the pass. | Ask: When the ball is wide, where do you run?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "source_reference": "FSC System of Play 7v7 · Attacking principles, Create opportunities. In possession: Use the wide players to create 1v1 moments. 9: Stretch the field and score goals."
+ },
+ {
+  "id": "u9-10-7v7-attacking-finish",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "when_to_watch": "When we have the ball near the opponent's goal.",
+  "watch_1": "When a player has a chance to shoot, does he shoot with confidence instead of passing it away?",
+  "watch_2": "After a shot, do our players follow up for the rebound?",
+  "training_idea_1": "2v2 Overloads | Rule: Once inside the scoring zone, the player must shoot within 2 touches; every shot on target scores a point. | Ask: Is it time to shoot?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "training_idea_2": "6v6 Small Sided | Rule: A goal from a rebound counts double, so somebody always follows the shot. | Ask: After the shot, where do you go?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "source_reference": "FSC System of Play 7v7 · Attacking principles, Finish. In possession: Finish with confidence and follow rebounds."
+ },
+ {
+  "id": "u9-10-7v7-transition-to-defend-regroup",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "when_to_watch": "When we lose the ball in our own half.",
+  "watch_1": "After we lose the ball, do the players get goal-side quickly, running back between the ball and our goal?",
+  "watch_2": "When our first press is beaten, do the other players recover quickly instead of stopping?",
+  "training_idea_1": "Mirror 1v1 Defense | Rule: The defender starts one yard behind the attacker and must recover goal-side before he can win a point. | Ask: When you lose the ball, where do you run?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "training_idea_2": "3 Team 4v2 Rondo | Rule: When a defender is beaten, he must sprint back into the grid straight away to help his partner. | Ask: If your teammate is beaten, what do you do?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "source_reference": "FSC System of Play 7v7 · Transitions, Lose it in the middle or defensive third: Regroup. Out of possession: Get goal-side and protect the middle; Recover quickly if the first press is beaten."
+ },
+ {
+  "id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "when_to_watch": "Once everyone is back behind the ball.",
+  "watch_1": "Once we are back, is everybody behind the ball and close together, protecting the middle?",
+  "watch_2": "When the ball moves to one side, does the whole team move across together?",
+  "training_idea_1": "7v7 Compact Defending Game | Rule: When we defend, all our players must stay inside 2 neighbouring lanes; a goal after a pass into our empty lane counts double. | Ask: How close should you be to your teammate?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "training_idea_2": "6v6 Small Sided | Rule: Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double. | Ask: When the ball moves, how fast do we move with it?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "source_reference": "FSC System of Play 7v7 · Transition to Defend, Reorganize behind the ball. Out of possession: Everyone else becomes compact and helps."
+ },
+ {
+  "id": "u9-10-7v7-transition-to-defend-counter-press",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "when_to_watch": "In the first five seconds after we lose the ball near the opponent's goal.",
+  "watch_1": "After we lose the ball, does the closest player press straight away?",
+  "watch_2": "While he presses, do the teammates around him move closer to help win the ball back?",
+  "training_idea_1": "Rondo 4v2 | Rule: The player who loses the ball becomes a defender and must press straight away; winning it back within 5 seconds scores a point. | Ask: Who presses first after we lose it?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "training_idea_2": "5 Team Rondo | Rule: When the pair loses the ball, one presses the ball and the partner moves closer to block the nearest pass. | Ask: When your teammate presses, what is your job?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#5-team-rondo",
+  "source_reference": "FSC System of Play 7v7 · Transitions, Lose it in the attacking third: Counter-press. Out of possession: Closest player applies pressure; Everyone else becomes compact and helps."
+ },
+ {
+  "id": "u9-10-7v7-defending-press-the-opponent",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "when_to_watch": "When the opponent's goalkeeper or defenders have the ball.",
+  "watch_1": "When their goalkeeper or a defender has the ball, does our 9 press him and show him toward the sideline?",
+  "watch_2": "When the 9 presses, do the 7, 8 and 11 move up to close the passes near the ball?",
+  "training_idea_1": "2v2 Overloads | Rule: The defending pair scores a point if they win the ball before the scoring zone; one presses and shows the ball to the side, the other covers. | Ask: Which way are you showing the player on the ball?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "training_idea_2": "3 Team 4v2 Rondo | Rule: The two defenders work together: one presses, the other closes the closest pass; a win before 4 passes scores 2. | Ask: When your teammate presses, which pass do you close?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "source_reference": "FSC System of Play 7v7 · Defending principles, Press when the opposition builds out. Out of possession: Show the opponent toward the sideline. 9: Lead the press."
+ },
+ {
+  "id": "u9-10-7v7-defending-limit-space",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "when_to_watch": "When the opponent has the ball in the middle of the field.",
+  "watch_1": "When the opponent has the ball, does the closest player press him while the others stay close behind?",
+  "watch_2": "Do we protect the middle and make the opponent play toward the sideline?",
+  "training_idea_1": "Rondo 4v2 | Rule: One defender presses the ball and the other covers behind him; a win scores a point. | Ask: Am I pressing, covering or balancing for the team?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "training_idea_2": "7v7 Compact Defending Game | Rule: The defending team must keep the middle lane closed; a goal after a pass through the middle lane counts double. | Ask: How do we stop them playing through the middle?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "source_reference": "FSC System of Play 7v7 · Defending principles, Limit space. Out of possession: Get goal-side and protect the middle; Closest player applies pressure; Show the opponent toward the sideline."
+ },
+ {
+  "id": "u9-10-7v7-defending-concede-space-compact",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "when_to_watch": "When the opponent gets past our first press and comes into our half.",
+  "watch_1": "When our first press is beaten, do we drop back together and stay close to each other?",
+  "watch_2": "Do we keep showing the opponent toward the sideline, away from the middle?",
+  "training_idea_1": "7v7 Compact Defending Game | Rule: When the opponent enters our half, all our players must be behind the ball within 5 seconds; if not, their goal counts double. | Ask: When do we drop back, and how far?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "training_idea_2": "Mirror 1v1 Defense | Rule: The defender scores a point if he forces the attacker to the sideline without being beaten. | Ask: Which way do you want him to go?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "source_reference": "FSC System of Play 7v7 · Defending principles, Concede space / compact. Out of possession: Everyone else becomes compact and helps; Show the opponent toward the sideline."
+ },
+ {
+  "id": "u9-10-7v7-defending-deny-opportunities",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "when_to_watch": "When the opponent has the ball near our goal.",
+  "watch_1": "When an opponent dribbles toward our goal, does the closest defender stay on his feet and slow him down?",
+  "watch_2": "Do our players block shots and clear the ball away from danger when needed?",
+  "training_idea_1": "Mirror 1v1 Defense | Rule: The defender wins a point if the attacker doesn't get past him within 10 seconds, without diving in. | Ask: Do you need to win the ball now, or slow him down until help arrives?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "training_idea_2": "2v2 Overloads | Rule: Focus on the defending pair: a blocked shot or a clearance out of the scoring zone scores a point. | Ask: Where do you stand to block the shot?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "source_reference": "FSC System of Play 7v7 · Defending principles, Deny opportunities. 2/3: Protect the middle. Out of possession: Get goal-side and protect the middle."
+ },
+ {
+  "id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "when_to_watch": "In the first five seconds after we win the ball near the opponent's goal.",
+  "watch_1": "When we win the ball, does the player look forward first and pass or dribble toward goal?",
+  "watch_2": "When we win it, do the teammates spread out and run forward into space?",
+  "training_idea_1": "3 Team 4v2 Rondo | Rule: When the defenders win the ball, a forward pass to their team in the other grid within 5 seconds scores 2. | Ask: What did you look at first when you won the ball?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "training_idea_2": "Game 7v7 Break the Line | Rule: When we win the ball, a goal within 8 seconds counts double if two players ran forward. | Ask: When we win it, where do you run?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
+  "source_reference": "FSC System of Play 7v7 · Transitions, Win it in the attacking third: Counterattack immediately. In possession: Spread out when we win the ball; Look forward first."
+ },
+ {
+  "id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "age_group": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "when_to_watch": "When we win the ball near our own goal and the opponent is close.",
+  "watch_1": "When we win the ball under pressure and can't go forward, do we keep it with a safe pass?",
+  "watch_2": "When we win it, do the teammates spread out and find space to receive?",
+  "training_idea_1": "Rondo 4v2 | Rule: After a defender wins the ball and swaps into the outside, his first pass must be a safe one; losing it straight away gives the defenders a point. | Ask: When is it better to keep the ball than to go forward?",
+  "drill_url_1": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "training_idea_2": "Conditional Rondo | Rule: When the ball is won, the teammates must move to an open space straight away to receive. | Ask: When we win it, where do you go to help?",
+  "drill_url_2": "https://alvcorti.github.io/Ejercicios/library.html#conditional-rondo",
+  "source_reference": "FSC System of Play 7v7 · Transitions, Win it in the middle or defensive third: Retain possession or hold shape. Out of possession: When we win it, find space and play."
  },
  {
   "id": "u13-19-11v11-attacking-build-play",
@@ -591,422 +594,6 @@ window.MATCH_OBS = [
 // Drill options per behaviour (the "Match Observation Drills" tab). level: Simpler or Game-like.
 // The coach's rating decides which comes first; "Show another drill" goes through the rest.
 window.MATCH_OBS_DRILLS = [
- {
-  "card_id": "u9-10-7v7-attacking-build-play",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
-  "rule": "Every restart is a goal kick. A goal counts double if the goalkeeper's first pass went to a defender who was spread out wide.",
-  "ask": "Where do you go so the goalkeeper can pass to you?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-build-play",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "rule": "Players on the outside must stay far apart on the lines of the square; 5 passes in a row scores a point.",
-  "ask": "How far from your teammate should you be?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-build-play",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
-  "rule": "A defender who dribbles into the middle zone when it is free scores an extra point.",
-  "ask": "Is there space in front of you? Then what do you do?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-build-play",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
-  "rule": "Carrying the ball into Zone 2 counts as breaking the line; a goal after a defender carried it forward counts double.",
-  "ask": "When can you step forward with the ball?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-progress-play",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
-  "rule": "The player on the ball must always have two teammates close by making a triangle; a pass to a neutral that comes straight back scores a point.",
-  "ask": "Where do you stand so your teammate has two passes?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-progress-play",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "A goal counts double if the last three passes were played inside a triangle of teammates.",
-  "ask": "Where do you stand so your teammate has two passes?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-progress-play",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#pass-and-move-squares",
-  "rule": "After every pass, the player must move to a new cone straight away.",
-  "ask": "Where do you go after you pass the ball?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-progress-play",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
-  "rule": "After passing, a player who stays still for more than 2 seconds loses the ball to the defenders.",
-  "ask": "Where do you go after you pass the ball?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-create-opportunities",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-competition",
-  "rule": "Beating the defender with a change of speed or direction scores 2 points.",
-  "ask": "When you face your defender, what can you do to get past him?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-create-opportunities",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "rule": "A goal scored after beating a defender 1v1 counts double.",
-  "ask": "When you face your defender, what can you do to get past him?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-create-opportunities",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "rule": "A goal only counts if a player ran into the scoring zone to receive the pass.",
-  "ask": "When the ball is wide, where do you run?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-create-opportunities",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "When the ball is in a wide area, a goal only counts if two players were moving toward the goal.",
-  "ask": "When the ball is wide, where do you run?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-finish",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "rule": "Once inside the scoring zone, the player must shoot within 2 touches; every shot on target scores a point.",
-  "ask": "Is it time to shoot?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-finish",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
-  "rule": "A shot on target counts as a point even if it doesn't go in; a goal counts 3.",
-  "ask": "Is it time to shoot?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-finish",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "A goal from a rebound counts double, so somebody always follows the shot.",
-  "ask": "After the shot, where do you go?"
- },
- {
-  "card_id": "u9-10-7v7-attacking-finish",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
-  "rule": "After every shot, the closest teammate must run toward the goal; a goal from a rebound counts double.",
-  "ask": "After the shot, where do you go?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-regroup",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "rule": "The defender starts one yard behind the attacker and must recover goal-side before he can win a point.",
-  "ask": "When you lose the ball, where do you run?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-regroup",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "rule": "After losing the ball, the team scores a point if all players get back behind the ball before the opponent reaches the halfway line.",
-  "ask": "When you lose the ball, where do you run?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-regroup",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "rule": "When a defender is beaten, he must sprint back into the grid straight away to help his partner.",
-  "ask": "If your teammate is beaten, what do you do?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-regroup",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "A goal scored while a player is walking back counts double for the other team.",
-  "ask": "If your teammate is beaten, what do you do?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "rule": "When we defend, all our players must stay inside 2 neighbouring lanes; a goal after a pass into our empty lane counts double.",
-  "ask": "How close should you be to your teammate?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
-  "rule": "The three defenders must stay close to each other (no more than 5 yards apart); winning the ball like that scores double.",
-  "ask": "How close should you be to your teammate?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double.",
-  "ask": "When the ball moves, how fast do we move with it?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
-  "rule": "The defending team must move across together when the ball goes to a neutral; if one player stays behind, the attackers score double.",
-  "ask": "When the ball moves, how fast do we move with it?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "rule": "The player who loses the ball becomes a defender and must press straight away; winning it back within 5 seconds scores a point.",
-  "ask": "Who presses first after we lose it?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "rule": "When the team loses the ball, the closest player presses straight away; winning it back before it gets out of the grid scores 2.",
-  "ask": "Who presses first after we lose it?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#5-team-rondo",
-  "rule": "When the pair loses the ball, one presses the ball and the partner moves closer to block the nearest pass.",
-  "ask": "When your teammate presses, what is your job?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
-  "rule": "When the team loses the ball, the two closest players must help the presser; winning it back within 5 seconds scores 2.",
-  "ask": "When your teammate presses, what is your job?"
- },
- {
-  "card_id": "u9-10-7v7-defending-press-the-opponent",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "rule": "The defending pair scores a point if they win the ball before the scoring zone; one presses and shows the ball to the side, the other covers.",
-  "ask": "Which way are you showing the player on the ball?"
- },
- {
-  "card_id": "u9-10-7v7-defending-press-the-opponent",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
-  "rule": "Focus on the defending team: they score double if they win the ball near the sideline in the opponent's half.",
-  "ask": "Which way are you showing the player on the ball?"
- },
- {
-  "card_id": "u9-10-7v7-defending-press-the-opponent",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "rule": "The two defenders work together: one presses, the other closes the closest pass; a win before 4 passes scores 2.",
-  "ask": "When your teammate presses, which pass do you close?"
- },
- {
-  "card_id": "u9-10-7v7-defending-press-the-opponent",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "rule": "When the 9 presses, the rest of the team must move up at least one lane closer; winning the ball in the opponent's half counts double.",
-  "ask": "When the 9 presses, where do you go?"
- },
- {
-  "card_id": "u9-10-7v7-defending-limit-space",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "rule": "One defender presses the ball and the other covers behind him; a win scores a point.",
-  "ask": "Am I pressing, covering or balancing for the team?"
- },
- {
-  "card_id": "u9-10-7v7-defending-limit-space",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "Only one player may press the ball at a time; the others stay close to cover. A win after a good cover scores double.",
-  "ask": "Am I pressing, covering or balancing for the team?"
- },
- {
-  "card_id": "u9-10-7v7-defending-limit-space",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "rule": "The defending team must keep the middle lane closed; a goal after a pass through the middle lane counts double.",
-  "ask": "How do we stop them playing through the middle?"
- },
- {
-  "card_id": "u9-10-7v7-defending-limit-space",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
-  "rule": "The defenders score a point every time they force the ball to a neutral on the side instead of through the middle.",
-  "ask": "How do we stop them playing through the middle?"
- },
- {
-  "card_id": "u9-10-7v7-defending-concede-space-compact",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
-  "rule": "When the opponent enters our half, all our players must be behind the ball within 5 seconds; if not, their goal counts double.",
-  "ask": "When do we drop back, and how far?"
- },
- {
-  "card_id": "u9-10-7v7-defending-concede-space-compact",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
-  "rule": "A defender who drops back and stays between his opponent and the goal wins a point.",
-  "ask": "When do we drop back, and how far?"
- },
- {
-  "card_id": "u9-10-7v7-defending-concede-space-compact",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "rule": "The defender scores a point if he forces the attacker to the sideline without being beaten.",
-  "ask": "Which way do you want him to go?"
- },
- {
-  "card_id": "u9-10-7v7-defending-concede-space-compact",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
-  "rule": "A defender who forces his opponent toward the sideline and wins the ball there scores double.",
-  "ask": "Which way do you want him to go?"
- },
- {
-  "card_id": "u9-10-7v7-defending-deny-opportunities",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
-  "rule": "The defender wins a point if the attacker doesn't get past him within 10 seconds, without diving in.",
-  "ask": "Do you need to win the ball now, or slow him down until help arrives?"
- },
- {
-  "card_id": "u9-10-7v7-defending-deny-opportunities",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
-  "rule": "A defender who slows his opponent down without diving in wins a point for his team.",
-  "ask": "Do you need to win the ball now, or slow him down until help arrives?"
- },
- {
-  "card_id": "u9-10-7v7-defending-deny-opportunities",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
-  "rule": "Focus on the defending pair: a blocked shot or a clearance out of the scoring zone scores a point.",
-  "ask": "Where do you stand to block the shot?"
- },
- {
-  "card_id": "u9-10-7v7-defending-deny-opportunities",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "A blocked shot counts as a point for the defending team.",
-  "ask": "Where do you stand to block the shot?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
-  "rule": "When the defenders win the ball, a forward pass to their team in the other grid within 5 seconds scores 2.",
-  "ask": "What did you look at first when you won the ball?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
-  "rule": "After winning the ball, a goal within 6 seconds counts double.",
-  "ask": "What did you look at first when you won the ball?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
-  "rule": "When we win the ball, a goal within 8 seconds counts double if two players ran forward.",
-  "ask": "When we win it, where do you run?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
-  "rule": "When the defenders win the ball, their teammates must spread out straight away; 3 passes after winning it score a point.",
-  "ask": "When we win it, where do you go?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
-  "watch": "1",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
-  "rule": "After a defender wins the ball and swaps into the outside, his first pass must be a safe one; losing it straight away gives the defenders a point.",
-  "ask": "When is it better to keep the ball than to go forward?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
-  "watch": "1",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
-  "rule": "When the team of three wins the ball, they score a point if they keep it for 3 passes.",
-  "ask": "When is it better to keep the ball than to go forward?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
-  "watch": "2",
-  "level": "Simpler",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#conditional-rondo",
-  "rule": "When the ball is won, the teammates must move to an open space straight away to receive.",
-  "ask": "When we win it, where do you go to help?"
- },
- {
-  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
-  "watch": "2",
-  "level": "Game-like",
-  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
-  "rule": "When the team wins the ball, the players must spread out and use the neutrals; 4 passes after winning it score a point.",
-  "ask": "When we win it, where do you go to help?"
- },
  {
   "card_id": "u11-12-9v9-attacking-build-play",
   "watch": "1",
@@ -1440,6 +1027,422 @@ window.MATCH_OBS_DRILLS = [
   "ask": "If your teammate can't play forward, where do you go to help him keep it?"
  },
  {
+  "card_id": "u9-10-7v7-attacking-build-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
+  "rule": "Every restart is a goal kick. A goal counts double if the goalkeeper's first pass went to a defender who was spread out wide.",
+  "ask": "Where do you go so the goalkeeper can pass to you?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-build-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "rule": "Players on the outside must stay far apart on the lines of the square; 5 passes in a row scores a point.",
+  "ask": "How far from your teammate should you be?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-build-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
+  "rule": "A defender who dribbles into the middle zone when it is free scores an extra point.",
+  "ask": "Is there space in front of you? Then what do you do?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
+  "rule": "Carrying the ball into Zone 2 counts as breaking the line; a goal after a defender carried it forward counts double.",
+  "ask": "When can you step forward with the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
+  "rule": "The player on the ball must always have two teammates close by making a triangle; a pass to a neutral that comes straight back scores a point.",
+  "ask": "Where do you stand so your teammate has two passes?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-progress-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "A goal counts double if the last three passes were played inside a triangle of teammates.",
+  "ask": "Where do you stand so your teammate has two passes?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-progress-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#pass-and-move-squares",
+  "rule": "After every pass, the player must move to a new cone straight away.",
+  "ask": "Where do you go after you pass the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-progress-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
+  "rule": "After passing, a player who stays still for more than 2 seconds loses the ball to the defenders.",
+  "ask": "Where do you go after you pass the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-competition",
+  "rule": "Beating the defender with a change of speed or direction scores 2 points.",
+  "ask": "When you face your defender, what can you do to get past him?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "rule": "A goal scored after beating a defender 1v1 counts double.",
+  "ask": "When you face your defender, what can you do to get past him?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "rule": "A goal only counts if a player ran into the scoring zone to receive the pass.",
+  "ask": "When the ball is wide, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "When the ball is in a wide area, a goal only counts if two players were moving toward the goal.",
+  "ask": "When the ball is wide, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "rule": "Once inside the scoring zone, the player must shoot within 2 touches; every shot on target scores a point.",
+  "ask": "Is it time to shoot?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
+  "rule": "A shot on target counts as a point even if it doesn't go in; a goal counts 3.",
+  "ask": "Is it time to shoot?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "A goal from a rebound counts double, so somebody always follows the shot.",
+  "ask": "After the shot, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v2-build-up",
+  "rule": "After every shot, the closest teammate must run toward the goal; a goal from a rebound counts double.",
+  "ask": "After the shot, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "rule": "The defender starts one yard behind the attacker and must recover goal-side before he can win a point.",
+  "ask": "When you lose the ball, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "rule": "After losing the ball, the team scores a point if all players get back behind the ball before the opponent reaches the halfway line.",
+  "ask": "When you lose the ball, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "rule": "When a defender is beaten, he must sprint back into the grid straight away to help his partner.",
+  "ask": "If your teammate is beaten, what do you do?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "A goal scored while a player is walking back counts double for the other team.",
+  "ask": "If your teammate is beaten, what do you do?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "rule": "When we defend, all our players must stay inside 2 neighbouring lanes; a goal after a pass into our empty lane counts double.",
+  "ask": "How close should you be to your teammate?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
+  "rule": "The three defenders must stay close to each other (no more than 5 yards apart); winning the ball like that scores double.",
+  "ask": "How close should you be to your teammate?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double.",
+  "ask": "When the ball moves, how fast do we move with it?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
+  "rule": "The defending team must move across together when the ball goes to a neutral; if one player stays behind, the attackers score double.",
+  "ask": "When the ball moves, how fast do we move with it?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "rule": "The player who loses the ball becomes a defender and must press straight away; winning it back within 5 seconds scores a point.",
+  "ask": "Who presses first after we lose it?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "rule": "When the team loses the ball, the closest player presses straight away; winning it back before it gets out of the grid scores 2.",
+  "ask": "Who presses first after we lose it?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#5-team-rondo",
+  "rule": "When the pair loses the ball, one presses the ball and the partner moves closer to block the nearest pass.",
+  "ask": "When your teammate presses, what is your job?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
+  "rule": "When the team loses the ball, the two closest players must help the presser; winning it back within 5 seconds scores 2.",
+  "ask": "When your teammate presses, what is your job?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-press-the-opponent",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "rule": "The defending pair scores a point if they win the ball before the scoring zone; one presses and shows the ball to the side, the other covers.",
+  "ask": "Which way are you showing the player on the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-press-the-opponent",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-build-up",
+  "rule": "Focus on the defending team: they score double if they win the ball near the sideline in the opponent's half.",
+  "ask": "Which way are you showing the player on the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-press-the-opponent",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "rule": "The two defenders work together: one presses, the other closes the closest pass; a win before 4 passes scores 2.",
+  "ask": "When your teammate presses, which pass do you close?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-press-the-opponent",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "rule": "When the 9 presses, the rest of the team must move up at least one lane closer; winning the ball in the opponent's half counts double.",
+  "ask": "When the 9 presses, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-limit-space",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "rule": "One defender presses the ball and the other covers behind him; a win scores a point.",
+  "ask": "Am I pressing, covering or balancing for the team?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-limit-space",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "Only one player may press the ball at a time; the others stay close to cover. A win after a good cover scores double.",
+  "ask": "Am I pressing, covering or balancing for the team?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-limit-space",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "rule": "The defending team must keep the middle lane closed; a goal after a pass through the middle lane counts double.",
+  "ask": "How do we stop them playing through the middle?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-limit-space",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
+  "rule": "The defenders score a point every time they force the ball to a neutral on the side instead of through the middle.",
+  "ask": "How do we stop them playing through the middle?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-concede-space-compact",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v7-compact-defending-game",
+  "rule": "When the opponent enters our half, all our players must be behind the ball within 5 seconds; if not, their goal counts double.",
+  "ask": "When do we drop back, and how far?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-concede-space-compact",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
+  "rule": "A defender who drops back and stays between his opponent and the goal wins a point.",
+  "ask": "When do we drop back, and how far?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-concede-space-compact",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "rule": "The defender scores a point if he forces the attacker to the sideline without being beaten.",
+  "ask": "Which way do you want him to go?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-concede-space-compact",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
+  "rule": "A defender who forces his opponent toward the sideline and wins the ball there scores double.",
+  "ask": "Which way do you want him to go?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#mirror-1v1-defense",
+  "rule": "The defender wins a point if the attacker doesn't get past him within 10 seconds, without diving in.",
+  "ask": "Do you need to win the ball now, or slow him down until help arrives?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#individual-defense-game",
+  "rule": "A defender who slows his opponent down without diving in wins a point for his team.",
+  "ask": "Do you need to win the ball now, or slow him down until help arrives?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-overloads",
+  "rule": "Focus on the defending pair: a blocked shot or a clearance out of the scoring zone scores a point.",
+  "ask": "Where do you stand to block the shot?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "A blocked shot counts as a point for the defending team.",
+  "ask": "Where do you stand to block the shot?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-4v2-rondo",
+  "rule": "When the defenders win the ball, a forward pass to their team in the other grid within 5 seconds scores 2.",
+  "ask": "What did you look at first when you won the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "After winning the ball, a goal within 6 seconds counts double.",
+  "ask": "What did you look at first when you won the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#game-7v7-break-the-line",
+  "rule": "When we win the ball, a goal within 8 seconds counts double if two players ran forward.",
+  "ask": "When we win it, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
+  "rule": "When the defenders win the ball, their teammates must spread out straight away; 3 passes after winning it score a point.",
+  "ask": "When we win it, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-4v2",
+  "rule": "After a defender wins the ball and swaps into the outside, his first pass must be a safe one; losing it straight away gives the defenders a point.",
+  "ask": "When is it better to keep the ball than to go forward?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-team-possession-6v3",
+  "rule": "When the team of three wins the ball, they score a point if they keep it for 3 passes.",
+  "ask": "When is it better to keep the ball than to go forward?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#conditional-rondo",
+  "rule": "When the ball is won, the teammates must move to an open space straight away to receive.",
+  "ask": "When we win it, where do you go to help?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-plus-4-overloads",
+  "rule": "When the team wins the ball, the players must spread out and use the neutrals; 4 passes after winning it score a point.",
+  "ask": "When we win it, where do you go to help?"
+ },
+ {
   "card_id": "u13-19-11v11-attacking-build-play",
   "watch": "1",
   "level": "Game-like",
@@ -1854,5 +1857,525 @@ window.MATCH_OBS_DRILLS = [
   "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4-2-3-1-rondo",
   "rule": "When the ball is won, the #6 must offer a pass straight away; 5 passes after a regain keeping the shape score a point.",
   "ask": "When we win it, where do you go to help?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#attack-final-third-3v2",
+  "rule": "The ball can only reach the attacking zone through the player in the central channel; a pass that finds him facing forward counts double.",
+  "ask": "Who is free between their lines, and can you find him with one pass?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#attack-final-third-3v2",
+  "rule": "The ball can only reach the attacking zone through the player in the central channel; a pass that finds him facing forward counts double.",
+  "ask": "When the ball goes into the 9, where are you?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-finish",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#waves-1v0-to-4v4",
+  "rule": "In every wave, the first player with a clear view of goal must shoot; a shot within 2 touches scores an extra point.",
+  "ask": "After the shot, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#waves-1v0-to-4v4",
+  "rule": "In every wave, the first player with a clear view of goal must shoot; a shot within 2 touches scores an extra point.",
+  "ask": "Is it time to shoot?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-2-sided-game",
+  "rule": "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in.",
+  "ask": "Do you need to win the ball now, or delay him until help arrives?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-2-sided-game",
+  "rule": "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in.",
+  "ask": "Do you need to win the ball now, or slow him down until help arrives?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "rule": "The defender wins a point each time he forces the attacker to turn back or away from both goals while staying on his feet.",
+  "ask": "Do you need to win the ball now, or delay him until help arrives?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "rule": "A change of direction only counts if the attacker then goes past the defender; a goal after beating him counts double.",
+  "ask": "Is it a moment to go 1v1 or to combine?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-changing-direction",
+  "rule": "A change of direction only counts if the attacker then goes past the defender; a goal after beating him counts double.",
+  "ask": "When you face your defender, what can you do to get past him?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-deny-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "rule": "The defender wins a point if the attacker can't pass out through a gate and he stayed on his feet; he shows the attacker away from the gates instead of diving in.",
+  "ask": "Do you need to win the ball now, or delay him until help arrives?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "rule": "The attacker must try to beat the defender before passing out; a pass after dribbling past him counts double, a pass without trying counts zero.",
+  "ask": "Is it a moment to go 1v1 or to combine?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-different-directions",
+  "rule": "The attacker must try to beat the defender before passing out; a pass after dribbling past him counts double, a pass without trying counts zero.",
+  "ask": "When you face your defender, what can you do to get past him?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-4-small-sided-game",
+  "rule": "A pass that splits the two defenders and reaches a teammate or neutral facing forward counts as a point; a goal straight after it counts double.",
+  "ask": "Who is free between their lines, and can you find him with one pass?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-4-small-sided-game",
+  "rule": "The two attackers and the nearest neutrals must make a triangle around the ball; a goal after a pass that splits the two defenders counts double.",
+  "ask": "Where do you stand so your teammate has two passes?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-finish",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-phase-attacking-final-third",
+  "rule": "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double.",
+  "ask": "Which post are you attacking, and when do you start your run?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-finish",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3-phase-attacking-final-third",
+  "rule": "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double.",
+  "ask": "Which space are you attacking, and when do you start your run?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-finish",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v2-race",
+  "rule": "Each attack must end in a shot within 8 seconds; a goal from a rebound counts double, so the other attackers follow every shot.",
+  "ask": "After the shot, where do you go?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v2-race",
+  "rule": "Each attack must end in a shot within 8 seconds; a goal from a rebound counts double, so the other attackers follow every shot.",
+  "ask": "After the shot, where do you go?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v3-2-attacking-mid-third",
+  "rule": "When a midfielder receives facing forward, one teammate offers beyond (the bouncer), one between and one beside the defenders; a goal from that shape counts double.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v3-2-attacking-mid-third",
+  "rule": "When a midfielder receives facing forward, a teammate must run beyond the defenders toward the bouncer; a goal after that run counts double.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v3-small-sided-game",
+  "rule": "After every goal the scorer sprints around a pole and back goal-side; a goal conceded before he is goal-side counts double.",
+  "ask": "When we can't win it back, where do you run first?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#3v3-small-sided-game",
+  "rule": "After every goal the scorer sprints around a pole; the two left behind must keep running back, and a goal conceded while one of them has stopped counts double.",
+  "ask": "If your teammate is beaten, what do you do?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "rule": "Draw the defenders toward one target, then switch; a goal or a dribble through the gate after a switch of play counts double.",
+  "ask": "When do we keep the ball and change side, and when do we go forward?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "rule": "Dribbling through the gate counts double, so a wide player who receives in space must attack his defender 1v1.",
+  "ask": "Is it a moment to go 1v1 or to combine?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-progress-forward",
+  "rule": "Dribbling through the gate counts double, so a wide player who receives in space must attack his defender 1v1.",
+  "ask": "When you face your defender, what can you do to get past him?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-4-break-the-line-with-bouncers",
+  "rule": "When a player receives facing forward, teammates offer support beyond (a bouncer), between and beside the defenders; a goal after a bouncer's lay-off to a runner counts double.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v4-4-break-the-line-with-bouncers",
+  "rule": "After a forward pass to a bouncer, at least one player must run beyond the defenders; a goal from that runner counts double.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v3-hexagonal-posession",
+  "rule": "When a player is pressed, the two nearest teammates must offer a pass beside or behind him; a pass that escapes the pressure to another side counts double.",
+  "ask": "If your teammate can't play forward, where do you go to help him keep it?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#7v3-hexagonal-posession",
+  "rule": "The central player must offer a safe pass straight away whenever a teammate is pressed; a sequence of 10 passes that includes him counts double.",
+  "ask": "When we win it, where do you go to help?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-build-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-4v2-small-sided",
+  "rule": "The goalkeeper, the two defenders and the midfielder must always give the player on the ball a pass behind or beside him; a forward pass after drawing the press counts double.",
+  "ask": "Where do you stand so the player on the ball always has a safe pass behind or beside him?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-4v2-small-sided",
+  "rule": "The goalkeeper, the two defenders and the midfielder must always give the player on the ball a pass behind or beside him; a forward pass after drawing the press counts double.",
+  "ask": "Where do you stand so the centre back always has a safe pass?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-7v5-using-full-backs",
+  "rule": "The fullbacks start narrow and open wide only once the goalkeeper has the ball; a goal on the flank after the fullback received beyond the first presser counts double.",
+  "ask": "When is the right moment to open wide: before or after the middle is closed?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-7v5-using-full-backs",
+  "rule": "The fullbacks start narrow and open wide only once the goalkeeper has the ball; a goal on the flank after the fullback received beyond the first presser counts double.",
+  "ask": "When is the right moment to open wide?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-centrally-8v5",
+  "rule": "A pass to a midfielder who is free between the pressing lines scores a point; a goal straight after that pass counts double.",
+  "ask": "Who is free between their lines, and can you find him with one pass?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-centrally-8v5",
+  "rule": "When a centre back is pressed, the 6 or the other centre back must offer a pass beside or behind him; a goal after playing through the middle counts double.",
+  "ask": "Where do you stand so the centre back always has a safe pass?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-build-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-using-zones",
+  "rule": "When a defender is pressed, the 6/8 in the zone must offer a pass behind or beside him; a goal after the ball went through the zone counts double.",
+  "ask": "Where do you stand so the player on the ball always has a safe pass behind or beside him?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-2v2",
+  "rule": "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double.",
+  "ask": "When we can't win it back, where do you run first?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-2v2",
+  "rule": "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double.",
+  "ask": "When you lose the ball, where do you run?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-deny-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "ask": "Where do you stand to defend the cross?"
+ },
+ {
+  "card_id": "u13-19-11v11-defending-deny-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "ask": "Where do you stand to defend the cross?"
+ },
+ {
+  "card_id": "u9-10-7v7-defending-deny-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-defending-lateral-crosses",
+  "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger.",
+  "ask": "Where do you stand to block the shot?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-finishing-situation",
+  "rule": "After shooting, the first runner must get goal-side of the second runner before he reaches the box; a goal conceded while he is not goal-side counts double.",
+  "ask": "When we can't win it back, where do you run first?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v3-attacking-final-third",
+  "rule": "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double.",
+  "ask": "When we win it, where do you run?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#4v3-attacking-final-third",
+  "rule": "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double.",
+  "ask": "When we win it, where do you run?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#5v3-positional-game",
+  "rule": "When the three win the ball, both end-line players must step in at once; winning it back within 5 seconds scores a point for the five.",
+  "ask": "When your teammate presses the ball, what is your job?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#5v3-positional-game",
+  "rule": "When the three win the ball, both end-line players must step in at once; winning it back within 5 seconds scores a point for the five.",
+  "ask": "When your teammate presses, what is your job?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-counter-attacking-game",
+  "rule": "After a regain, the first pass or carry must go forward; a goal within 10 seconds of winning the ball counts double.",
+  "ask": "What did you look at first when you won the ball?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-counter-attacking-game",
+  "rule": "After a regain, the first pass or carry must go forward; a goal within 10 seconds of winning the ball counts double.",
+  "ask": "What did you look at first when you won the ball?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided-game-attacking-runs",
+  "rule": "A goal counts double when the runner arrives behind the line at the same time as the ball; a runner who waits behind the line can't score.",
+  "ask": "When the ball is out wide, who attacks the box and where?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided-game-attacking-runs",
+  "rule": "A goal counts double when the runner arrives behind the line at the same time as the ball; a runner who waits behind the line can't score.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#continuous-3v2",
+  "rule": "As soon as a trio receives, all three run forward into space; the trio must get past the two defenders within 6 seconds.",
+  "ask": "When we win it, where do you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#continuous-3v2",
+  "rule": "As soon as a trio receives, all three run forward into space; the trio must get past the two defenders within 6 seconds.",
+  "ask": "When we win it, where do you run?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#half-pitch-build-up",
+  "rule": "The fullback must be wide beyond the first presser when the goalkeeper starts play; a goal after a pass around the press to the fullback counts double.",
+  "ask": "When is the right moment to open wide?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-limit-space",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "rule": "The press can only start on a trigger: a backward pass, a heavy touch or a pass to the touchline; a regain in the pressing zone after a trigger scores a point even without a goal.",
+  "ask": "What did you see that told you it was time to press?"
+ },
+ {
+  "card_id": "u13-19-11v11-defending-limit-space",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "rule": "The press can only start on a trigger: a backward pass, a heavy touch or a pass to the touchline; a regain in the pressing zone after a trigger scores a point even without a goal.",
+  "ask": "What did you see that told you it was time to press?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#overload-possession",
+  "rule": "When a box is crowded, the team must play back or across to a free box; a goal after moving the ball from one side to the other counts double.",
+  "ask": "When do we keep the ball and change side, and when do we go forward?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-progress-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#overload-possession",
+  "rule": "When a box is crowded, the team must play back or across to a free box; a goal after moving the ball from one side to the other counts double.",
+  "ask": "When do we keep the ball and change side, and when do we go forward?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#possession-to-progess-between-lines",
+  "rule": "Only a pass through a gap to a runner facing forward can release him; a pass forced into a closed gap gives the ball to the other team.",
+  "ask": "Who is free between their lines, and can you find him with one pass?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#possession-to-progess-between-lines",
+  "rule": "The runner starts in the middle and arrives in the gap as the pass travels; a goal from a first-time finish counts double.",
+  "ask": "What type of run can you make to attack the space?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-switch-of-play",
+  "rule": "If the direct switch is blocked, the trio recycles back or across and switches through an outlet; a switch after recycling scores a point.",
+  "ask": "When do we keep the ball and change side, and when do we go forward?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-progress-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#rondo-switch-of-play",
+  "rule": "If the direct switch is blocked, the trio recycles back or across and switches through an outlet; a switch after recycling scores a point.",
+  "ask": "When do we keep the ball and change side, and when do we go forward?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "Once everyone is behind the ball, the nearest player slows the attack. The next player covers the inside pass while the far-side player tucks in.",
+  "ask": "When your teammate steps out, where can you stand to close the middle and still see the far goal?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-defend-reorganize-behind-the-ball",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#6v6-small-sided",
+  "rule": "As the ball moves across the pitch, the two defensive lines slide together. The far side narrows before the next receiver takes a touch.",
+  "ask": "Which gap opens between the lines if only the nearest player follows the switch?"
+ },
+ {
+  "card_id": "u11-12-9v9-defending-concede-space-compact",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "rule": "When a pass beats the first press, the nearest player delays the ball. The rest recover together until the space behind is covered.",
+  "ask": "What tells you to drop with your teammates instead of chasing the ball?"
+ },
+ {
+  "card_id": "u13-19-11v11-defending-concede-space-compact",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
+  "rule": "When the receiver breaks the press and faces forward, the deepest players drop together. The nearest midfielder screens the next forward pass.",
+  "ask": "Who calls the drop, and what tells the line it can step up again?"
  }
 ];

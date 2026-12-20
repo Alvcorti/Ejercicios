@@ -39,6 +39,23 @@ function draftOf() {
 
 let CARDS = [], card = null, view = "pre", draft = blank();
 
+/* ---------- Where the cards and the drill options came from ----------
+   The club sheet, or the copy bundled with the site (match-observation-data.js, dated with the export it was made
+   from when the file says so). The exercise library reports its own origin (#libSync). A saved copy is always said
+   next to what it affects, with a Retry that keeps the coach's notes, ratings, focus and priority. */
+const SRC = { cards: { from: "sheet", at: null }, opts: { from: "sheet", at: null } };
+const savedDate = k => { const m = String((window.MATCH_OBS_DATES || {})[k] || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : ""; };
+const whyNot = e => e && e.message === "empty" ? "the tab is empty" : window.FSCSheet ? window.FSCSheet.why(e) : "the sheet can't be read here";
+let retrying = false, suggNote = "";
+// "Observation cards are using a saved copy from Dec 20, 2026 (the club sheet couldn't be read: …). Retry"
+const backupLine = (k, what) => {
+  const s = SRC[k]; if (s.from !== "saved") return "";
+  const d = savedDate(k === "opts" ? "drills" : k);   // match-observation-data.js dates its two parts: cards and drills
+  return `<p class="libsync bad mobackup" data-src="${k}">${what} are using a saved copy${d ? " from " + d : ""}${s.err ? ` (the club sheet couldn't be read: ${esc(whyNot(s.err))})` : ""}. <button type="button" class="libbtn" data-srcretry${retrying ? " disabled" : ""}>${retrying ? "Checking the sheet…" : "Retry"}</button></p>`;
+};
+function paintBackup() { const el = $("moBackup"); if (!el) return; el.innerHTML = backupLine("cards", "Observation cards"); el.hidden = !el.innerHTML; }
+
 /* ---------- Data: the sheet tab if it is there and has the right columns, otherwise the bundled cards ---------- */
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const clean = r => {
@@ -47,30 +64,33 @@ const clean = r => {
   return c;
 };
 const valid = c => c.id && c.age_group && c.phase && c.principle && c.watch_1 && c.watch_2;
-function load() {
+function load(fresh) {
   const bundled = (window.MATCH_OBS || []).map(clean).filter(valid);
-  if (!window.FSCSheet) return Promise.resolve(bundled);
-  return window.FSCSheet.rows("Match Observation").then(rows => {
-    // An unknown tab name makes Google return the first tab instead, so check the columns before trusting it.
-    if (!rows.length || !("watch_1" in rows[0]) || !("principle" in rows[0])) throw new Error("no tab");
+  const saved = err => { SRC.cards = { from: "saved", at: null, err: err || null }; return bundled; };
+  if (!window.FSCSheet) return Promise.resolve(saved(null));
+  // An unknown tab name makes Google return the first tab instead, so the columns are checked before trusting it.
+  return window.FSCSheet.rows("Match Observation", { need: ["watch_1", "principle"], fresh }).then(rows => {
     const cards = rows.map(clean).filter(valid);
     if (!cards.length) throw new Error("empty");
+    SRC.cards = { from: "sheet", at: new Date() };
     return cards;
-  }).catch(() => bundled);
+  }).catch(saved);
 }
 // Drill options per behaviour: the "Match Observation Drills" tab (card_id, watch, level, drill_url, rule, ask),
 // or the bundled copy. Several rows for the same card and watch give the coach alternatives.
 let OPTS = [];
-function loadOpts() {
+function loadOpts(fresh) {
   const norm = r => ({ card: String(r.card_id || "").trim(), watch: String(r.watch || "").replace(/\D/g, ""), level: String(r.level || "").trim(),
     url: String(r.drill_url || "").trim(), setup: String(r.setup || "").trim(), rule: String(r.rule || "").trim(), ask: String(r.ask || "").trim() });
   const ok = o => o.card && (o.watch === "1" || o.watch === "2") && (o.url || o.rule);
   const bundled = (window.MATCH_OBS_DRILLS || []).map(norm).filter(ok);
-  if (!window.FSCSheet) return Promise.resolve(bundled);
-  return window.FSCSheet.rows("Match Observation Drills").then(rows => {
-    if (!rows.length || !("card_id" in rows[0]) || !("drill_url" in rows[0])) throw new Error("no tab");
-    const o = rows.map(norm).filter(ok); if (!o.length) throw new Error("empty"); return o;
-  }).catch(() => bundled);
+  const saved = err => { SRC.opts = { from: "saved", at: null, err: err || null }; return bundled; };
+  if (!window.FSCSheet) return Promise.resolve(saved(null));
+  return window.FSCSheet.rows("Match Observation Drills", { need: ["card_id", "drill_url"], fresh }).then(rows => {
+    const o = rows.map(norm).filter(ok); if (!o.length) throw new Error("empty");
+    SRC.opts = { from: "sheet", at: new Date() };
+    return o;
+  }).catch(saved);
 }
 
 /* ---------- Library drills: a drill_url points to a library exercise (library.html#<id>, image name or exercise name) ---------- */
@@ -83,7 +103,7 @@ function loadLib() {
   return LIB;
 }
 // Refresh / Try again (sheet.js): the drills shown follow the newest library; a drill it no longer publishes disappears.
-window.addEventListener("fsc:library", ev => { LIBR = ev.detail; LIB_STATE = "ok"; LIB = Promise.resolve(LIBR); if (card && view === "post") renderSugg(); });
+window.addEventListener("fsc:library", ev => { const before = suggKey(); LIBR = ev.detail; LIB_STATE = "ok"; LIB = Promise.resolve(LIBR); if (card && view === "post") { renderSugg(); noteChange(before, "the latest exercise library"); } });
 window.addEventListener("fsc:library-failed", ev => { if (LIB_STATE !== "ok") { LIB_STATE = "failed"; LIB_ERR = ev.detail; if (card && view === "post") renderSugg(); } });
 function drillOf(url) {
   const rec = LIBR && url ? LIBR.resolve(url) : null; if (!rec) return null;
@@ -160,7 +180,7 @@ function parseHash() {
 }
 function go(v, id) { const h = "#" + v + "/" + encodeURIComponent(id); if (location.hash !== h) location.hash = h; else route(); }
 function route() {
-  disarmClear();   // another card, age group or view, or back/forward: a pending Clear draft is cancelled
+  disarmClear(); suggNote = "";   // another card, age group or view, or back/forward: a pending Clear draft is cancelled
   const h = parseHash();
   view = h.view;
   card = CARDS.find(x => x.id === h.id) || CARDS.find(x => x.id === store.get("last")) || CARDS[0];
@@ -232,6 +252,7 @@ function tagsHTML(c) {
 }
 function render() {
   disarmClear();   // the buttons are rebuilt, so no confirmation stays pending behind a "Clear draft" label
+  paintBackup();
   const post = view === "post";
   renderMatch(); renderLegacy(); saveState(STORAGE_OK);
   document.body.classList.toggle("mo-is-post", post);
@@ -326,7 +347,7 @@ function renderSugg() {
       : written ? "None of the drills for this behaviour is published in the library right now."
       : "There is no suggested activity for this behaviour yet.";
     const retry = LIB_STATE === "failed" && written ? ` <button type="button" class="libbtn" data-libsync>Try again</button>` : "";
-    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">${esc(why)}${retry} Write your own priority in the box.</p>${neHTML(f)}`;
+    box.innerHTML = backupLine("opts", "Training suggestions") + suggNote + `<p class="mokick">Suggested training activity · for Watch ${f + 1}</p><p class="mohint">${esc(why)}${retry} Write your own priority in the box.</p>${neHTML(f)}`;
     $("moUse").hidden = true;
     if (LIB_STATE === "loading") loadLib().then(() => { if (draft.focus === f) renderSugg(); });
     return;
@@ -336,7 +357,7 @@ function renderSugg() {
     const now = currentOpt(f);
     if (draft.focus !== f || !now || now.o !== o) return;   // the coach moved on meanwhile
     const dr = drillOf(o.url);
-    box.innerHTML = `<p class="mokick">Suggested training activity · for Watch ${f + 1}${n > 1 ? ` · option ${k + 1} of ${n}` : ""}${o.level ? ` · ${esc(o.level)}` : ""}</p>
+    box.innerHTML = backupLine("opts", "Training suggestions") + suggNote + `<p class="mokick">Suggested training activity · for Watch ${f + 1}${n > 1 ? ` · option ${k + 1} of ${n}` : ""}${o.level ? ` · ${esc(o.level)}` : ""}</p>
     ${why ? `<p class="mowhy">${esc(why)}</p>` : ""}${neHTML(f)}
     <h4>${esc(optName(o))}</h4>
     ${dr ? drillHTML(dr, optName(o)) : ""}
@@ -363,13 +384,13 @@ $("moWatches").addEventListener("input", e => {
 $("moWatches").addEventListener("click", e => {
   const b = e.target.closest("[data-rate]"); if (!b) return;
   const i = +b.dataset.rate, v = b.dataset.val;
-  draft.ratings[i] = draft.ratings[i] === v ? null : v; draft.alt[i] = 0; save();
+  draft.ratings[i] = draft.ratings[i] === v ? null : v; draft.alt[i] = 0; suggNote = ""; save();
   b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.val === draft.ratings[i]));
   if (draft.focus === i) renderSugg();
 });
 $("moFocus").addEventListener("click", e => {
   const b = e.target.closest("[data-focus]"); if (!b) return;
-  draft.focus = +b.dataset.focus; save();   // the priority the coach wrote is kept as it is
+  draft.focus = +b.dataset.focus; suggNote = ""; save();   // the priority the coach wrote is kept as it is
   $("moFocus").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.focus === draft.focus));
   renderSugg();
 });
@@ -390,7 +411,7 @@ function addToNextSession() {
 $("moSugg").addEventListener("click", e => {
   if (e.target.closest("#moAddNext")) return addToNextSession();
   if (!e.target.closest("#moAlt") || (draft.focus !== 0 && draft.focus !== 1)) return;
-  draft.alt[draft.focus] = (draft.alt[draft.focus] || 0) + 1; save();
+  draft.alt[draft.focus] = (draft.alt[draft.focus] || 0) + 1; suggNote = ""; save();
   renderSugg();
   const h = $("moSugg").querySelector("h4"); if (h) h.scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
@@ -523,6 +544,41 @@ function printNow() {
   setTimeout(go, 2500);
 }
 window.addEventListener("beforeprint", () => { if (card) $("moPrint").innerHTML = printHTML(); });
+
+/* ---------- Retry a saved copy ---------- */
+// The suggestion on screen (name and level), to tell the coach when reading the sheet again changes it.
+const suggKey = () => { if (!card || view !== "post" || (draft.focus !== 0 && draft.focus !== 1)) return null;
+  const c = currentOpt(draft.focus); return c ? { name: optName(c.o), level: c.o.level || "" } : null; };
+// A block already added to the next session (Build my session) is never changed from here.
+const pinFor = f => { try { const p = JSON.parse(localStorage.getItem("fsc-s-pin")); return p && p.card === card.id && p.watch === String(f + 1) ? p : null; } catch (e) { return null; } };
+function noteChange(before, what) {
+  const after = suggKey();
+  if (!before || !after || (before.name === after.name && before.level === after.level)) return;
+  const pin = pinFor(draft.focus);
+  suggNote = `<p class="mowhy mochange">The suggestion changed with ${what}: now ${esc(after.name)}${after.level ? " (" + esc(after.level) + ")" : ""}, before ${esc(before.name)}${before.level ? " (" + esc(before.level) + ")" : ""}.${pin ? ` The block already in your next session (${esc(pin.name)}) stays as it is until you change it there.` : ""}</p>`;
+  renderSugg();
+}
+// Reads again only the tabs that came from the saved copy. Notes, ratings, focus and priority stay as they are.
+function retrySources() {
+  if (retrying) return;
+  const jobs = [], before = suggKey(), hadCards = SRC.cards.from === "saved", hadOpts = SRC.opts.from === "saved";
+  if (SRC.cards.from === "saved") jobs.push(load(true).then(c => { if (SRC.cards.from === "sheet") CARDS = c; }));
+  if (SRC.opts.from === "saved") jobs.push(loadOpts(true).then(o => { if (SRC.opts.from === "sheet") OPTS = o; }));
+  if (!jobs.length) return;
+  retrying = true; paintBackup(); if (view === "post") renderSugg();
+  Promise.all(jobs).then(() => {
+    retrying = false;
+    if (hadCards && SRC.cards.from === "sheet" && card) {
+      card = CARDS.find(x => x.id === card.id) || card;   // the same card from the sheet; the draft in memory is kept
+      syncPickers(card); render();
+    } else { paintBackup(); if (view === "post") renderSugg(); }
+    const back = [hadCards && SRC.cards.from === "sheet" && "observation cards", hadOpts && SRC.opts.from === "sheet" && "training suggestions"].filter(Boolean);
+    const still = [SRC.cards.from === "saved" && "observation cards", SRC.opts.from === "saved" && "training suggestions"].filter(Boolean);
+    status((back.length ? `Read from the club sheet: ${back.join(" and ")}. ` : "") + (still.length ? `The club sheet still can't be read: the saved copy is still used for ${still.join(" and ")}.` : ""));
+    noteChange(before, "the club sheet");
+  });
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-srcretry]")) retrySources(); });
 
 /* ---------- Start ---------- */
 $("crumbs").innerHTML = `<span>Match Observation</span>`;

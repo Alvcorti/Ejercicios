@@ -68,3 +68,12 @@ Columns: `id, age_group, format, phase, principle, when_to_watch, watch_1, watch
 Tab **Match Observation Drills**: `card_id, watch, level, drill_url, rule, ask` — one row per drill option.
 - `level` is `Simpler` or `Game-like`. Inconsistent / Not enough opportunities show a Simpler drill first; Consistent shows a Game-like drill first. "Show another drill" goes through the rest.
 - Add as many rows as you like for a card and watch. If a card has no rows here, the `training_idea`/`drill_url` columns of the Match Observation tab are used.
+
+### Saved copy (`match-observation-data.js`)
+If the **Match Observation** or **Match Observation Drills** tab can't be read, the page uses the copy bundled with the site and says so next to what it affects: "Observation cards are using a saved copy from Dec 20, 2026 (the club sheet couldn't be read: …). Retry" above the card, and "Training suggestions are using a saved copy …" next to the suggestions (the date comes from the copy; if unknown it is left out). The exercise library reports its own state in its line ("Exercise library checked at …"). **Retry** reads the sheet again without touching the coach's notes, ratings, focus or priority; if the suggestion changes, the page says from what to what, and a block already added to the next session stays as it is until the coach changes it in Build my session.
+
+Keep the copy in step after approving changes in those tabs:
+1. Export each tab as CSV (File › Download › Comma-separated values): Match Observation Drills, Match Observation and Ejercicios.
+2. `python3 tools/update_match_obs_backup.py --drills drills.csv --cards cards.csv --library ejercicios.csv --date YYYY-MM-DD` prints, option by option (card + watch + drill, not row numbers): added, removed, level, rule and question changes, behaviours whose options changed order, options pointing to hidden or missing exercises (kept in the copy, never offered while hidden) and drills whose age doesn't match the card. Nothing is written.
+3. If the report is what was approved, run it again with `--write`, raise the `?v=` number of `match-observation-data.js` in `match-observation.html` and `content-check.html`, and publish.
+
