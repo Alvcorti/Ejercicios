@@ -1437,7 +1437,7 @@ window.METHODOLOGY = {
     {
      "w": "3",
      "tech": "Footwork and ball familiarization · Attacking",
-     "tac": "Defending from the front Playing out of the back",
+     "tac": "Defending from the front, Playing out of the back",
      "phys": "Speed, Agility, Coordination, Balance",
      "psy": "Belonging, Safety, Sportsmanship"
     },
