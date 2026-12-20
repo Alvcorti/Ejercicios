@@ -6,14 +6,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt
 const fold = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 if (C.club) { $("clubName").textContent = C.club; $("footClub").textContent = C.club; }
 const AGES = window.FSCSheet.AGES;
-const yes = v => !/^(no|false|0)$/i.test(fold(v || "yes"));
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("fsc-s-" + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem("fsc-s-" + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem("fsc-s-" + k); } catch (e) {} },
 };
-// Reads a column by the start of its header, in Spanish or English.
-const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return r[k]; } return ""; };
 
 /* ---------- Exercise library ---------- */
 const ageRange = window.FSCSheet.ageRange;
@@ -67,23 +64,18 @@ function clubToday() {
   const [y, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: CLUB_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now).split("-").map(Number);
   return dayNum(y, m, d);
 }
-const parseDay = s => { s = String(s || "").trim(); let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return dayNum(+m[1], +m[2], +m[3]);
-  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? dayNum(+m[3], +m[1], +m[2]) : null; };
 const fmtDay = (n, withYear = true) => new Date(n * DAY).toLocaleDateString("en-US", Object.assign({ month: "short", day: "numeric", timeZone: "UTC" }, withYear ? { year: "numeric" } : {}));
 // "Dec 14–20, 2026", or "Nov 30–Dec 6, 2026" across two months.
 const weekRange = mon => { const a = new Date(mon * DAY), z = new Date((mon + 6) * DAY);
   return a.getUTCMonth() === z.getUTCMonth() ? `${fmtDay(mon, false)}–${z.getUTCDate()}, ${z.getUTCFullYear()}` : `${fmtDay(mon, false)}–${fmtDay(mon + 6)}`; };
-// Status column (optional): only published sessions reach coaches. Older rows without it count as published.
-const statusOf = v => { v = fold(v); return /draft|borrador/.test(v) ? "draft" : /example|ejemplo/.test(v) ? "example" : "published"; };
+const parseKey = k => window.FSCSheet.parseDay(k);
+// Only rows coaches may see (sheet.js sessionRow): Visible, not a draft or example in the optional Estado column (older
+// rows without it count as published), not a template ("EXAMPLE ·" / "EJEMPLO ·" title), with a date and exercises.
+// Anything else never reaches the week, the picker, a direct link or the PDF.
 let SESS = [], SESS_ERR = null;
 const loadSess = () => window.FSCSheet.rows("Sesiones", { need: ["edad|age", "fecha|date|start", "ejercicio 1|exercise 1"] }).then(rows => {
   SESS_ERR = null;
-  SESS = rows.map(r => { const day = parseDay(pick(r, "fecha", "date", "start"));
-    return { age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), day, mon: day == null ? null : mondayOf(day),
-      title: pick(r, "titulo", "title"), obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
-      ex: [1, 2, 3, 4, 5].map(i => pick(r, "ejercicio " + i, "exercise " + i)).filter(Boolean),
-      visible: yes(pick(r, "visible")), status: statusOf(pick(r, "estado", "status")) }; })
-    .filter(s => s.visible && s.status === "published" && s.day != null && s.ex.length);
+  SESS = rows.map(window.FSCSheet.sessionRow).filter(s => s.state === "shown").map(s => Object.assign(s, { mon: mondayOf(s.day) }));
 }).catch(err => { SESS = []; SESS_ERR = err || window.FSCSheet.fail("network"); });
 // Published sessions for an age up to the current club week, newest first (future weeks stay hidden).
 function weeksFor(age) {
@@ -95,11 +87,13 @@ function weekPlan(ai, key) {
   const age = AGES[ai][0], list = weeksFor(age), thisMon = mondayOf(clubToday());
   const current = list.find(s => s.mon === thisMon) || null;
   if (!list.length) return { age, list, s: null, current, thisMon };
-  const s = list.find(x => ymd(x.day) === key) || current || list[0];
+  const linked = key ? list.find(x => ymd(x.day) === key) : null, s = linked || current || list[0];
+  // A link to a session that isn't shown (hidden, a draft, an example or template, a future week): only its week is named.
+  const linkGone = key && !linked && parseKey(key) != null ? `The session in this link (week of ${weekRange(mondayOf(parseKey(key)))}) isn't available.` : "";
   const ex = s.ex.map(n => byName(n) || { name: n, missing: true }), found = ex.filter(e => !e.missing), missing = ex.filter(e => e.missing);
   const isCurrent = s.mon === thisMon, label = isCurrent ? `This week · ${weekRange(s.mon)}` : `Week of ${weekRange(s.mon)}`;
   const warn = missing.length ? `Incomplete plan: ${missing.length} of ${ex.length} exercises aren't available in the library right now (${missing.map(e => e.name).join(", ")}).` : "";
-  return { age, list, s, ex, found, missing, current, isCurrent, thisMon, label, warn,
+  return { age, list, s, ex, found, missing, current, isCurrent, thisMon, label, warn, linkGone,
     print: { kicker: `${age} · ${s.week ? "Week " + s.week + " · " : ""}${weekRange(s.mon)}${missing.length ? " · INCOMPLETE" : ""}`, title: s.title || "Session",
       notes: [warn, s.notes].filter(Boolean).join("\n\n"), ex: found,
       meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}${missing.length ? ` of ${ex.length}` : ""}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
@@ -115,8 +109,9 @@ function renderWeek(ai, key) {
   const s = W.s, ex = W.ex;
   $("weekPick").value = ymd(s.day);
   // The latest published session is not passed off as this week's.
-  const head = W.isCurrent ? "" : W.current ? `<p class="note">You are looking at an earlier week. <a href="#week-${ai}">Go to this week's session →</a></p>`
-    : `<p class="note warn"><b>There is no session for this week (${weekRange(W.thisMon)}) yet.</b> Below is the latest published session, from the week of ${weekRange(s.mon)}.</p>`;
+  const head = (W.linkGone ? `<p class="note">${esc(W.linkGone)} Showing ${W.isCurrent ? "this week's session" : "the latest published session"} instead.</p>` : "")
+    + (W.isCurrent ? "" : W.current ? `<p class="note">You are looking at an earlier week. <a href="#week-${ai}">Go to this week's session →</a></p>`
+    : `<p class="note warn"><b>There is no session for this week (${weekRange(W.thisMon)}) yet.</b> Below is the latest published session, from the week of ${weekRange(s.mon)}.</p>`);
   $("weekBody").innerHTML = head + `<div class="shead">
       <span class="modnum">${esc(age)} · ${esc(W.isCurrent ? "This week" : W.current ? "Earlier week" : "Latest published")}${s.week ? " · Week " + esc(s.week) : ""} · ${weekRange(s.mon)}</span>
       <h3 class="stitle">${esc(s.title || "Session")}</h3>

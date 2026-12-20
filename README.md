@@ -34,6 +34,23 @@ La hoja tiene que estar compartida como **"Cualquier persona con el enlace → L
 - `.github/workflows/thumbs.yml`: ejecuta `tools/make_thumbs.py` cuando se sube o cambia un diagrama en `main`, guarda las copias y vuelve a publicar la web. También se puede lanzar a mano en *Actions → Diagram thumbnails → Run workflow*.
 - `content-check.html` (no está en el menú): incidencias de contenido, entre ellas los diagramas publicados que aún no tienen copias pequeñas.
 
+## Sesión de la semana (pestaña *Sesiones*)
+
+Una fila por sesión: `Edad`, `Semana`, `Fecha inicio` (cualquier día de la semana; la web la muestra de lunes a domingo, hora de Chicago), `Título`, `Objetivo`, `Ejercicio 1` a `Ejercicio 5` (nombre, imagen o ID de un ejercicio publicado), `Notas` (salen en pantalla y en el PDF), `Visible` y, opcional, `Estado`.
+
+Los entrenadores solo ven una fila si cumple todo esto (portada, semana, selector de semanas, enlace directo e impresión siguen la misma regla, `sessionRow` en `sheet.js`):
+
+- `Visible` no es `No`.
+- `Estado` está vacío o dice *Publicado*. `Draft` / `Borrador` y `Example` / `Ejemplo` la ocultan. Las filas antiguas sin esta columna cuentan como publicadas.
+- El título no empieza por el prefijo reservado de plantilla `EXAMPLE ·` o `EJEMPLO ·`. Las mismas palabras en otra parte del título no cambian nada («Ejemplo de presión alta» se publica).
+- Tiene fecha y al menos un ejercicio. Una semana futura aparece a partir de su lunes.
+
+**Para guardar una plantilla o una sesión modelo** en la hoja, añade la columna `Estado` y escribe `Example` (o `Draft` mientras la preparas). Empezar el título por `EXAMPLE ·` también la mantiene oculta. No uses ese prefijo en sesiones reales.
+
+**Antes de publicar**, abre `content-check.html`: la sección *Weekly sessions: what coaches see* dice, fila a fila, si los entrenadores la ven y por qué; *Weekly sessions with a hidden or missing exercise* lista los ejercicios que faltan (corrígelos antes de publicar; si una sesión ya publicada pierde un ejercicio, la web avisa de que el plan está incompleto, también en el PDF). Un `Estado` que la web no reconoce cuenta como publicado y sale como incidencia.
+
+**Privacidad:** la hoja es pública para lectura y la web lee su CSV, así que cualquier fila, también las ocultas y los borradores, se puede leer. No escribas comentarios privados (jugadores, familias, personal) en ninguna columna, tampoco en `Notas`.
+
 ## Match Observation
 
 Page: `match-observation.html` (`#pre/<card id>` and `#post/<card id>`).

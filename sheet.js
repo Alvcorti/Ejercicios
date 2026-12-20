@@ -134,6 +134,30 @@
   window.FSCSheet.isVideo = isVideo;
   window.FSCSheet.AGES = AGES; window.FSCSheet.ageRange = ageRange; window.FSCSheet.playerRange = playerRange;
   window.FSCSheet.fold = fold; window.FSCSheet.slug = slug; window.FSCSheet.refKey = refKey;
+
+  // Weekly sessions ("Sesiones" tab): one row read the same way by Sessions and the content check.
+  // Coaches only see a row when it is Visible, its optional Estado / Status column doesn't mark it as a draft or an
+  // example (older sheets have no such column: an empty value means published), its title doesn't start with the
+  // reserved template prefix "EXAMPLE ·" / "EJEMPLO ·", and it has a start date and at least one exercise.
+  // The words example / ejemplo anywhere else in a title change nothing.
+  const DAY = 864e5, dayNum = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / DAY);
+  // "2026-12-14" or "12/14/2026" -> a calendar day number (no time of day), or null.
+  const parseDay = v => { v = String(v || "").trim(); let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) return dayNum(+m[1], +m[2], +m[3]);
+    m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? dayNum(+m[3], +m[1], +m[2]) : null; };
+  const sessionStatus = v => { v = fold(v); return /draft|borrador/.test(v) ? "draft" : /example|ejemplo/.test(v) ? "example" : "published"; };
+  const isTemplateTitle = t => /^(example|ejemplo)\s*([\u00b7\u2022:|\-\u2013\u2014]|$)/.test(fold(t));
+  // { age, week, day, title, obj, notes, ex, visible, estado, status, template, state }; state is "shown" or why not:
+  // "hidden" (Visible = No), "draft" or "example" (Estado), "template" (title prefix), "no-date", "no-exercises".
+  const sessionRow = r => {
+    const estado = pick(r, "estado", "status"), title = pick(r, "titulo", "title");
+    const s = { age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), day: parseDay(pick(r, "fecha", "date", "start")), title,
+      obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
+      ex: [1, 2, 3, 4, 5].map(i => pick(r, "ejercicio " + i, "exercise " + i)).filter(Boolean),
+      visible: visibleCell(pick(r, "visible")), estado, status: sessionStatus(estado), template: isTemplateTitle(title) };
+    s.state = !s.visible ? "hidden" : s.status !== "published" ? s.status : s.template ? "template" : s.day == null ? "no-date" : !s.ex.length ? "no-exercises" : "shown";
+    return s;
+  };
+  Object.assign(window.FSCSheet, { DAY, dayNum, parseDay, sessionRow, isTemplateTitle });
   // The library is read once and kept on this device for KEEP_MIN minutes, so going from page to page doesn't download
   // it again. Pages show when it was checked and until when it is kept, with a Refresh button.
   // If the sheet can't be read, the last copy is used and marked as out of date, never shown as current.
