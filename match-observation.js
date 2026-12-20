@@ -280,7 +280,8 @@ function whyFor(rating, o, list) {
   const lv = String(o.level || "").toLowerCase(), has = list.some(x => String(x.level || "").toLowerCase() === want);
   if (rating === "Not enough opportunities") return "The situation didn't happen often enough to judge it, so watch it again in the next game. " +
     (lv === "simpler" ? "If you want to train it now, this simpler drill makes it happen many times." : "If you want to train it now, this drill works on it.");
-  if (lv === want) return rating === "Inconsistent" ? "You rated this Inconsistent, so this is a simpler drill: fewer players and more repetitions to build the habit."
+  // Inconsistent: say what to do with the drill, not that it has fewer players (a Simpler drill can need as many or more).
+  if (lv === want) return rating === "Inconsistent" ? "You rated this Inconsistent. Focus on one cue from the match. Repeat the situation, then check whether the players recognise the cue without a reminder."
     : "You rated this Consistent, so this is a game-like drill to test it under more pressure.";
   if (!has) return rating === "Inconsistent" ? "You rated this Inconsistent, but the library has no simpler drill for this behaviour yet. This one is game-like: make it easier (more space, fewer opponents) if your players need it."
     : "You rated this Consistent, but the library has no game-like drill for this behaviour yet. This one is simpler: add pressure (less space, fewer touches) to make it harder.";

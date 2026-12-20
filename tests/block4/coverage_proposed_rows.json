@@ -1,0 +1,1659 @@
+[
+ {
+  "card": "u11-12-9v9-attacking-build-play",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 1,
+  "behaviour": "When the 2, 3 or 4 has the ball under pressure, does a teammate (the goalkeeper, the 4 or a 6/8) offer a passing line behind or beside the ball?",
+  "written": 4,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3v1 Possession Transfers",
+   "min": 12,
+   "rule": "The blue team must always have a 3v1 around the ball: one teammate on each side of the player on the ball. A transfer to the next square after only 2 touches counts double."
+  },
+  "firstGame": {
+   "name": "Build-Up Using Designated Zones",
+   "min": 14
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-build-play",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 2,
+  "behaviour": "When the ball is in the middle of our first third, do the outside backs (2/3) open wide beyond the opponent's first line of pressure before the central pass is closed?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Overloads Directional Rondo",
+   "min": 11,
+   "rule": "The wide player in each outer grid must stay on the outside line until the ball arrives; a transfer that reaches him first time counts double."
+  },
+  "firstGame": {
+   "name": "3v2 Build Up",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-progress-play",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 1,
+  "behaviour": "When a 6/8 or a wide forward is free between the opponent's lines, does the player on the ball see him and play the line-breaking pass?",
+  "written": 6,
+  "visible": 5,
+  "simpler": 4,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Breaking Lines Position Game",
+   "min": 12,
+   "rule": "A pass that breaks the middle line and is received by a teammate facing forward counts as 2 points."
+  },
+  "firstGame": {
+   "name": "8v5 Building Up Centrally",
+   "min": 15
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-progress-play",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 2,
+  "behaviour": "When the forward pass is not on, does the team recycle the ball (back or across) and look for the free side, instead of forcing it?",
+  "written": 5,
+  "visible": 5,
+  "simpler": 2,
+  "gamelike": 3,
+  "firstSimpler": {
+   "name": "Possession 7v5 Switch to Progress",
+   "min": 12,
+   "rule": "If the central lane is closed, the team must switch through the back before trying again; a goal after a switch counts double."
+  },
+  "firstGame": {
+   "name": "Build Up 8v6",
+   "min": 15
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-create-opportunities",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 1,
+  "behaviour": "When a 6/8 has the ball in the final third, do teammates offer support beyond, between and beside the defenders' lines?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 2,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Positional Rondo",
+   "min": 12,
+   "rule": "The two central players must show between the defenders; a pass into them that is played forward first time counts as 2 points."
+  },
+  "firstGame": {
+   "name": "Position Game Attacking Mid Third",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-create-opportunities",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 2,
+  "behaviour": "When the ball reaches the final third, do we get two or three players attacking the box, with runs into the gaps between defenders?",
+  "written": 4,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "7v4 Finishing Rondo",
+   "min": 11,
+   "rule": "After the 5 passes, the team must get two players into the finishing area before shooting."
+  },
+  "firstGame": {
+   "name": "8v5 Attacking Situation",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-finish",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 1,
+  "behaviour": "When the ball goes wide for a cross, do our attackers time their runs to the near post and the far post, instead of waiting at the penalty spot?",
+  "written": 3,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3-Phase Attacking in the Final Third",
+   "min": 11,
+   "rule": "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u11-12-9v9-attacking-finish",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 2,
+  "behaviour": "When a chance appears in or near the box, do our players shoot quickly and follow up to compete for the rebound?",
+  "written": 5,
+  "visible": 4,
+  "simpler": 3,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Finishing Rondo",
+   "min": 6,
+   "rule": "Shoot as soon as there is a clear view of goal; a shot within 2 touches of receiving scores an extra point."
+  },
+  "firstGame": {
+   "name": "3v3 Finishing",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-regroup",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 1,
+  "behaviour": "After we lose the ball in our half, do the players near the ball sprint back goal-side, instead of chasing from behind or stopping?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 1,
+  "gamelike": 3,
+  "firstSimpler": {
+   "name": "Finish, Recover and Attack Again",
+   "min": 9,
+   "rule": "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-regroup",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 2,
+  "behaviour": "While we recover, does the team close the central space first, so the opponent can't play through the middle?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "Penetrating Pass Rondo",
+   "min": 10,
+   "rule": "The three defenders score a point every time they block a pass through the middle; a pass through the central gap counts double for the attackers."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 1,
+  "behaviour": "Once we are behind the ball, does the team set up in compact lines with short distances between the lines and between players?",
+  "written": 3,
+  "visible": 1,
+  "simpler": 0,
+  "gamelike": 1,
+  "firstSimpler": null,
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 2,
+  "behaviour": "When the opponent moves the ball, does the whole team shift together toward the ball side?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "6v6 Small Sided",
+   "min": 12,
+   "rule": "Focus on the team without the ball. A goal scored in the goal on the far side from where the attack started counts double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-counter-press",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 1,
+  "behaviour": "After we lose the ball, does the nearest player press the ball straight away, or does he stop, turn away or complain?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Transitional Rondo",
+   "min": 11,
+   "rule": "The player who loses the ball must press straight away. If the 4 win it back within 5 seconds, before the pass gets out to the big grid, they score in any mini-goal."
+  },
+  "firstGame": {
+   "name": "Rondo Transition to 8v4",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-defend-counter-press",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 2,
+  "behaviour": "While the nearest player presses, do the teammates around him step in to close the space and win the second ball?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "5 Team Rondo",
+   "min": 10,
+   "rule": "When the pair loses the ball, the closest player presses the ball and the partner blocks the nearest pass; winning it back within 5 seconds scores a point."
+  },
+  "firstGame": {
+   "name": "5v5 +2 Possession Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-press-the-opponent",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 1,
+  "behaviour": "When their goalkeeper or a centre back has the ball, does our 9 press with a curved run to show play to one side?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "2v2 Overloads",
+   "min": 8,
+   "rule": "The defending pair scores a point if they win the ball before it reaches the scoring zone. One presses the ball, the other covers."
+  },
+  "firstGame": {
+   "name": "Build Up 8v6",
+   "min": 15
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-press-the-opponent",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 2,
+  "behaviour": "When the opponent plays into their central midfield, do our 6/8 step up aggressively and stop the player from turning?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3v1 Possession Transfers",
+   "min": 12,
+   "rule": "The red player in each square must step up as soon as the ball enters his square; winning it before 3 passes scores double."
+  },
+  "firstGame": {
+   "name": "Build Up 8v6",
+   "min": 15
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-limit-space",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 1,
+  "behaviour": "When the opponent plays a backward pass, takes a heavy touch or passes to the touchline, does the nearest player jump to press at that moment?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Directional Rondo",
+   "min": 10,
+   "rule": "The two defenders may only press after a trigger (backward pass, heavy touch or a ball to the edge of the grid). Winning the ball within 5 seconds of the trigger scores 2."
+  },
+  "firstGame": {
+   "name": "Possession 8v5",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-limit-space",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 2,
+  "behaviour": "While we press, do we protect the central space and force the opponent to play sideways or backward?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Positional Rondo 5v2",
+   "min": 15,
+   "rule": "The two defenders score a point every time they force a pass backward or sideways; a pass through the middle of them gives the attackers 2 points."
+  },
+  "firstGame": {
+   "name": "8v5 Attacking Situation",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-concede-space-compact",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 1,
+  "behaviour": "When our press is broken, do the lines drop together and stay compact, instead of leaving players behind the ball?",
+  "written": 3,
+  "visible": 1,
+  "simpler": 0,
+  "gamelike": 1,
+  "firstSimpler": null,
+  "firstGame": {
+   "name": "High Press Small-Sided Game",
+   "min": 14
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-concede-space-compact",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 2,
+  "behaviour": "When the opponent moves the ball from side to side, does the team shift quickly together and keep showing play wide?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "6v6 Small Sided",
+   "min": 12,
+   "rule": "Focus on the team without the ball. A goal scored in the goal on the far side from where the attack started counts double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u11-12-9v9-defending-deny-opportunities",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 1,
+  "behaviour": "When an opponent attacks our box with the ball, does the nearest defender delay him and force him wide or backward, without diving in?",
+  "written": 5,
+  "visible": 4,
+  "simpler": 3,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "1v1 Two-Sided Game",
+   "min": 4,
+   "rule": "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in."
+  },
+  "firstGame": {
+   "name": "Individual Defense Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-defending-deny-opportunities",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 2,
+  "behaviour": "When the ball goes wide near our box, do our defenders stop the cross or shot and protect the box?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "1v1 Defending Against Crosses",
+   "min": 6,
+   "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 1,
+  "behaviour": "When we win the ball high up the field, does the player who wins it look forward first and pass or carry forward straight away?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Rondo Transition to 8v4",
+   "min": 13,
+   "rule": "When the 4 defenders win the ball they have 7 seconds to score in a mini-goal. A goal after a forward pass within those 7 seconds counts double."
+  },
+  "firstGame": {
+   "name": "5v5 +2 Possession Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 2,
+  "behaviour": "When we win it, do our nearest teammates run forward into space before the opponent can recover?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 2,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "4v3 Counterattack After a Misplaced Pass",
+   "min": 8,
+   "rule": "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double."
+  },
+  "firstGame": {
+   "name": "3v3 Finishing",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 1,
+  "behaviour": "When a player wins the ball under pressure, does he check the pressure first and keep the ball if the forward pass is not on?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Transfer and Score Rondo",
+   "min": 10,
+   "rule": "After winning the ball, the team may attack the far zone straight away only if the forward pass is free; otherwise it must keep the ball for 5 passes first."
+  },
+  "firstGame": {
+   "name": "Possession 8v5",
+   "min": 13
+  }
+ },
+ {
+  "card": "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U11-U12",
+  "format": "9v9",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 2,
+  "behaviour": "When the forward option is closed, do the nearest teammates offer a safe pass beside or behind the ball so we can keep it?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Directional Rondo 2",
+   "min": 10,
+   "rule": "When the defenders win the ball, their teammates must offer two passing options straight away; a transfer to their own grid within 5 seconds scores 2."
+  },
+  "firstGame": {
+   "name": "3 Team Possession 6v3",
+   "min": 9
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-build-play",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 1,
+  "behaviour": "When the goalkeeper has the ball, do the 2 and 3 spread out wide and does the 8 show in the middle to receive?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Rondo 4v2",
+   "min": 6,
+   "rule": "Players on the outside must stay far apart on the lines of the square; 5 passes in a row scores a point."
+  },
+  "firstGame": {
+   "name": "Game 7v7 Build Up",
+   "min": 14
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-build-play",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 2,
+  "behaviour": "When the 2 or 3 has the ball, does he look forward first and step forward with the ball when there is space?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "4v2 Build Up",
+   "min": 10,
+   "rule": "A defender who dribbles into the middle zone when it is free scores an extra point."
+  },
+  "firstGame": {
+   "name": "Game 7v7 Break the Line",
+   "min": 14
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-progress-play",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 1,
+  "behaviour": "When a teammate has the ball, do the closest players make a triangle around him so he always has two passes?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "4v4+4 Overloads",
+   "min": 12,
+   "rule": "The player on the ball must always have two teammates close by making a triangle; a pass to a neutral that comes straight back scores a point."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-progress-play",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 2,
+  "behaviour": "After passing the ball, does the player move to a new space instead of standing still?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Pass and Move Squares",
+   "min": 12,
+   "rule": "After every pass, the player must move to a new cone straight away."
+  },
+  "firstGame": {
+   "name": "3 Team Possession 6v3",
+   "min": 9
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-create-opportunities",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 1,
+  "behaviour": "When a wide player (7 or 11) gets the ball in space, does he attack his defender 1v1?",
+  "written": 5,
+  "visible": 5,
+  "simpler": 3,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "1v1 Competition",
+   "min": 4,
+   "rule": "Beating the defender with a change of speed or direction scores 2 points."
+  },
+  "firstGame": {
+   "name": "2v2 Overloads",
+   "min": 8
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-create-opportunities",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 2,
+  "behaviour": "When the ball is out wide, do the 9 and the 8 run toward the box to give an option?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "2v2 Overloads",
+   "min": 8,
+   "rule": "A goal only counts if a player ran into the scoring zone to receive the pass."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-finish",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 1,
+  "behaviour": "When a player has a chance to shoot, does he shoot with confidence instead of passing it away?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "2v2 Overloads",
+   "min": 8,
+   "rule": "Once inside the scoring zone, the player must shoot within 2 touches; every shot on target scores a point."
+  },
+  "firstGame": {
+   "name": "Game 7v7 Break the Line",
+   "min": 14
+  }
+ },
+ {
+  "card": "u9-10-7v7-attacking-finish",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 2,
+  "behaviour": "After a shot, do our players follow up for the rebound?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "4v2 Build Up",
+   "min": 10,
+   "rule": "After every shot, the closest teammate must run toward the goal; a goal from a rebound counts double."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-regroup",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 1,
+  "behaviour": "After we lose the ball, do the players get goal-side quickly, running back between the ball and our goal?",
+  "written": 3,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "Finish, Recover and Attack Again",
+   "min": 9,
+   "rule": "After the first shot, the shooter must sprint back between the ball and the goal before the next attacker reaches the box; a goal conceded while he is not goal-side counts double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-regroup",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 2,
+  "behaviour": "When our first press is beaten, do the other players recover quickly instead of stopping?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "3 Team 4v2 Rondo",
+   "min": 12,
+   "rule": "When a defender is beaten, he must sprint back into the grid straight away to help his partner."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 1,
+  "behaviour": "Once we are back, is everybody behind the ball and close together, protecting the middle?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "3 Team Possession 6v3",
+   "min": 9,
+   "rule": "The three defenders must stay close to each other (no more than 5 yards apart); winning the ball like that scores double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 2,
+  "behaviour": "When the ball moves to one side, does the whole team move across together?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "4v4+4 Overloads",
+   "min": 12,
+   "rule": "The defending team must move across together when the ball goes to a neutral; if one player stays behind, the attackers score double."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-counter-press",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 1,
+  "behaviour": "After we lose the ball, does the closest player press straight away?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Rondo 4v2",
+   "min": 6,
+   "rule": "The player who loses the ball becomes a defender and must press straight away; winning it back within 5 seconds scores a point."
+  },
+  "firstGame": {
+   "name": "3 Team 4v2 Rondo",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-defend-counter-press",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 2,
+  "behaviour": "While he presses, do the teammates around him move closer to help win the ball back?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "5 Team Rondo",
+   "min": 10,
+   "rule": "When the pair loses the ball, one presses the ball and the partner moves closer to block the nearest pass."
+  },
+  "firstGame": {
+   "name": "3 Team Possession 6v3",
+   "min": 9
+  }
+ },
+ {
+  "card": "u9-10-7v7-defending-press-the-opponent",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 1,
+  "behaviour": "When their goalkeeper or a defender has the ball, does our 9 press him and show him toward the sideline?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "2v2 Overloads",
+   "min": 8,
+   "rule": "The defending pair scores a point if they win the ball before the scoring zone; one presses and shows the ball to the side, the other covers."
+  },
+  "firstGame": {
+   "name": "Game 7v7 Build Up",
+   "min": 14
+  }
+ },
+ {
+  "card": "u9-10-7v7-defending-press-the-opponent",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 2,
+  "behaviour": "When the 9 presses, do the 7, 8 and 11 move up to close the passes near the ball?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "3 Team 4v2 Rondo",
+   "min": 12,
+   "rule": "The two defenders work together: one presses, the other closes the closest pass; a win before 4 passes scores 2."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u9-10-7v7-defending-limit-space",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 1,
+  "behaviour": "When the opponent has the ball, does the closest player press him while the others stay close behind?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Rondo 4v2",
+   "min": 6,
+   "rule": "One defender presses the ball and the other covers behind him; a win scores a point."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-defending-limit-space",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 2,
+  "behaviour": "Do we protect the middle and make the opponent play toward the sideline?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "4v4+4 Overloads",
+   "min": 12,
+   "rule": "The defenders score a point every time they force the ball to a neutral on the side instead of through the middle."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u9-10-7v7-defending-concede-space-compact",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 1,
+  "behaviour": "When our first press is beaten, do we drop back together and stay close to each other?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "Individual Defense Game",
+   "min": 12,
+   "rule": "A defender who drops back and stays between his opponent and the goal wins a point."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u9-10-7v7-defending-concede-space-compact",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 2,
+  "behaviour": "Do we keep showing the opponent toward the sideline, away from the middle?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 0,
+  "gamelike": 1,
+  "firstSimpler": null,
+  "firstGame": {
+   "name": "Individual Defense Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-defending-deny-opportunities",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 1,
+  "behaviour": "When an opponent dribbles toward our goal, does the closest defender stay on his feet and slow him down?",
+  "written": 3,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "1v1 Two-Sided Game",
+   "min": 4,
+   "rule": "The defender wins a point if the attacker doesn't score and he stayed on his feet; he must slow down before the challenge instead of diving in."
+  },
+  "firstGame": {
+   "name": "Individual Defense Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-defending-deny-opportunities",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 2,
+  "behaviour": "Do our players block shots and clear the ball away from danger when needed?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "1v1 Defending Against Crosses",
+   "min": 6,
+   "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger."
+  },
+  "firstGame": {
+   "name": "2v2 Overloads",
+   "min": 8
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 1,
+  "behaviour": "When we win the ball, does the player look forward first and pass or dribble toward goal?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3 Team 4v2 Rondo",
+   "min": 12,
+   "rule": "When the defenders win the ball, a forward pass to their team in the other grid within 5 seconds scores 2."
+  },
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 2,
+  "behaviour": "When we win it, do the teammates spread out and run forward into space?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3 Team Possession 6v3",
+   "min": 9,
+   "rule": "When the defenders win the ball, their teammates must spread out straight away; 3 passes after winning it score a point."
+  },
+  "firstGame": {
+   "name": "Game 7v7 Break the Line",
+   "min": 14
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 1,
+  "behaviour": "When we win the ball under pressure and can't go forward, do we keep it with a safe pass?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Rondo 4v2",
+   "min": 6,
+   "rule": "After a defender wins the ball and swaps into the outside, his first pass must be a safe one; losing it straight away gives the defenders a point."
+  },
+  "firstGame": {
+   "name": "3 Team Possession 6v3",
+   "min": 9
+  }
+ },
+ {
+  "card": "u9-10-7v7-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U9-U10",
+  "format": "7v7",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 2,
+  "behaviour": "When we win it, do the teammates spread out and find space to receive?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Conditional Rondo",
+   "min": 5,
+   "rule": "When the ball is won, the teammates must move to an open space straight away to receive."
+  },
+  "firstGame": {
+   "name": "4v4+4 Overloads",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-build-play",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 1,
+  "behaviour": "When a centre back (4 or 5) is pressed, does the 6 or the other centre back offer a pass behind or beside the ball?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 2,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "7v4 Rondo",
+   "min": 11,
+   "rule": "The centre back on the ball must always have two passing options; a pass into the 6 that is played forward first time scores 2."
+  },
+  "firstGame": {
+   "name": "Build Up 8v6",
+   "min": 15
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-build-play",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Build play",
+  "watch": 2,
+  "behaviour": "Do the full backs (2 and 3) give width beyond the first line of pressure, so the centre backs can play around the press?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 1,
+  "gamelike": 3,
+  "firstSimpler": {
+   "name": "3 Team Possession Breaking the Line",
+   "min": 18,
+   "rule": "The wide players must stay on the outside line; a pass into the intermediate zone after the ball went wide scores 2."
+  },
+  "firstGame": {
+   "name": "3v2 Build Up",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-progress-play",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 1,
+  "behaviour": "Do we find the 9 as a target, with the 10 or the 8 close enough to play underneath?",
+  "written": 3,
+  "visible": 2,
+  "simpler": 2,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "4v4 +3 Positional Possession",
+   "min": 11,
+   "rule": "A pass into the middle neutral that is set back to a teammate facing forward scores 2."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u13-19-11v11-attacking-progress-play",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Progress play",
+  "watch": 2,
+  "behaviour": "When the forward pass isn't on, does the 6 recycle the ball and change the side of play instead of forcing it?",
+  "written": 4,
+  "visible": 4,
+  "simpler": 2,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Switching Play Fitness Rondos",
+   "min": 14,
+   "rule": "After 5 passes, the team must switch to the other grid; a switch within 2 touches of receiving scores double."
+  },
+  "firstGame": {
+   "name": "Possession 7v5 Switch to Progress",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-create-opportunities",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 1,
+  "behaviour": "When the ball goes to the 7 or 11, does he take on his defender 1v1 or combine with the full back or the 10?",
+  "written": 5,
+  "visible": 4,
+  "simpler": 3,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "1v1 +4",
+   "min": 6,
+   "rule": "Beating the defender and reaching the far line scores 2; a one-two with a bounce player to get past him scores 1."
+  },
+  "firstGame": {
+   "name": "4v4 Progressing Forward",
+   "min": 8
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-create-opportunities",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Create opportunities",
+  "watch": 2,
+  "behaviour": "When the 10 or the 8 has the ball facing forward, do we get runners beyond the last line?",
+  "written": 6,
+  "visible": 6,
+  "simpler": 3,
+  "gamelike": 3,
+  "firstSimpler": {
+   "name": "Progressive Rondo",
+   "min": 15,
+   "rule": "A pass to a player who arrived into the far zone with a run (not standing there) scores double."
+  },
+  "firstGame": {
+   "name": "Position Game Attacking Mid Third",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-finish",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 1,
+  "behaviour": "On crosses, do we have players attacking the near post, the far post and the edge of the box?",
+  "written": 3,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3-Phase Attacking in the Final Third",
+   "min": 11,
+   "rule": "In the wide phases, one central attacker attacks the near post and the other the far post; a first-time finish from the cross counts double."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u13-19-11v11-attacking-finish",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Attacking",
+  "principle": "Finish",
+  "watch": 2,
+  "behaviour": "Do we finish from inside and around the box when the chance appears, and follow up for the rebound?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "4v4 +3 Finishing",
+   "min": 11,
+   "rule": "Shoot as soon as there is a view of goal; a goal from outside the box or from a rebound counts double."
+  },
+  "firstGame": {
+   "name": "3v3 Finishing",
+   "min": 13
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-regroup",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 1,
+  "behaviour": "If our first press is beaten, do the nearest players recover quickly behind the ball?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "1v1 Finishing After a Change of Direction",
+   "min": 5,
+   "rule": "After shooting, the first runner must get goal-side of the second runner before he reaches the box; a goal conceded while he is not goal-side counts double."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-regroup",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Regroup",
+  "watch": 2,
+  "behaviour": "While the team recovers, does the 6 screen the middle so the opponent can't play through the centre?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "Penetrating Pass Rondo",
+   "min": 10,
+   "rule": "The defender in the middle must block the central pass; a pass through the central gap counts double for the attackers."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 1,
+  "behaviour": "Once we are back, is the team compact, protecting the central space both vertically and laterally?",
+  "written": 3,
+  "visible": 1,
+  "simpler": 0,
+  "gamelike": 1,
+  "firstSimpler": null,
+  "firstGame": {
+   "name": "6v6 Small Sided",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-reorganize-behind-the-ball",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Reorganize behind the ball",
+  "watch": 2,
+  "behaviour": "Do the back four and the 6 and 8 shift together toward the ball side and keep short distances?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "6v6 Small Sided",
+   "min": 12,
+   "rule": "Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-counter-press",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 1,
+  "behaviour": "After we lose the ball, does the nearest player press the ball straight away?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Transitional Rondo",
+   "min": 11,
+   "rule": "The player who loses the ball must press straight away; if the 4 win it back within 5 seconds, before the pass gets out, they score in any mini-goal."
+  },
+  "firstGame": {
+   "name": "Rondo Transition to 8v4",
+   "min": 13
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-defend-counter-press",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Defend",
+  "principle": "Counter-press",
+  "watch": 2,
+  "behaviour": "Do the teammates around the presser cover and balance to close the next pass and win the second ball?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "5 Team Rondo",
+   "min": 10,
+   "rule": "When the pair loses the ball, one presses and the partner blocks the nearest pass; winning it back within 5 seconds scores a point."
+  },
+  "firstGame": {
+   "name": "5v5 +2 Possession Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-press-the-opponent",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 1,
+  "behaviour": "When their centre back has the ball, does our 9 press with a curved run that takes away the switch and shows play to one side?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "2v2 Overloads",
+   "min": 8,
+   "rule": "One defender presses with a curved run to block the pass to the far bounce player, the other covers; a win before the scoring zone scores a point."
+  },
+  "firstGame": {
+   "name": "Build Up 8v6",
+   "min": 15
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-press-the-opponent",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Press the opponent",
+  "watch": 2,
+  "behaviour": "When they play into midfield, are our 6 and 8 aggressive, and does the strong-side full back stay tight to their wide player?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "3v1 Possession Transfers",
+   "min": 12,
+   "rule": "The red player in each square must step up as soon as the ball enters his square; winning it before 3 passes scores double."
+  },
+  "firstGame": {
+   "name": "3 Team Possession Breaking the Line",
+   "min": 18
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-limit-space",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 1,
+  "behaviour": "Do we press together on a clear trigger: a backward pass, a heavy touch or a pass to the full back?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Directional Rondo",
+   "min": 10,
+   "rule": "The two defenders may only press after a trigger; winning the ball within 5 seconds of the trigger scores 2."
+  },
+  "firstGame": {
+   "name": "Possession 8v5",
+   "min": 13
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-limit-space",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Limit space",
+  "watch": 2,
+  "behaviour": "Do we show play wide and lock the ball near the touchline?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "Positional Rondo 5v2",
+   "min": 15,
+   "rule": "The two defenders score a point every time they force a pass backward or sideways; a pass through the middle gives the attackers 2 points."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u13-19-11v11-defending-concede-space-compact",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 1,
+  "behaviour": "When the press is broken, does the back four drop together and control the depth, instead of one player stepping out alone?",
+  "written": 3,
+  "visible": 1,
+  "simpler": 0,
+  "gamelike": 1,
+  "firstSimpler": null,
+  "firstGame": {
+   "name": "High Press Small-Sided Game",
+   "min": 14
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-concede-space-compact",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Concede space / compact",
+  "watch": 2,
+  "behaviour": "Does the team stay compact, shift quickly and force play sideways or backward?",
+  "written": 2,
+  "visible": 1,
+  "simpler": 1,
+  "gamelike": 0,
+  "firstSimpler": {
+   "name": "6v6 Small Sided",
+   "min": 12,
+   "rule": "Focus on the team without the ball: a goal in the goal on the far side from where the attack started counts double."
+  },
+  "firstGame": null
+ },
+ {
+  "card": "u13-19-11v11-defending-deny-opportunities",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 1,
+  "behaviour": "Do we close down quickly so there are no uncontested shots from the top of the box?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Individual Defense Game",
+   "min": 12,
+   "rule": "A defender who closes his opponent down before he can shoot, without diving in, wins a point for his team."
+  },
+  "firstGame": {
+   "name": "3v3 Finishing",
+   "min": 13
+  }
+ },
+ {
+  "card": "u13-19-11v11-defending-deny-opportunities",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Defending",
+  "principle": "Deny opportunities",
+  "watch": 2,
+  "behaviour": "Do we defend crosses aggressively and clear the danger?",
+  "written": 3,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "1v1 Defending Against Crosses",
+   "min": 6,
+   "rule": "The fullback scores a point for every cross he blocks or forces back; a cross into a mini goal counts double for the winger."
+  },
+  "firstGame": {
+   "name": "2v2 Lateral Cross and Counter",
+   "min": 10
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 1,
+  "behaviour": "When we win the ball high, does the first pass or carry go forward straight away?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "Rondo Transition to 8v4",
+   "min": 13,
+   "rule": "When the 4 defenders win the ball they have 7 seconds to score in a mini-goal; a goal after a forward pass within those 7 seconds counts double."
+  },
+  "firstGame": {
+   "name": "5v5 +2 Possession Game",
+   "min": 12
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Attack",
+  "principle": "Counterattack / play forward",
+  "watch": 2,
+  "behaviour": "When we win it, do the 9, the 10 and the wide players attack the space behind before the opponent recovers?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 1,
+  "gamelike": 2,
+  "firstSimpler": {
+   "name": "4v3 Counterattack After a Misplaced Pass",
+   "min": 8,
+   "rule": "Once the deliberate pass is played, the attackers have 8 seconds to score; a goal before the passer is back behind the ball counts double."
+  },
+  "firstGame": {
+   "name": "Breakout Finish Rondo",
+   "min": 10
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 1,
+  "behaviour": "When we win the ball under pressure, does the player check the pressure first and keep the ball if the forward pass isn't on?",
+  "written": 2,
+  "visible": 2,
+  "simpler": 1,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Transfer and Score Rondo",
+   "min": 10,
+   "rule": "After winning the ball, the team may attack the far zone straight away only if the forward pass is free; otherwise it must keep the ball for 5 passes first."
+  },
+  "firstGame": {
+   "name": "Possession 8v5",
+   "min": 13
+  }
+ },
+ {
+  "card": "u13-19-11v11-transition-to-attack-retain-possession-or-hold-shape",
+  "age": "U13-U14, U15-U19",
+  "format": "11v11",
+  "phase": "Transition to Attack",
+  "principle": "Retain possession or hold shape",
+  "watch": 2,
+  "behaviour": "Does the 6 or the nearest teammate offer a safe pass straight away so we secure our shape?",
+  "written": 3,
+  "visible": 3,
+  "simpler": 2,
+  "gamelike": 1,
+  "firstSimpler": {
+   "name": "Directional Rondo 2",
+   "min": 10,
+   "rule": "When the defenders win the ball, their teammates must offer two passing options straight away; a transfer within 5 seconds scores 2."
+  },
+  "firstGame": {
+   "name": "4-2-3-1 Rondo",
+   "min": 16
+  }
+ }
+]
