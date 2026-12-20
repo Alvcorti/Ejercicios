@@ -6,8 +6,9 @@ OLD = len(sys.argv) > 1 and sys.argv[1] == "main"
 def csv_of(v):
     n = max(map(len, v)); o = io.StringIO(); csv.writer(o, quoting=csv.QUOTE_ALL).writerows([r + [""] * (n - len(r)) for r in v]); return o.getvalue()
 LIB = json.load(open("../block5/lib_20dec.json"))["values"]; DESC = open("proposed_description.txt", encoding="utf-8").read().strip()
-PREVIEW = [r[:] for r in LIB]
-row = next(i for i, r in enumerate(PREVIEW) if r[0] == "Pass and Move Profiles"); PREVIEW[row][3] = DESC
+# The sheet as read back after the write of 20 Dec (only Ejercicios!D5 differs from lib_20dec.json).
+PREVIEW = json.load(open("lib_after_block6.json"))["values"]
+assert next(r for r in PREVIEW if r[0] == "Pass and Move Profiles")[3] == DESC
 B = "http://localhost:8765/Ejercicios/"
 TXT = "Defending from the front, Playing out of the back"
 R = []
@@ -58,18 +59,18 @@ with sync_playwright() as p:
     ok("methodology: no JS errors", not errs, errs[:2]); ctx.close()
 
     if not OLD:
-        # Local preview: Pass and Move Profiles with the proposed description (the sheet is not changed)
+        # Pass and Move Profiles with the sheet as read back after the write
         ctx, pg, errs = fresh(PREVIEW)
         pg.goto(B + "library.html#pass-and-move-profiles"); pg.wait_for_timeout(1500)
         d = pg.evaluate("() => { const el = [...document.querySelectorAll('.desc')].find(x => /Set four cones/.test(x.textContent)); return el ? el.textContent : ''; }")
-        ok("preview library: the card shows the proposed description with its paragraphs and coaching points", d.strip() == DESC, d[:200])
+        ok("library: the card shows the description from the sheet with its paragraphs and coaching points", d.strip() == DESC, d[:200])
         facts = pg.evaluate("() => document.body.innerText")
-        ok("preview library: players 5, 15x15 yds, cones and 2 poles, 10 min, Passing & receiving are unchanged",
+        ok("library: players 5, 15x15 yds, cones and 2 poles, 10 min, Passing & receiving are unchanged",
            all(x in facts for x in ["15x15 yds", "Cones, 2 poles", "10 min", "Passing & receiving"]), facts[:200])
         # the session PDF splits the coaching points out of the description (same rule as sessions.js splitDesc)
         pts = pg.evaluate("""d => { const m = String(d).split(/\\n?\\s*coaching points\\s*:?\\s*\\n?/i);
             return m.length > 1 ? m.slice(1).join('\\n').split(/\\n/).map(x => x.replace(/^\\s*[-•*·]\\s*/, '').trim()).filter(Boolean) : []; }""", DESC)
-        ok("preview PDF: the three coaching points are read as a list", len(pts) == 3 and pts[0].startswith("Check your shoulder"), pts)
-        ok("preview: no JS errors", not errs, errs[:2]); ctx.close()
+        ok("PDF: the three coaching points are read as a list", len(pts) == 3 and pts[0].startswith("Check your shoulder"), pts)
+        ok("library: no JS errors", not errs, errs[:2]); ctx.close()
     b.close()
 print("\n".join(R)); print(len(R), "checks,", sum(r.startswith("FAIL") for r in R), "fails")
