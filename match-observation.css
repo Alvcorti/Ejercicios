@@ -73,7 +73,7 @@
 
 /* ---------- Print: card (Pre-Game) or summary (Post-Game). Navigation and controls are hidden. ---------- */
 .moprint{display:none}
-@page{size:letter;margin:12mm}
+@page{margin:12mm}
 @media print{
   body>*:not(.moprint){display:none!important}
   body{background:#fff!important;color:#111!important;margin:0}

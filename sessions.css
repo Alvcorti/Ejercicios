@@ -29,7 +29,7 @@
 @media(max-width:760px){.sx{grid-template-columns:36px minmax(0,1fr)}.sxpic{grid-column:2}.sxinfo{grid-column:2}.sxn{width:34px;height:34px;font-size:16px}}
 /* ---------- Printable session plan ---------- */
 .psheet{display:none}
-@page{size:letter;margin:12mm 12mm 14mm}
+@page{margin:12mm 12mm 14mm}
 @media print{
   body>*:not(.psheet){display:none!important}
   body{background:#fff!important;color:#111!important;margin:0}
