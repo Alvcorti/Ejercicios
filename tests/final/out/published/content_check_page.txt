@@ -1,0 +1,201 @@
+Content check
+
+Run this before publishing changes to the sheet. It reads the live sheet and lists what would break or show something hidden. It changes nothing.
+
+35 incidents to review. Library read 12/20/2026, 9:17:35 AM. Options from the sheet; cards from the sheet; weekly sessions from the sheet.
+
+223
+drill options
+86
+library destinations
+11
+destinations hidden
+0
+destinations not found
+33
+options affected
+0
+behaviours with no visible drill
+Behaviours with no visible drill
+
+Coaches see an honest message and write their own priority. Publish a drill or add another option.
+
+None.
+
+Drill age doesn't cover the card's age group
+
+Validate the adaptation or choose another drill.
+
+Card	Card age	Watch	Level	Drill	Drill age
+u11-12-9v9-transition-to-defend-reorganize-behind-the-ball	U11-U12	2	Game-like	7v7 Compact Defending Game	U9-U10
+u11-12-9v9-defending-concede-space-compact	U11-U12	2	Game-like	7v7 Compact Defending Game	U9-U10
+Behaviours with no visible Simpler drill
+
+Not an error: coaches are told there is no simpler drill yet. A Simpler variant would help.
+
+Card	Watch	Behaviour
+u11-12-9v9-transition-to-defend-reorganize-behind-the-ball	1	Once we are behind the ball, does the team set up in compact lines with short distances between the lines and between players?
+u11-12-9v9-defending-concede-space-compact	1	When our press is broken, do the lines drop together and stay compact, instead of leaving players behind the ball?
+u9-10-7v7-defending-concede-space-compact	2	Do we keep showing the opponent toward the sideline, away from the middle?
+u13-19-11v11-transition-to-defend-reorganize-behind-the-ball	1	Once we are back, is the team compact, protecting the central space both vertically and laterally?
+u13-19-11v11-defending-concede-space-compact	1	When the press is broken, does the back four drop together and control the depth, instead of one player stepping out alone?
+Options pointing to a hidden or missing drill
+
+They are not shown to coaches while the drill is hidden.
+
+Card	Watch	Level	Drill	State
+u11-12-9v9-attacking-build-play	1	Game-like	build-up-u11-red-situation	hidden: Build Up 9v9 Situation
+u11-12-9v9-attacking-progress-play	1	Game-like	breaking-the-line-3v2-plus-1	hidden: Breaking the Line 3v2 +1
+u11-12-9v9-attacking-create-opportunities	2	Game-like	4v4-attacking-3rd	hidden: 4v4 Attacking 3rd
+u11-12-9v9-attacking-finish	1	Game-like	lateral-cross-activity	hidden: Lateral Cross Activity
+u11-12-9v9-attacking-finish	2	Game-like	3v2-attacking-mid-third	hidden: 3v2 Attacking Mid Third
+u11-12-9v9-transition-to-defend-regroup	2	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u11-12-9v9-transition-to-defend-reorganize-behind-the-ball	1	Simpler	5v5-compact-defending	hidden: 5v5 Compact Defending
+u11-12-9v9-transition-to-defend-reorganize-behind-the-ball	1	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u11-12-9v9-transition-to-defend-reorganize-behind-the-ball	2	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u11-12-9v9-defending-concede-space-compact	1	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u11-12-9v9-defending-concede-space-compact	1	Simpler	5v5-compact-defending	hidden: 5v5 Compact Defending
+u11-12-9v9-defending-concede-space-compact	2	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u11-12-9v9-defending-deny-opportunities	1	Simpler	mirror-1v1-defense	hidden: Mirror 1v1 Defense
+u9-10-7v7-transition-to-defend-regroup	1	Simpler	mirror-1v1-defense	hidden: Mirror 1v1 Defense
+u9-10-7v7-transition-to-defend-regroup	1	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u9-10-7v7-transition-to-defend-reorganize-behind-the-ball	1	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u9-10-7v7-defending-press-the-opponent	2	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u9-10-7v7-defending-limit-space	2	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u9-10-7v7-defending-concede-space-compact	1	Game-like	7v7-compact-defending-game	hidden: 7v7 Compact Defending Game
+u9-10-7v7-defending-concede-space-compact	2	Simpler	mirror-1v1-defense	hidden: Mirror 1v1 Defense
+u9-10-7v7-defending-deny-opportunities	1	Simpler	mirror-1v1-defense	hidden: Mirror 1v1 Defense
+u13-19-11v11-attacking-progress-play	1	Game-like	situation-build-up-with-st	hidden: Situation Build Up with ST
+u13-19-11v11-attacking-create-opportunities	1	Game-like	4v4-attacking-3rd	hidden: 4v4 Attacking 3rd
+u13-19-11v11-attacking-finish	1	Game-like	lateral-cross-activity	hidden: Lateral Cross Activity
+u13-19-11v11-transition-to-defend-regroup	2	Game-like	defensive-line-work	hidden: Defensive Line Work
+u13-19-11v11-transition-to-defend-reorganize-behind-the-ball	1	Simpler	5v5-compact-defending	hidden: 5v5 Compact Defending
+u13-19-11v11-transition-to-defend-reorganize-behind-the-ball	1	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u13-19-11v11-transition-to-defend-reorganize-behind-the-ball	2	Game-like	defensive-line-work	hidden: Defensive Line Work
+u13-19-11v11-defending-limit-space	2	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u13-19-11v11-defending-concede-space-compact	1	Game-like	defensive-line-work	hidden: Defensive Line Work
+u13-19-11v11-defending-concede-space-compact	1	Simpler	5v5-compact-defending	hidden: 5v5 Compact Defending
+u13-19-11v11-defending-concede-space-compact	2	Game-like	5v4-compact-defending	hidden: 5v4 Compact Defending
+u13-19-11v11-defending-deny-opportunities	2	Game-like	lateral-cross-activity	hidden: Lateral Cross Activity
+Hidden destinations
+Drill	Name	Options using it
+build-up-u11-red-situation	Build Up 9v9 Situation	1
+breaking-the-line-3v2-plus-1	Breaking the Line 3v2 +1	1
+4v4-attacking-3rd	4v4 Attacking 3rd	2
+lateral-cross-activity	Lateral Cross Activity	3
+3v2-attacking-mid-third	3v2 Attacking Mid Third	1
+5v4-compact-defending	5v4 Compact Defending	6
+5v5-compact-defending	5v5 Compact Defending	4
+7v7-compact-defending-game	7v7 Compact Defending Game	7
+mirror-1v1-defense	Mirror 1v1 Defense	4
+situation-build-up-with-st	Situation Build Up with ST	1
+defensive-line-work	Defensive Line Work	3
+Destinations not found
+
+None.
+
+Behaviours without any option
+
+None.
+
+Options for a card that doesn't exist
+
+None.
+
+Weekly sessions: what coaches see
+
+Coaches only see a row that is Visible, isn't marked Draft or Example in the optional Estado column, whose title doesn't start with EXAMPLE · or EJEMPLO ·, and that has a start date and at least one exercise. A week is shown from its Monday. To keep a template or a model session in the sheet, write Example in the Estado column (or Draft while you prepare it); starting its title with EXAMPLE · also keeps it hidden. Every row, hidden or not, can be read in the sheet's public CSV: never write private comments (players, families, staff) in this tab.
+
+Row	Age	Week	Start date	Title	Shown to coaches
+2	U11-U12	1	2026-12-07	EXAMPLE · Building out from the back	No · Visible = No
+Weekly sessions with a hidden or missing exercise
+
+Fix these before publishing a session: coaches see an incomplete plan. Rows not shown to coaches are listed for reference.
+
+Row	Age	Week	Exercise	State	Session shown to coaches
+2	U11-U12	1	Build Up 9v9 Situation	hidden	No
+References shared by two exercises
+
+None.
+
+Published diagrams without small copies
+
+Not an error: these pages show the full-size JPG (slower to load) until tools/make_thumbs.py runs, which GitHub does by itself when a diagram is uploaded (Actions → Diagram thumbnails). 87 of 87 published diagrams have small copies.
+
+None.
+
+Pending resources (published exercises)
+
+Editorial list, not errors: the library shows these honestly (no empty player, no invented content). 20 of 87 published exercises have a real video.
+
+Exercise	Missing or to review
+1v1 Competition	video
+Pass and Move Profiles	video
+Possession 7v5 Switch to Progress	video column links to a web page, not a video
+Game 7v7 Break the Line	video column links to a web page, not a video
+Pass and Move Squares	video column links to a web page, not a video
+4v4+4 Overloads	video column has text, not a link
+Game 7v7 Build Up	video column links to a web page, not a video
+8v5 Attacking Situation	video column links to a web page, not a video
+Individual Defense Game	video
+Possession 8v5	video
+Rondo Transition to 8v4	video
+Possession 5v5 +3	video column links to a web page, not a video
+6v6 Small Sided	video
+Break the Line 4v2	video
+3v3 Finishing	video column links to a web page, not a video
+5 Team Rondo	video column links to a web page, not a video
+Conditional Rondo	video
+Positional Rondo	video
+Transfer and Score Rondo	video
+4 Team Fitness Rondo	video
+4-2-3-1 Rondo	video
+Finishing Rondo	video
+Mannequin Rondo	video column links to a web page, not a video
+Overloads Directional Rondo	video column links to a web page, not a video
+Progressive Rondo	video
+3 Team Possession Breaking the Line	video
+3v2 Build Up	video
+3v3 +2 Creating Opportunities in Central Areas	video
+4v2 Build Up	video
+4v4 +3 Finishing	video
+5v5 +2 Possession Game	video
+Breaking Lines Position Game	video
+Build Up Center Midfields	video
+Position Game Attacking Mid Third	video
+Third-Man Passing Activation	video
+4v2 Possession into 3v2 Final Third Attack	video
+Attacking Waves: 1v0 to 4v4	video
+Wheel of Passes: 1-2 Combinations	video
+Wheel of Passes: Progressive Passing	video
+1v1 Two-Sided Game	video
+1v1 Changing Direction	video
+1v1 Different Directions	video
+2v2 + 4 Small-Sided Game	video
+3-Phase Attacking in the Final Third	video
+3v2 Attacking Race	video
+3v3 + 2 Attacking in the Middle Third	video
+3v3 Small-Sided Game with Recovery Runs	video
+4v4 Progressing Forward	video
+4v4 + 4 Breaking Lines with Bouncers	video
+7v3 Hexagonal Possession	video
+4v2 Small-Sided Build-Up Game	video
+7v5 Build-Up Using Fullbacks	video
+8v5 Building Up Centrally	video
+Build-Up Using Designated Zones	video
+Finish, Recover and Attack Again	video
+1v1 Defending Against Crosses	video
+1v1 Finishing After a Change of Direction	video
+4v3 Counterattack After a Misplaced Pass	video
+5v3 Positional Game with Counterpressing	video
+6v6 Counterattacking Game	video
+6v6 Timing Runs Behind the Line	video
+Continuous 3v2 Waves	video
+Half-Pitch Build-Up in Parallel Channels	video
+High Press Small-Sided Game	video
+8v5 Overload Possession in Six Zones	video
+Possession to Break Lines and Finish	video
+Switch of Play Rondo	video
+Compare with a control file
+
+Choose a control CSV (columns card_id, watch, level, drill_url, or the Spanish ID tarjeta, Watch, Nivel, URL ejercicio; rule and ask optional). Rows are matched by card, watch, level and drill, never by row number.

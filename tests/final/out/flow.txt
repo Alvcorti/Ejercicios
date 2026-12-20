@@ -1,0 +1,27 @@
+PASS Pre-Game: the card of U11-U12 Build play opens
+PASS Pre-Game: two observations, no ratings, no suggestions
+PASS Pre-Game card PDF on A4: one page, both observations and the note of this match
+PASS Pre-Game card: choosing A4 in the print dialog gives A4
+PASS Post-Game: same match, the Pre-Game note is kept
+PASS Post-Game: Watch 2 Consistent suggests a game-like library drill
+PASS Post-Game summary PDF on A4 (the coach's own report): notes, ratings, focus, suggestion and priority
+PASS Post-Game: one draft for this match (team, date, game 2, age group, card)
+PASS Session: arrives with U11-U12 and the drill fixed from the match
+PASS Session: the block shows the behaviour, the rule and the question, no notes
+PASS Session: 3 exercises, the fixed block among them, no repeats
+PASS Session: Print is ready (organisation chosen)
+PASS Session print sheet: the three exercises, the behaviour, rule and question of the block
+PASS Session print sheet: none of the private notes, team, opponent or priority
+PASS Session PDF on A4: none of the private notes
+PASS Session: choosing A4 in the print dialog gives A4
+PASS Session on Letter (the US default): every exercise on one page, no private notes
+PASS Session PDF: each exercise is on one page (no block split)
+PASS Session PDF: logo and the three diagrams are in it
+PASS Session PDF: no buttons or menu text
+PASS Session storage and address: no private notes (only drill, behaviour, rule and question)
+PASS Back to the match + reload: Post-Game of the same match with the original notes, ratings, focus and priority
+PASS Pre-Game of the same match after reload: the original note
+PASS Session after reload: the same three exercises with the block fixed
+PASS Session after reload: the summary still counts 3 of 3 on Build-up
+PASS No JS errors, failed requests or missing files
+26 checks, 0 fails

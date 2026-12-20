@@ -1,0 +1,341 @@
+PASS home @1440: no sideways scroll
+PASS home @1440: every image loads
+PASS home @1440: no text spilling out of its box
+PASS home @1440: nothing clickable that the keyboard can't reach
+PASS home @1440 keyboard: every visible control is reached with Tab
+PASS home @1440 keyboard: focus is always visible and on screen
+PASS home @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL home @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS home @1440: no JS errors, failed requests or missing files
+PASS home @768: no sideways scroll
+PASS home @768: every image loads
+PASS home @768: no text spilling out of its box
+PASS home @768: nothing clickable that the keyboard can't reach
+PASS home @768: no JS errors, failed requests or missing files
+PASS home @390: no sideways scroll
+PASS home @390: every image loads
+PASS home @390: no text spilling out of its box
+PASS home @390: touch targets at least 24 px (inline text links excepted)
+PASS home @390: nothing clickable that the keyboard can't reach
+PASS home @390 keyboard: every visible control is reached with Tab
+PASS home @390 keyboard: focus is always visible and on screen
+PASS home @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL home @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS home @390: no JS errors, failed requests or missing files
+PASS library @1440: no sideways scroll
+PASS library @1440: every image loads
+PASS library @1440: no text spilling out of its box
+PASS library @1440: nothing clickable that the keyboard can't reach
+PASS library @1440 keyboard: every visible control is reached with Tab
+PASS library @1440 keyboard: focus is always visible and on screen
+PASS library @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL library @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS library @1440: no JS errors, failed requests or missing files
+PASS library @768: no sideways scroll
+PASS library @768: every image loads
+PASS library @768: no text spilling out of its box
+PASS library @768: nothing clickable that the keyboard can't reach
+PASS library @768: no JS errors, failed requests or missing files
+PASS library @390: no sideways scroll
+PASS library @390: every image loads
+PASS library @390: no text spilling out of its box
+PASS library @390: touch targets at least 24 px (inline text links excepted)
+PASS library @390: nothing clickable that the keyboard can't reach
+PASS library @390 keyboard: every visible control is reached with Tab
+PASS library @390 keyboard: focus is always visible and on screen
+PASS library @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL library @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS library @390: no JS errors, failed requests or missing files
+PASS library-exercise @1440: no sideways scroll
+PASS library-exercise @1440: every image loads
+PASS library-exercise @1440: no text spilling out of its box
+PASS library-exercise @1440: nothing clickable that the keyboard can't reach
+PASS library-exercise @1440 keyboard: every visible control is reached with Tab
+PASS library-exercise @1440 keyboard: focus is always visible and on screen
+PASS library-exercise @1440: no JS errors, failed requests or missing files
+PASS library-exercise @768: no sideways scroll
+PASS library-exercise @768: every image loads
+PASS library-exercise @768: no text spilling out of its box
+PASS library-exercise @768: nothing clickable that the keyboard can't reach
+PASS library-exercise @768: no JS errors, failed requests or missing files
+PASS library-exercise @390: no sideways scroll
+PASS library-exercise @390: every image loads
+PASS library-exercise @390: no text spilling out of its box
+PASS library-exercise @390: touch targets at least 24 px (inline text links excepted)
+PASS library-exercise @390: nothing clickable that the keyboard can't reach
+PASS library-exercise @390 keyboard: every visible control is reached with Tab
+PASS library-exercise @390 keyboard: focus is always visible and on screen
+PASS library-exercise @390: no JS errors, failed requests or missing files
+PASS week-today @1440: no sideways scroll
+PASS week-today @1440: every image loads
+PASS week-today @1440: no text spilling out of its box
+PASS week-today @1440: nothing clickable that the keyboard can't reach
+PASS week-today @1440 keyboard: every visible control is reached with Tab
+PASS week-today @1440 keyboard: focus is always visible and on screen
+PASS week-today @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL week-today @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS week-today A4: printed on A4 with content and no buttons or menu
+FAIL week-today: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO week-today: 1 page(s) on A4, 0 image(s)
+PASS week-today @1440: no JS errors, failed requests or missing files
+PASS week-today @768: no sideways scroll
+PASS week-today @768: every image loads
+PASS week-today @768: no text spilling out of its box
+PASS week-today @768: nothing clickable that the keyboard can't reach
+PASS week-today @768: no JS errors, failed requests or missing files
+PASS week-today @390: no sideways scroll
+PASS week-today @390: every image loads
+PASS week-today @390: no text spilling out of its box
+PASS week-today @390: touch targets at least 24 px (inline text links excepted)
+PASS week-today @390: nothing clickable that the keyboard can't reach
+PASS week-today @390 keyboard: every visible control is reached with Tab
+PASS week-today @390 keyboard: focus is always visible and on screen
+PASS week-today @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL week-today @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS week-today @390: no JS errors, failed requests or missing files
+PASS week-session @1440: no sideways scroll
+PASS week-session @1440: every image loads
+PASS week-session @1440: no text spilling out of its box
+PASS week-session @1440: nothing clickable that the keyboard can't reach
+PASS week-session @1440 keyboard: every visible control is reached with Tab
+PASS week-session @1440 keyboard: focus is always visible and on screen
+PASS week-session @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL week-session @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS week-session A4: printed on A4 with content and no buttons or menu
+PASS week-session A4: no exercise block split across two pages
+FAIL week-session: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO week-session: 4 page(s) on A4, 6 image(s)
+PASS week-session @1440: no JS errors, failed requests or missing files
+PASS week-session @768: no sideways scroll
+PASS week-session @768: every image loads
+PASS week-session @768: no text spilling out of its box
+PASS week-session @768: nothing clickable that the keyboard can't reach
+PASS week-session @768: no JS errors, failed requests or missing files
+PASS week-session @390: no sideways scroll
+PASS week-session @390: every image loads
+PASS week-session @390: no text spilling out of its box
+PASS week-session @390: touch targets at least 24 px (inline text links excepted)
+PASS week-session @390: nothing clickable that the keyboard can't reach
+PASS week-session @390 keyboard: every visible control is reached with Tab
+PASS week-session @390 keyboard: focus is always visible and on screen
+PASS week-session @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL week-session @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS week-session @390: no JS errors, failed requests or missing files
+PASS generator @1440: no sideways scroll
+PASS generator @1440: every image loads
+PASS generator @1440: no text spilling out of its box
+PASS generator @1440: nothing clickable that the keyboard can't reach
+PASS generator @1440 keyboard: every visible control is reached with Tab
+PASS generator @1440 keyboard: focus is always visible and on screen
+PASS generator @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL generator @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS generator A4: printed on A4 with content and no buttons or menu
+PASS generator A4: no exercise block split across two pages
+FAIL generator: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO generator: 3 page(s) on A4, 5 image(s)
+PASS generator @1440: no JS errors, failed requests or missing files
+PASS generator @768: no sideways scroll
+PASS generator @768: every image loads
+PASS generator @768: no text spilling out of its box
+PASS generator @768: nothing clickable that the keyboard can't reach
+PASS generator @768: no JS errors, failed requests or missing files
+PASS generator @390: no sideways scroll
+PASS generator @390: every image loads
+PASS generator @390: no text spilling out of its box
+PASS generator @390: touch targets at least 24 px (inline text links excepted)
+PASS generator @390: nothing clickable that the keyboard can't reach
+PASS generator @390 keyboard: every visible control is reached with Tab
+PASS generator @390 keyboard: focus is always visible and on screen
+PASS generator @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL generator @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS generator @390: no JS errors, failed requests or missing files
+PASS generator-fixed-block @1440: no sideways scroll
+PASS generator-fixed-block @1440: every image loads
+PASS generator-fixed-block @1440: no text spilling out of its box
+PASS generator-fixed-block @1440: nothing clickable that the keyboard can't reach
+PASS generator-fixed-block @1440 keyboard: every visible control is reached with Tab
+PASS generator-fixed-block @1440 keyboard: focus is always visible and on screen
+PASS generator-fixed-block @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL generator-fixed-block @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS generator-fixed-block A4: printed on A4 with content and no buttons or menu
+PASS generator-fixed-block A4: no exercise block split across two pages
+FAIL generator-fixed-block: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO generator-fixed-block: 3 page(s) on A4, 5 image(s)
+PASS generator-fixed-block @1440: no JS errors, failed requests or missing files
+PASS generator-fixed-block @768: no sideways scroll
+PASS generator-fixed-block @768: every image loads
+PASS generator-fixed-block @768: no text spilling out of its box
+PASS generator-fixed-block @768: nothing clickable that the keyboard can't reach
+PASS generator-fixed-block @768: no JS errors, failed requests or missing files
+PASS generator-fixed-block @390: no sideways scroll
+PASS generator-fixed-block @390: every image loads
+PASS generator-fixed-block @390: no text spilling out of its box
+PASS generator-fixed-block @390: touch targets at least 24 px (inline text links excepted)
+PASS generator-fixed-block @390: nothing clickable that the keyboard can't reach
+PASS generator-fixed-block @390 keyboard: every visible control is reached with Tab
+PASS generator-fixed-block @390 keyboard: focus is always visible and on screen
+PASS generator-fixed-block @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL generator-fixed-block @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS generator-fixed-block @390: no JS errors, failed requests or missing files
+PASS guide @1440: no sideways scroll
+PASS guide @1440: every image loads
+PASS guide @1440: no text spilling out of its box
+PASS guide @1440: nothing clickable that the keyboard can't reach
+PASS guide @1440 keyboard: every visible control is reached with Tab
+PASS guide @1440 keyboard: focus is always visible and on screen
+PASS guide @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL guide @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS guide @1440: no JS errors, failed requests or missing files
+PASS guide @768: no sideways scroll
+PASS guide @768: every image loads
+PASS guide @768: no text spilling out of its box
+PASS guide @768: nothing clickable that the keyboard can't reach
+PASS guide @768: no JS errors, failed requests or missing files
+PASS guide @390: no sideways scroll
+PASS guide @390: every image loads
+PASS guide @390: no text spilling out of its box
+PASS guide @390: touch targets at least 24 px (inline text links excepted)
+PASS guide @390: nothing clickable that the keyboard can't reach
+PASS guide @390 keyboard: every visible control is reached with Tab
+PASS guide @390 keyboard: focus is always visible and on screen
+PASS guide @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL guide @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS guide @390: no JS errors, failed requests or missing files
+PASS model @1440: no sideways scroll
+PASS model @1440: every image loads
+PASS model @1440: no text spilling out of its box
+PASS model @1440: nothing clickable that the keyboard can't reach
+PASS model @1440 keyboard: every visible control is reached with Tab
+PASS model @1440 keyboard: focus is always visible and on screen
+PASS model @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL model @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS model @1440: no JS errors, failed requests or missing files
+PASS model @768: no sideways scroll
+PASS model @768: every image loads
+PASS model @768: no text spilling out of its box
+PASS model @768: nothing clickable that the keyboard can't reach
+PASS model @768: no JS errors, failed requests or missing files
+PASS model @390: no sideways scroll
+PASS model @390: every image loads
+PASS model @390: no text spilling out of its box
+PASS model @390: touch targets at least 24 px (inline text links excepted)
+PASS model @390: nothing clickable that the keyboard can't reach
+PASS model @390 keyboard: every visible control is reached with Tab
+PASS model @390 keyboard: focus is always visible and on screen
+PASS model @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL model @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS model @390: no JS errors, failed requests or missing files
+PASS system @1440: no sideways scroll
+PASS system @1440: every image loads
+PASS system @1440: no text spilling out of its box
+PASS system @1440: nothing clickable that the keyboard can't reach
+PASS system @1440 keyboard: every visible control is reached with Tab
+PASS system @1440 keyboard: focus is always visible and on screen
+PASS system @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL system @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS system @1440: no JS errors, failed requests or missing files
+PASS system @768: no sideways scroll
+PASS system @768: every image loads
+PASS system @768: no text spilling out of its box
+PASS system @768: nothing clickable that the keyboard can't reach
+PASS system @768: no JS errors, failed requests or missing files
+PASS system @390: no sideways scroll
+PASS system @390: every image loads
+PASS system @390: no text spilling out of its box
+PASS system @390: touch targets at least 24 px (inline text links excepted)
+PASS system @390: nothing clickable that the keyboard can't reach
+PASS system @390 keyboard: every visible control is reached with Tab
+PASS system @390 keyboard: focus is always visible and on screen
+PASS system @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL system @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS system @390: no JS errors, failed requests or missing files
+PASS curriculum @1440: no sideways scroll
+PASS curriculum @1440: every image loads
+PASS curriculum @1440: no text spilling out of its box
+PASS curriculum @1440: nothing clickable that the keyboard can't reach
+PASS curriculum @1440 keyboard: every visible control is reached with Tab
+PASS curriculum @1440 keyboard: focus is always visible and on screen
+PASS curriculum @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL curriculum @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS curriculum @1440: no JS errors, failed requests or missing files
+PASS curriculum @768: no sideways scroll
+PASS curriculum @768: every image loads
+PASS curriculum @768: no text spilling out of its box
+PASS curriculum @768: nothing clickable that the keyboard can't reach
+PASS curriculum @768: no JS errors, failed requests or missing files
+PASS curriculum @390: no sideways scroll
+PASS curriculum @390: every image loads
+PASS curriculum @390: no text spilling out of its box
+PASS curriculum @390: touch targets at least 24 px (inline text links excepted)
+PASS curriculum @390: nothing clickable that the keyboard can't reach
+PASS curriculum @390 keyboard: every visible control is reached with Tab
+PASS curriculum @390 keyboard: focus is always visible and on screen
+PASS curriculum @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL curriculum @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS curriculum @390: no JS errors, failed requests or missing files
+PASS pre-game @1440: no sideways scroll
+PASS pre-game @1440: every image loads
+PASS pre-game @1440: no text spilling out of its box
+PASS pre-game @1440: nothing clickable that the keyboard can't reach
+PASS pre-game @1440 keyboard: every visible control is reached with Tab
+PASS pre-game @1440 keyboard: focus is always visible and on screen
+PASS pre-game @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL pre-game @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS pre-game A4: printed on A4 with content and no buttons or menu
+PASS pre-game A4: no exercise block split across two pages
+FAIL pre-game: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO pre-game: 1 page(s) on A4, 2 image(s)
+PASS pre-game @1440: no JS errors, failed requests or missing files
+PASS pre-game @768: no sideways scroll
+PASS pre-game @768: every image loads
+PASS pre-game @768: no text spilling out of its box
+PASS pre-game @768: nothing clickable that the keyboard can't reach
+PASS pre-game @768: no JS errors, failed requests or missing files
+PASS pre-game @390: no sideways scroll
+PASS pre-game @390: every image loads
+PASS pre-game @390: no text spilling out of its box
+PASS pre-game @390: touch targets at least 24 px (inline text links excepted)
+PASS pre-game @390: nothing clickable that the keyboard can't reach
+PASS pre-game @390 keyboard: every visible control is reached with Tab
+PASS pre-game @390 keyboard: focus is always visible and on screen
+PASS pre-game @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL pre-game @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS pre-game @390: no JS errors, failed requests or missing files
+PASS post-game @1440: no sideways scroll
+PASS post-game @1440: every image loads
+PASS post-game @1440: no text spilling out of its box
+PASS post-game @1440: nothing clickable that the keyboard can't reach
+PASS post-game @1440 keyboard: every visible control is reached with Tab
+PASS post-game @1440 keyboard: focus is always visible and on screen
+PASS post-game @1440 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL post-game @1440 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS post-game A4: printed on A4 with content and no buttons or menu
+PASS post-game A4: no exercise block split across two pages
+FAIL post-game: choosing A4 in the print dialog gives A4 pages (the page doesn't force another size) · Letter
+INFO post-game: 1 page(s) on A4, 3 image(s)
+PASS post-game @1440: no JS errors, failed requests or missing files
+PASS post-game @768: no sideways scroll
+PASS post-game @768: every image loads
+PASS post-game @768: no text spilling out of its box
+PASS post-game @768: nothing clickable that the keyboard can't reach
+PASS post-game @768: no JS errors, failed requests or missing files
+PASS post-game @390: no sideways scroll
+PASS post-game @390: every image loads
+PASS post-game @390: no text spilling out of its box
+PASS post-game @390: touch targets at least 24 px (inline text links excepted)
+PASS post-game @390: nothing clickable that the keyboard can't reach
+PASS post-game @390 keyboard: every visible control is reached with Tab
+PASS post-game @390 keyboard: focus is always visible and on screen
+PASS post-game @390 keyboard: menu opens with Enter and closes with Escape, focus back on the menu button
+FAIL post-game @390 keyboard: while the menu is open, Tab stays inside it · ['a.brand "Firebirds SC"']
+PASS post-game @390: no JS errors, failed requests or missing files
+PASS library @1440 keyboard: an exercise opens with Enter on Close, Tab stays in it, Escape returns to the card
+PASS generator @1440 keyboard: choose, build and print with the keyboard only
+PASS Pre-Game → Post-Game → session @1440 with the keyboard only (note, rating, focus, Add to next session)
+PASS keyboard flows @1440: no JS errors or missing files
+PASS library @390 keyboard: an exercise opens with Enter on Close, Tab stays in it, Escape returns to the card
+PASS generator @390 keyboard: choose, build and print with the keyboard only
+PASS Pre-Game → Post-Game → session @390 with the keyboard only (note, rating, focus, Add to next session)
+PASS keyboard flows @390: no JS errors or missing files
+PASS links: the 187 links found on these views open an existing page and section
+334 checks, 30 fails

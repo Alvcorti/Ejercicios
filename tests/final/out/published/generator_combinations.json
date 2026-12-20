@@ -1,0 +1,6932 @@
+[
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 4,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 5,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 6,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 7,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 8,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 9,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 10,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 11,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 12,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 13,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 14,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 15,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 16,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 17,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 18,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 19,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 20,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 21,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 22,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 23,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "1v1",
+"players": 24,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Breaking lines",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Build-up",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Defending",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 4,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 5,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 6,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 7,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 8,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 9,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 10,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 11,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 12,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 13,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 14,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 15,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 16,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 17,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 18,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 19,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 20,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 21,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 22,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 23,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Dribbling",
+"players": 24,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Finishing",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 5,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 6,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 7,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 8,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 9,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 10,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 11,
+"library": 1
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 12,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 13,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 14,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 15,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 16,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 17,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 18,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 19,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 20,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 21,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 22,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 23,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Passing & receiving",
+"players": 24,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 5,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 6,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 7,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 8,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 9,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 10,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 11,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 12,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 13,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 14,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 15,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 16,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 17,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 18,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 19,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 20,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 21,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 22,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 23,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Possession",
+"players": 24,
+"library": 2
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Pressing",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Progression",
+"players": 24,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 4,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 5,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 6,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 7,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 8,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 9,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 10,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 11,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 12,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 13,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 14,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 15,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 16,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 17,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 18,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 19,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 20,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 21,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 22,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 23,
+"library": 0
+},
+{
+"age": "U7-U8",
+"objective": "Transition",
+"players": 24,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 4,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 5,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 6,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 7,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 8,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 9,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 10,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 11,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 12,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 13,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 14,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 15,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 16,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 17,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 18,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 19,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 20,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 21,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 22,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 23,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "1v1",
+"players": 24,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 5,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 6,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 7,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 8,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 9,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 10,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 11,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 12,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 13,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 14,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 15,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 16,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 17,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 18,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 19,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 20,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 21,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 22,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 23,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Breaking lines",
+"players": 24,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 5,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 6,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 7,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 8,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 9,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 10,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 11,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 12,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 13,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 14,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 15,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 16,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 17,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 18,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 19,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 20,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 21,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 22,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 23,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Build-up",
+"players": 24,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 5,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 6,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 7,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 8,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 9,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 10,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 11,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 12,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 13,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 14,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 15,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 16,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 17,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 18,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 19,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 20,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 21,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 22,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 23,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Defending",
+"players": 24,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 4,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 5,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 6,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 7,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 8,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 9,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 10,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 11,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 12,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 13,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 14,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 15,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 16,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 17,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 18,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 19,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 20,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 21,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 22,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 23,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Dribbling",
+"players": 24,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 5,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 6,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 7,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 8,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 9,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 10,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 11,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 12,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 13,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 14,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 15,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 16,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 17,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 18,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 19,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 20,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 21,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 22,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 23,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Finishing",
+"players": 24,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 5,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 6,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 7,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 8,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 9,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 10,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 11,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 12,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 13,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 14,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 15,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 16,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 17,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 18,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 19,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 20,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 21,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 22,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 23,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Passing & receiving",
+"players": 24,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 5,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 6,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 7,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 8,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 9,
+"library": 5
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 10,
+"library": 6
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 11,
+"library": 6
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 12,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 13,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 14,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 15,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 16,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 17,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 18,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 19,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 20,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 21,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 22,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 23,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Possession",
+"players": 24,
+"library": 9
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 8,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 9,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 10,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 11,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 12,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 13,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 14,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 15,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 16,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 17,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 18,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 19,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 20,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 21,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 22,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 23,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Pressing",
+"players": 24,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 5,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 6,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 7,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 8,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 9,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 10,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 11,
+"library": 2
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 12,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 13,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 14,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 15,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 16,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 17,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 18,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 19,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 20,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 21,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 22,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 23,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Progression",
+"players": 24,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 4,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 5,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 6,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 7,
+"library": 0
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 8,
+"library": 1
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 9,
+"library": 3
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 10,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 11,
+"library": 4
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 12,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 13,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 14,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 15,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 16,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 17,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 18,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 19,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 20,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 21,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 22,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 23,
+"library": 7
+},
+{
+"age": "U9-U10",
+"objective": "Transition",
+"players": 24,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 4,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 5,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 6,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 7,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 8,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 9,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 10,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 11,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 12,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 13,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 14,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 15,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 16,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 17,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 18,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 19,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 20,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 21,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 22,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 23,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "1v1",
+"players": 24,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 5,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 6,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 7,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 8,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 9,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 10,
+"library": 6
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 11,
+"library": 6
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 12,
+"library": 10
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 13,
+"library": 11
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 14,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 15,
+"library": 14
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 16,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 17,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 18,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 19,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 20,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 21,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 22,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 23,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Breaking lines",
+"players": 24,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 5,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 6,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 7,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 8,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 9,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 10,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 11,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 12,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 13,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 14,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 15,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 16,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 17,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 18,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 19,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 20,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 21,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 22,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 23,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Build-up",
+"players": 24,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 5,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 6,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 7,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 8,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 9,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 10,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 11,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 12,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 13,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 14,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 15,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 16,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 17,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 18,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 19,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 20,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 21,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 22,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 23,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Defending",
+"players": 24,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 4,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 5,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 6,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 7,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 8,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 9,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 10,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 11,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 12,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 13,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 14,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 15,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 16,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 17,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 18,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 19,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 20,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 21,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 22,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 23,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Dribbling",
+"players": 24,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 5,
+"library": 1
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 6,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 7,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 8,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 9,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 10,
+"library": 6
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 11,
+"library": 9
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 12,
+"library": 10
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 13,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 14,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 15,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 16,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 17,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 18,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 19,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 20,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 21,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 22,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 23,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Finishing",
+"players": 24,
+"library": 12
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 5,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 6,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 7,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 8,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 9,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 10,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 11,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 12,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 13,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 14,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 15,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 16,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 17,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 18,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 19,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 20,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 21,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 22,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 23,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Passing & receiving",
+"players": 24,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 5,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 6,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 7,
+"library": 5
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 8,
+"library": 6
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 9,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 10,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 11,
+"library": 20
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 12,
+"library": 28
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 13,
+"library": 32
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 14,
+"library": 32
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 15,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 16,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 17,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 18,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 19,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 20,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 21,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 22,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 23,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Possession",
+"players": 24,
+"library": 33
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 8,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 9,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 10,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 11,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 12,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 13,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 14,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 15,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 16,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 17,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 18,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 19,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 20,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 21,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 22,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 23,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Pressing",
+"players": 24,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 5,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 6,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 7,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 8,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 9,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 10,
+"library": 3
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 11,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 12,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 13,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 14,
+"library": 7
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 15,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 16,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 17,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 18,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 19,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 20,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 21,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 22,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 23,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Progression",
+"players": 24,
+"library": 8
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 4,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 5,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 6,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 7,
+"library": 0
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 8,
+"library": 2
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 9,
+"library": 4
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 10,
+"library": 9
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 11,
+"library": 10
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 12,
+"library": 15
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 13,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 14,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 15,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 16,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 17,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 18,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 19,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 20,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 21,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 22,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 23,
+"library": 17
+},
+{
+"age": "U11-U12",
+"objective": "Transition",
+"players": 24,
+"library": 17
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 4,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 5,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 6,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 7,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 8,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 9,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 10,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 11,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 12,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 13,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 14,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 15,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 16,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 17,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 18,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 19,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 20,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 21,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 22,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 23,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "1v1",
+"players": 24,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 5,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 6,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 7,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 8,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 9,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 10,
+"library": 6
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 11,
+"library": 6
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 12,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 13,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 14,
+"library": 11
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 15,
+"library": 13
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 16,
+"library": 14
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 17,
+"library": 14
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 18,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 19,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 20,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 21,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 22,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 23,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Breaking lines",
+"players": 24,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 5,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 6,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 7,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 8,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 9,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 10,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 11,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 12,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 13,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 14,
+"library": 6
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 15,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 16,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 17,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 18,
+"library": 9
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 19,
+"library": 9
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 20,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 21,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 22,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 23,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Build-up",
+"players": 24,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 5,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 6,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 7,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 8,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 9,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 10,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 11,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 12,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 13,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 14,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 15,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 16,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 17,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 18,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 19,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 20,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 21,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 22,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 23,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Defending",
+"players": 24,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 4,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 5,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 6,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 7,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 8,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 9,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 10,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 11,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 12,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 13,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 14,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 15,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 16,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 17,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 18,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 19,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 20,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 21,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 22,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 23,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Dribbling",
+"players": 24,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 5,
+"library": 1
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 6,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 7,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 8,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 9,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 10,
+"library": 7
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 11,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 12,
+"library": 11
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 13,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 14,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 15,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 16,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 17,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 18,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 19,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 20,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 21,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 22,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 23,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Finishing",
+"players": 24,
+"library": 12
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 5,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 6,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 7,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 8,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 9,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 10,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 11,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 12,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 13,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 14,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 15,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 16,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 17,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 18,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 19,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 20,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 21,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 22,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 23,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Passing & receiving",
+"players": 24,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 5,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 6,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 7,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 8,
+"library": 6
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 9,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 10,
+"library": 16
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 11,
+"library": 24
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 12,
+"library": 32
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 13,
+"library": 36
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 14,
+"library": 37
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 15,
+"library": 38
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 16,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 17,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 18,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 19,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 20,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 21,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 22,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 23,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Possession",
+"players": 24,
+"library": 40
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 8,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 9,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 10,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 11,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 12,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 13,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 14,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 15,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 16,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 17,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 18,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 19,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 20,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 21,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 22,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 23,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Pressing",
+"players": 24,
+"library": 3
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 5,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 6,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 7,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 8,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 9,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 10,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 11,
+"library": 5
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 12,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 13,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 14,
+"library": 8
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 15,
+"library": 9
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 16,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 17,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 18,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 19,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 20,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 21,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 22,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 23,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Progression",
+"players": 24,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 4,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 5,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 6,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 7,
+"library": 0
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 8,
+"library": 2
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 9,
+"library": 4
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 10,
+"library": 9
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 11,
+"library": 10
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 12,
+"library": 15
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 13,
+"library": 17
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 14,
+"library": 18
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 15,
+"library": 18
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 16,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 17,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 18,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 19,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 20,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 21,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 22,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 23,
+"library": 19
+},
+{
+"age": "U13-U14",
+"objective": "Transition",
+"players": 24,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 4,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 5,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 6,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 7,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 8,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 9,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 10,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 11,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 12,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 13,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 14,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 15,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 16,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 17,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 18,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 19,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 20,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 21,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 22,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 23,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "1v1",
+"players": 24,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 5,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 6,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 7,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 8,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 9,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 10,
+"library": 6
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 11,
+"library": 6
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 12,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 13,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 14,
+"library": 11
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 15,
+"library": 13
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 16,
+"library": 14
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 17,
+"library": 14
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 18,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 19,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 20,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 21,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 22,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 23,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Breaking lines",
+"players": 24,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 5,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 6,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 7,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 8,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 9,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 10,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 11,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 12,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 13,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 14,
+"library": 6
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 15,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 16,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 17,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 18,
+"library": 9
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 19,
+"library": 9
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 20,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 21,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 22,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 23,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Build-up",
+"players": 24,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 5,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 6,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 7,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 8,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 9,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 10,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 11,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 12,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 13,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 14,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 15,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 16,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 17,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 18,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 19,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 20,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 21,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 22,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 23,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Defending",
+"players": 24,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 4,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 5,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 6,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 7,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 8,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 9,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 10,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 11,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 12,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 13,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 14,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 15,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 16,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 17,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 18,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 19,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 20,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 21,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 22,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 23,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Dribbling",
+"players": 24,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 5,
+"library": 1
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 6,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 7,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 8,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 9,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 10,
+"library": 7
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 11,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 12,
+"library": 11
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 13,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 14,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 15,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 16,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 17,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 18,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 19,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 20,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 21,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 22,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 23,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Finishing",
+"players": 24,
+"library": 12
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 5,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 6,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 7,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 8,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 9,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 10,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 11,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 12,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 13,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 14,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 15,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 16,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 17,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 18,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 19,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 20,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 21,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 22,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 23,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Passing & receiving",
+"players": 24,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 5,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 6,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 7,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 8,
+"library": 6
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 9,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 10,
+"library": 16
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 11,
+"library": 24
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 12,
+"library": 32
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 13,
+"library": 36
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 14,
+"library": 37
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 15,
+"library": 38
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 16,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 17,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 18,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 19,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 20,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 21,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 22,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 23,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Possession",
+"players": 24,
+"library": 40
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 5,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 6,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 7,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 8,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 9,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 10,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 11,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 12,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 13,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 14,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 15,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 16,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 17,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 18,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 19,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 20,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 21,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 22,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 23,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Pressing",
+"players": 24,
+"library": 3
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 5,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 6,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 7,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 8,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 9,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 10,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 11,
+"library": 5
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 12,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 13,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 14,
+"library": 8
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 15,
+"library": 9
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 16,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 17,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 18,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 19,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 20,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 21,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 22,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 23,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Progression",
+"players": 24,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 4,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 5,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 6,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 7,
+"library": 0
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 8,
+"library": 2
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 9,
+"library": 4
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 10,
+"library": 9
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 11,
+"library": 10
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 12,
+"library": 15
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 13,
+"library": 17
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 14,
+"library": 18
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 15,
+"library": 18
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 16,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 17,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 18,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 19,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 20,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 21,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 22,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 23,
+"library": 19
+},
+{
+"age": "U15-U19",
+"objective": "Transition",
+"players": 24,
+"library": 19
+}
+]

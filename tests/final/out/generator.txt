@@ -1,0 +1,37 @@
+PASS library: no JS errors or missing files
+PASS library filters: 5 age groups, 11 objectives, 4 to 24 players offered
+PASS generator: same age groups, objectives and player numbers as the library
+PASS generator: 1,155 combinations built
+PASS generator, no block fixed (1155 combinations x 3): compatible with the library filters
+PASS generator, no block fixed (1155 combinations x 3): no repeated exercise
+PASS generator, no block fixed (1155 combinations x 3): as many exercises as the library allows, up to 3 (never forced)
+PASS generator, no block fixed (1155 combinations x 3): every exercise works on the objective (no other objective added)
+PASS generator, no block fixed (1155 combinations x 3): warm-up to game order
+PASS generator, no block fixed (1155 combinations x 3): Swap offered only when another exercise fits
+PASS generator, no block fixed (1155 combinations x 3): organisation asked exactly where the exercise uses fewer players
+PASS generator, no block fixed (1155 combinations x 3): no match: says why, builds nothing, no print
+PASS generator, no block fixed (1155 combinations x 3): no match: the counts given come from the library
+PASS generator, no block fixed (1155 combinations x 3): no match: offers to change the filters
+PASS generator, no block fixed (1155 combinations x 3): partial coverage: warning and the choice to add general exercises
+PASS generator, no block fixed (1155 combinations x 3): full plan: 3 of 3 on the objective, no warning
+PASS generator, no block fixed (1155 combinations x 3): time summary adds up
+PASS generator, no block fixed (1155 combinations x 3): Print ready unless organisation is missing
+PASS generator, no block fixed (1155 combinations x 3): PDF counts the exercises on the objective
+PASS generator, no block fixed (1155 combinations x 3): Ctrl/Cmd+P before choosing the organisation says what is missing
+PASS generator: no JS errors or missing files
+INFO library matches per combination: none 242, 1-2 283, 3 or more 630
+INFO Ctrl/Cmd+P while the organisation is still missing prints: "Before printing, choose how all N players take part in exercise N." (513 builds)
+INFO Ctrl/Cmd+P while the organisation is still missing prints: "Before printing, choose how all N players take part in exercise N, N." (713 builds)
+INFO Ctrl/Cmd+P while the organisation is still missing prints: "Before printing, choose how all N players take part in exercise N, N, N." (1322 builds)
+PASS generator with the block fixed (1155 combinations): the block is in the plan exactly when it fits age and players
+PASS generator with the block fixed (1155 combinations): when it doesn't fit, the box says why and offers changes
+PASS generator with the block fixed (1155 combinations): the other exercises fit the library filters
+PASS generator with the block fixed (1155 combinations): no repeated exercise
+PASS generator with the block fixed (1155 combinations): as many as the library allows, never forced
+PASS generator with the block fixed (1155 combinations): the count includes the block only if it works on the objective
+PASS generator with the block fixed (1155 combinations): a block from another objective is labelled 'not <objective>'
+PASS generator with the block fixed (1155 combinations): partial coverage warning
+PASS generator with the block fixed (1155 combinations): Print ready unless organisation is missing
+PASS generator with the block fixed (1155 combinations): PDF count equals the screen count
+PASS generator with the block fixed: no JS errors or missing files
+32 checks, 0 fails

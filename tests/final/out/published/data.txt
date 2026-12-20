@@ -1,0 +1,19 @@
+PASS library: 108 rows read, 87 visible
+PASS library: every exercise has its own ID (links can't point to two)
+PASS visible exercises: the diagram file exists
+PASS visible exercises: small copies of the diagram are listed (thumbs/index.js)
+PASS visible exercises: every small copy listed exists
+PASS visible exercises: players, age, duration and objective can be read
+PASS visible exercises: objectives come from the list in use (no new ones)
+INFO objectives offered: 1v1, Breaking lines, Build-up, Defending, Dribbling, Finishing, Passing & receiving, Possession, Pressing, Progression, Transition
+PASS visible exercises: every one has a description
+PASS visible exercises: categories are the known ones
+FAIL visible exercises: the video column holds a video or a web link · [('4v4+4 Overloads', 'Session 10 Support and off-the-ball movements - FIFA Trainin')]
+PASS Post-Game: every drill reference finds its exercise in the library
+PASS Post-Game: every drill row belongs to an existing card
+INFO Post-Game: 223 drill options, 33 point to hidden exercises (not offered, as agreed)
+PASS Post-Game: each of the 78 behaviours has at least one drill that can be offered
+PASS Post-Game: every drill offered suits the age group of its card
+INFO content check page summary: Content check | 35 incidents to review. Library read 12/20/2026, 9:17:35 AM. Options from the sheet; cards from the sheet; weekly sessions from the sheet. | u11-12-9v9-defending-concede-space-compact	1	When our press is broken, do the lines drop together and stay compact, instead of leaving players behind the ball? | u13-19-11v11-defending-concede-space-compact	1	When the press is broken, does the back four drop together and control the depth, instead of one player stepping out alone?
+PASS content check page: no JS errors or missing files
+15 checks, 1 fails

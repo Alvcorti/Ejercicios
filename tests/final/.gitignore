@@ -1,0 +1,5 @@
+# Screenshots and PDFs of each run are large and made again by the scripts; the results are in out/*.txt.
+out/**/*.png
+out/**/*.pdf
+out/**/*.log
+out/views/
