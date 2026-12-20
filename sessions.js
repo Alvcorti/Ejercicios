@@ -272,7 +272,14 @@ function timeInfo(list) {
       (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
 }
 const orgNeeded = () => built.map((x, j) => ({ x, j, sq: squad(x.e, B) })).filter(o => o.sq && !o.x.org);
-const tagFor = x => x.kind === "pinned" ? `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}`
+// One count for the summary, the warnings and the PDF: how many exercises of the plan work on the concept. Each one is
+// checked against the concept whatever its origin (chosen for it, general, or the block fixed from a match); kind only
+// says where a block comes from and what the coach can do with it.
+function conceptCount(list, b) {
+  const off = x => !!b.obj && !fitsObj(x.e, b), on = list.filter(x => !off(x)).length;
+  return { on, general: list.filter(x => x.kind === "general" && off(x)).length, pinnedOff: list.filter(x => x.kind === "pinned" && off(x)).length };
+}
+const tagFor = x => x.kind === "pinned" ? `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}${B.obj && !fitsObj(x.e, B) ? ` · not ${B.obj}` : ""}`
   : x.kind === "match" ? `Works on ${B.obj}` : x.kind === "general" ? `General exercise · not ${B.obj}` : "";
 function itemExtra(x, j) {
   const sq = squad(x.e, B), tag = tagFor(x);
@@ -299,14 +306,17 @@ function showBuilt() {
 }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
-  const stale = pending(), matches = built.filter(x => x.kind === "match").length, general = built.filter(x => x.kind === "general").length;
-  const orgs = orgNeeded(), short = B.obj && !MISS && matches < B.n && built.length < B.n;
+  const stale = pending(), cc = conceptCount(built, B);
+  const orgs = orgNeeded(), short = B.obj && !MISS && cc.on < B.n && built.length < B.n;
+  // A shorter plan isn't always for lack of exercises (e.g. the block from the match was removed): then say so.
+  const spare = short && !REMOVED.length ? poolFor("match", B).filter(e => !usedEx().includes(e)).length : 0;
   $("bBar").hidden = !built.length && !MISS && !REMOVED.length;
   let note = "";
   if (stale) note = `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`;
   else if (built.length) {
-    note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${matches} work${matches === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${general ? `, ${general} general (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
-    if (short) note += `<br><b>Only ${matches} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
+    note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${cc.on} work${cc.on === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${cc.general ? `, ${cc.general} general (not ${esc(B.obj)})` : ""}${cc.pinnedOff ? `, ${cc.pinnedOff} from your match (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
+    if (short && spare) note += `<br><b>Your plan has ${built.length} of ${B.n} exercises.</b> Press <b>Generate again</b> to complete it with ${esc(B.obj)} exercises.`;
+    else if (short) note += `<br><b>Only ${cc.on} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
     if (orgs.length) note += `<br><b>Before printing:</b> choose how all ${esc(B.players)} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`;
   }
   if (REMOVED.length) note += (note ? "<br>" : "") + `<b>Taken out of your plan:</b> ${REMOVED.map(esc).join(", ")}. ${REMOVED.length === 1 ? "It is" : "They are"} no longer published in the library. Press <b>Generate again</b> to fill the gap.`;
@@ -321,12 +331,12 @@ function refreshBuild() {
 // The plan the builder can print: only one that matches the filters on screen and is ready to run.
 function buildPrint() {
   if (!built.length || pending() || orgNeeded().length) return null;
-  const T = timeInfo(built), matches = built.filter(x => x.kind === "match").length;
+  const T = timeInfo(built), cc = conceptCount(built, B);
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
     title: B.obj ? B.obj + " session" : "Training session", notes: "",
     ex: built.map(x => Object.assign({}, x.e, { ptag: tagFor(x), porg: x.org && `${B.players} players: ${x.org}`,
       prule: x.kind === "pinned" && PIN ? PIN.rule : "", pask: x.kind === "pinned" && PIN ? PIN.ask : "", pbeh: x.kind === "pinned" && PIN ? PIN.behaviour : "" })),
-    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${matches} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
+    meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${cc.on} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
       `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
       T.target && `<span><b>Target</b> ${T.target} min (${T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over"})</span>`].filter(Boolean).join("") };
 }
