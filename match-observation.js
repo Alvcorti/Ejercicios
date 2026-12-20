@@ -160,6 +160,7 @@ function parseHash() {
 }
 function go(v, id) { const h = "#" + v + "/" + encodeURIComponent(id); if (location.hash !== h) location.hash = h; else route(); }
 function route() {
+  disarmClear();   // another card, age group or view, or back/forward: a pending Clear draft is cancelled
   const h = parseHash();
   view = h.view;
   card = CARDS.find(x => x.id === h.id) || CARDS.find(x => x.id === store.get("last")) || CARDS[0];
@@ -197,6 +198,7 @@ function renderMatch() {
   $("mTeams").innerHTML = teams.map(t => `<option value="${esc(t)}">`).join("");
 }
 $("moMatch").addEventListener("change", e => {
+  disarmClear();   // another team, date or game is another draft
   match = { team: $("mTeam").value.trim(), date: $("mDate").value || localDay(), game: $("mGame").value || "1", opp: $("mOpp").value.trim() };
   store.set("match", match);
   if (e.target.id === "mOpp") { if (hasContent(draft)) save(); return; }   // the opponent is a label, not a new match
@@ -229,6 +231,7 @@ function tagsHTML(c) {
     .filter(x => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
 }
 function render() {
+  disarmClear();   // the buttons are rebuilt, so no confirmation stays pending behind a "Clear draft" label
   const post = view === "post";
   renderMatch(); renderLegacy(); saveState(STORAGE_OK);
   document.body.classList.toggle("mo-is-post", post);
@@ -411,7 +414,26 @@ $("moLegacy").addEventListener("click", e => {
   store.set("draft-" + card.id, Object.assign({}, d, { assignedTo: obsKey(), assignedAt: Date.now() }));
   render(); status("Old notes assigned to this match.");
 });
-let clearArmed = 0;
+// Clear draft asks twice. The confirmation belongs to one draft (its exact storage key) and lasts 4 seconds:
+// a second press on another match, card, age group or view only asks again. Anything that changes the draft on
+// screen cancels it, and a timer from an earlier confirmation can never cancel a newer one.
+const CLEAR_MS = 4000, CLEAR_ASK = "This clears the notes, ratings and priority for this card in this match.";
+let clearArm = null;   // { key, until, timer }
+function disarmClear() {
+  if (!clearArm) return;
+  clearTimeout(clearArm.timer); clearArm = null;
+  document.querySelectorAll('#moActions [data-act="clear"]').forEach(b => { b.textContent = "Clear draft"; });
+  if ($("moStatus").textContent === CLEAR_ASK) { clearTimeout(stT); $("moStatus").textContent = ""; }
+}
+function armClear(b) {
+  disarmClear();
+  const arm = { key: obsKey(), until: Date.now() + CLEAR_MS };
+  arm.timer = setTimeout(() => { if (clearArm === arm) disarmClear(); }, CLEAR_MS);
+  clearArm = arm;
+  b.textContent = "Tap again to clear"; status(CLEAR_ASK);
+}
+const clearConfirmed = () => !!clearArm && clearArm.key === obsKey() && Date.now() < clearArm.until;
+window.addEventListener("pageshow", e => { if (e.persisted) disarmClear(); });   // back from another page (bfcache)
 $("moActions").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const act = b.dataset.act;
@@ -419,8 +441,9 @@ $("moActions").addEventListener("click", e => {
   if (act === "copy") return copy(reportText(), "Report copied. Paste it into your game report.");
   if (act === "share") return copy(shareURL(), "Link copied. It opens this card without your notes.");
   if (act === "clear") {
-    if (Date.now() - clearArmed > 4000) { clearArmed = Date.now(); b.textContent = "Tap again to clear"; status("This clears the notes, ratings and priority for this card in this match."); return; }
-    clearArmed = 0; store.del(obsKey()); draft = blank(); render(); status("Draft cleared for this match. Ready for a new observation.");
+    if (!clearConfirmed()) return armClear(b);
+    const key = clearArm.key; disarmClear();
+    store.del(key); draft = blank(); render(); status("Draft cleared for this match. Ready for a new observation.");
   }
 });
 let stT;
