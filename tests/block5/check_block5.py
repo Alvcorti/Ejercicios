@@ -1,6 +1,11 @@
 # Block 5 (P1): say when Match Observation uses the saved copy, retry without losing anything, keep the saved copy in step.
 # Run with the local server on 8765: python3 check_block5.py [main]  ("main" = the published match-observation.js and data)
 # Fictitious team; tabs served locally from the copies of 20 Dec; each tab can be made to fail. Nothing is written to the sheet.
+import datetime as _dt, re as _re
+
+# Date of the saved copy the site carries (it changes when the copy is refreshed): "Dec 21, 2026"
+_d = _re.search(r'"drills": "(\d{4}-\d\d-\d\d)"', open("../../match-observation-data.js", encoding="utf-8").read()).group(1)
+COPY_DATE = _dt.date.fromisoformat(_d).strftime("%b %-d, %Y")
 import json, csv, io, sys, subprocess, urllib.parse
 from playwright.sync_api import sync_playwright
 OLD = len(sys.argv) > 1 and sys.argv[1] == "main"
@@ -100,7 +105,7 @@ with sync_playwright() as p:
         # 3 · Only the recommendations tab fails, refreshed copy (dated): same suggestion as the sheet
         ctx, pg, errs, M = fresh({"Match Observation Drills": "fail"}); rate_focus(pg)
         t = tx(pg, "#moSugg .mobackup")
-        ok("drills fail (new copy): the notice gives the date of the copy", t.startswith("Training suggestions are using a saved copy from Dec 20, 2026 (the club sheet couldn't be read"), t)
+        ok("drills fail (new copy): the notice gives the date of the copy", t.startswith("Training suggestions are using a saved copy from " + COPY_DATE + " (the club sheet couldn't be read"), t)
         ok("drills fail (new copy): the same first suggestion as the sheet", first(pg)[0] == "Build-Up Using Designated Zones", first(pg))
         M["Match Observation Drills"] = "ok"; pg.click("#moSugg [data-srcretry]"); pg.wait_for_timeout(800)
         ok("drills fail (new copy) + recovery: no change note when the suggestion is the same", not pg.query_selector("#moSugg .mochange") and not pg.query_selector("#moSugg .mobackup"))
@@ -110,7 +115,7 @@ with sync_playwright() as p:
         ctx, pg, errs, M = fresh({"Match Observation": "fail"}); rate_focus(pg); keep(pg)
         t = tx(pg, "#moBackup")
         ok("cards fail: the origin is recorded as the saved copy", src_of(pg) == {"cards": "saved", "opts": "sheet"}, src_of(pg))
-        ok("cards fail: the notice is shown above the card, dated, with Retry", pg.is_visible("#moBackup") and t.startswith("Observation cards are using a saved copy from Dec 20, 2026 (the club sheet couldn't be read") and "Retry" in t, t)
+        ok("cards fail: the notice is shown above the card, dated, with Retry", pg.is_visible("#moBackup") and t.startswith("Observation cards are using a saved copy from " + COPY_DATE + " (the club sheet couldn't be read") and "Retry" in t, t)
         ok("cards fail: the suggestions don't claim a saved copy (they come from the sheet)", not pg.query_selector("#moSugg .mobackup"))
         ok("cards fail: Pre-Game shows only the two observations, with the cards notice", pre_ok(pg) and pg.is_visible("#moBackup"))
         M["Match Observation"] = "ok"; pg.click("#moBackup [data-srcretry]"); pg.wait_for_timeout(800)

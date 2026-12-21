@@ -1,6 +1,6 @@
 // Saved copy of the club sheet's "Match Observation" and "Match Observation Drills" tabs. The site uses it only when the
 // sheet can't be read, and says so. Made by tools/update_match_obs_backup.py from approved exports: don't edit by hand.
-window.MATCH_OBS_DATES = {"cards": "2026-12-20", "drills": "2026-12-20"};
+window.MATCH_OBS_DATES = {"cards": "2026-12-21", "drills": "2026-12-21"};
 
 // Match Observation cards. Same columns as the sheet tab. age_group can list several ages: "U13-U14, U15-U19".
 window.MATCH_OBS = [
@@ -2377,5 +2377,197 @@ window.MATCH_OBS_DRILLS = [
   "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#high-press-small-sided-game",
   "rule": "When the receiver breaks the press and faces forward, the deepest players drop together. The nearest midfielder screens the next forward pass.",
   "ask": "Who calls the drop, and what tells the line it can step up again?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#overloaded-small-sided-game",
+  "rule": "A center back must play the pass that breaks the two pressers. The goalkeeper can switch sides but can't pass straight to the forwards.",
+  "ask": "Which forward was free behind the pressers before the center back received?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-progress-play",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#overloaded-small-sided-game",
+  "rule": "Play the forward pass that breaks the press. The second forward and the wide players arrive close enough to play off the receiver.",
+  "ask": "When the forward receives, who is close enough to play underneath?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-using-full-back",
+  "rule": "The fullbacks stay wide in their channels. Score by finding a fullback who can hit the mini goal, or by carrying over the middle line.",
+  "ask": "When the press moves to one side, where is the fullback free?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "2",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-using-full-back",
+  "rule": "The fullbacks hold their width beyond the first presser. The center backs split so the first presser has to choose a side.",
+  "ask": "Which fullback is beyond the first presser, and can the center back see him?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-build-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-and-finish",
+  "rule": "Complete the agreed passes in the 3v1 before finding the forward. The keeper and the two defenders keep two passing lines open around the presser.",
+  "ask": "Where does the keeper stand so the defender under pressure can pass back?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-build-play",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#build-up-and-finish",
+  "rule": "Complete the agreed passes in the 3v1 before finding the forward. Whoever is not on the ball offers a pass behind or beside it.",
+  "ask": "When the presser closes one defender, who offers the pass behind or beside?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-different-angles",
+  "rule": "Two attackers against two defenders from three different services. When one attacker checks short, the other runs at the space behind.",
+  "ask": "When your partner comes short, where do you run?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-create-opportunities",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-different-angles",
+  "rule": "Each attack starts from a different server. Both attackers must be in the box when the final pass or shot comes.",
+  "ask": "How many of you were attacking the box when the ball arrived?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-into-unopposed-finish",
+  "rule": "Beat the defender into either mini goal to earn a second finish on the big goal.",
+  "ask": "Which way was the defender leaning before you changed direction?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-create-opportunities",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-into-unopposed-finish",
+  "rule": "Take on the defender toward either mini goal. Only a goal in the 1v1 earns the finish on the big goal.",
+  "ask": "What did you do to make the defender shift his weight?"
+ },
+ {
+  "card_id": "u9-10-7v7-attacking-finish",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-into-unopposed-finish",
+  "rule": "After scoring in the 1v1, the attacker gets a new ball in the box with only the goalkeeper to beat.",
+  "ask": "Where was the goalkeeper before you shot?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "1",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#1v1-evading-pressure-technical",
+  "rule": "Keep the ball in the circle away from the defender until the whistle. Then break out and score in either mini goal.",
+  "ask": "Where was the pressure before you chose which way to turn?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#positional-possession-and-counter",
+  "rule": "When the defenders win the ball, they attack any of the four mini goals straight away.",
+  "ask": "When you won the ball, which goal was open first?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#positional-possession-and-counter",
+  "rule": "On a regain, the first pass or carry goes toward one of the four mini goals before the possession team can recover.",
+  "ask": "Did your first touch after the regain go forward?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-counter-press",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#positional-possession-and-counter",
+  "rule": "When the possession team loses the ball, the nearest player presses at once while the others block the shots at the closest goals.",
+  "ask": "Who pressed first after we lost the ball, and how quickly?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#positional-possession-2",
+  "rule": "Six keep the ball against four with two players inside. One point each time the agreed number of passes is completed.",
+  "ask": "When the ball goes to one side, who offers the next safe pass?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-attack-retain-possession-or-hold-shape",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#positional-possession-2",
+  "rule": "The two inside players stay at different heights so the ball carrier always has a safe pass.",
+  "ask": "When one inside player comes to the ball, where does the other go?"
+ },
+ {
+  "card_id": "u11-12-9v9-attacking-progress-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#create-attacking-midfield",
+  "rule": "Use a neutral before scoring by dribbling through a gate. If one gate is covered, attack the other.",
+  "ask": "When one gate closed, how quickly did we move the ball to the other?"
+ },
+ {
+  "card_id": "u13-19-11v11-attacking-progress-play",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#create-attacking-midfield",
+  "rule": "Use a neutral before attacking a gate. Recycle through the neutral when the forward route is closed.",
+  "ask": "When the gate was covered, did we force it or use the neutral?"
+ },
+ {
+  "card_id": "u11-12-9v9-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#conditioning-rondo",
+  "rule": "When a defender wins the ball he sprints to the next square. There, two defenders press the ball together.",
+  "ask": "When your teammate presses the ball, which pass do you close?"
+ },
+ {
+  "card_id": "u13-19-11v11-transition-to-defend-counter-press",
+  "watch": "2",
+  "level": "Simpler",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#conditioning-rondo",
+  "rule": "In the 4v2, one defender presses the ball while the other closes the next pass.",
+  "ask": "Which way was your teammate forcing play when you arrived?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-counter-press",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-small-sided-game",
+  "rule": "One-minute 2v2 games: when you lose the ball, press it straight away. Winners move up a field.",
+  "ask": "Who pressed first after we lost the ball?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-defend-regroup",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-small-sided-game",
+  "rule": "When we lose the ball, one player presses and the partner recovers in front of the goal.",
+  "ask": "When your partner pressed, where did you run?"
+ },
+ {
+  "card_id": "u9-10-7v7-transition-to-attack-counterattack-play-forward",
+  "watch": "1",
+  "level": "Game-like",
+  "drill_url": "https://alvcorti.github.io/Ejercicios/library.html#2v2-small-sided-game",
+  "rule": "When we win the ball, attack the mini goal straight away before the other pair recovers.",
+  "ask": "When you won it, did you look at the goal first?"
  }
 ];
