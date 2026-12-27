@@ -59,8 +59,20 @@ function renderFilters() {
   if (EX.some(hasVideo)) h += `<label class="fchk"><input type="checkbox" id="fVid"${F.vid ? " checked" : ""}> With video <small>${EX.filter(hasVideo).length}</small></label>`;
   if (h) h += `<button type="button" class="fclear" id="fClear" hidden>Clear filters</button>`;
   box.innerHTML = h; box.hidden = !h;
-  [["fPlayers", "players"], ["fAge", "age"], ["fObj", "obj"]].forEach(([id, k]) => { const s = $(id); if (s) { s.value = F[k]; s.addEventListener("change", () => { F[k] = s.value; render(); }); } });
-  const fv = $("fVid"); if (fv) fv.addEventListener("change", () => { F.vid = fv.checked; render(); });
+  // A refresh can remove a column or an option. Never apply a filter the coach can no longer see.
+  [["fPlayers", "players"], ["fAge", "age"], ["fObj", "obj"]].forEach(([id, k]) => {
+    const s = $(id);
+    if (!s) { F[k] = ""; return; }
+    if (k === "obj" && F.obj && !objs.includes(F.obj)) {
+      F.obj = objs.find(o => fold(o) === fold(F.obj)) || "";
+    }
+    s.value = F[k];
+    if (!s.value) s.value = F[k] = "";
+    s.addEventListener("change", () => { F[k] = s.value; render(); });
+  });
+  const fv = $("fVid");
+  if (fv) fv.addEventListener("change", () => { F.vid = fv.checked; render(); });
+  else F.vid = false;
   const cl = $("fClear"); if (cl) cl.addEventListener("click", () => { F.players = F.age = F.obj = ""; F.vid = false; renderFilters(); render(); });
 }
 

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Library refresh regression checks</title>
+<h1>Library refresh</h1>
+<pre id="report" role="status">Running…</pre>
+<div hidden>
+  <input id="q"><div id="chips"></div><div id="filters"></div>
+  <div id="libSync" class="libsync" data-auto></div>
+  <span id="nEx"></span><span id="nCat"></span><span id="nVid"></span>
+  <p id="count"></p><div id="grid"></div><p id="empty"></p>
+  <div id="lb"><button id="lbClose"></button></div>
+</div>
+<script>
+// No network requests, cache writes or real exercises. Run directly from a checkout.
+const field = id => document.getElementById(id);
+const report = field("report");
+let csv, offline = false;
+function rows(...lines) {
+  csv = ["Exercise,Image,Category,Players,Age,Objective,Video,Visible", ...lines].join("\n");
+}
+const initial = "Switch,,Game,18,U11-U12,Passing,example.mp4,Yes";
+const second = "Switch B,,Game,8,U11-U12,Pressing,,Yes";
+const other = "Carry,,Game,8,U11-U12,Passing,example.mp4,Yes";
+const hidden = "Switch hidden,,Game,18,U11-U12,Passing,example.mp4,No";
+rows(initial, second, other, hidden);
+Object.defineProperty(window, "localStorage", { value: { getItem() { return null; }, setItem() {} } });
+window.fetch = async () => {
+  if (offline) throw Error("offline");
+  return { ok: true, text: async () => csv };
+};
+</script>
+<script src="../sheet.js"></script>
+<script src="../app.js"></script>
+<script>
+(async () => {
+  const results = [];
+  function check(name, ok) {
+    results.push((ok ? "PASS " : "FAIL ") + name);
+    report.textContent = results.join("\n");
+  }
+  function change(id, value) {
+    const input = field(id);
+    if (typeof value === "boolean") input.checked = value;
+    else input.value = value;
+    input.dispatchEvent(new Event(id === "q" ? "input" : "change"));
+  }
+  const names = () => Array.from(field("grid").querySelectorAll(".ttl"), el => el.textContent).join("|");
+  const refresh = () => FSCSheet.refreshLibrary();
+  await FSCSheet.library();
+  check("Initial load excludes hidden rows", names() === "Switch|Switch B|Carry");
+  field("chips").querySelector('[data-cat="Game"]').click();
+  change("q", "Switch");
+  change("fAge", "U11-U12");
+  change("fPlayers", "20");
+  change("fObj", "Passing");
+  change("fVid", true);
+  await refresh();
+  check("All valid filters preserved", names() === "Switch" && field("fPlayers").value === "20" &&
+    field("fAge").value === "U11-U12" && field("fObj").value === "Passing" && field("fVid").checked);
+  offline = true;
+  await refresh();
+  check("A failed refresh keeps the last results and filters", names() === "Switch" &&
+    field("fVid").checked && field("libSync").classList.contains("bad"));
+  offline = false;
+  rows(initial.replace("Passing", "PASSING"), second, other, hidden);
+  await refresh();
+  check("Exact objective still wins", field("fObj").value === "Passing" && names() === "Switch");
+  rows(initial.replace("Passing", "PASSING"), second, hidden);
+  await refresh();
+  check("Equivalent objective stays selected after a case change", field("fObj").value === "PASSING" && names() === "Switch");
+  rows(initial.replace("Passing", "Pressing"), second, hidden);
+  await refresh();
+  check("Only the missing objective resets", field("fObj").value === "" &&
+    field("fVid").checked && field("fPlayers").value === "20" && names() === "Switch");
+  change("fObj", "Pressing");
+  rows(initial.replace("Passing", "Pressing").replace("example.mp4", ""), second, hidden);
+  await refresh();
+  check("Last visible video removed", !field("fVid") && field("fObj").value === "Pressing" &&
+    names() === "Switch|Switch B");
+  rows(second, "Switch C,,Rondo,6,U11-U12,Finishing,,Yes", "Carry,,Game,8,U11-U12,Pressing,,Yes", hidden);
+  await refresh();
+  check("Only the out-of-range player count resets", field("fPlayers").value === "" &&
+    field("fObj").value === "Pressing" && names() === "Switch B");
+  change("fObj", "Finishing");
+  rows(second, "Switch C,,Rondo,6,U11-U12,Pressing,,Yes", "Carry,,Game,8,U11-U12,Pressing,,Yes", hidden);
+  await refresh();
+  check("Removed objective no longer hides matching results", !field("fVid") && field("fObj").value === "" &&
+    field("fPlayers").value === "" && field("fAge").value === "U11-U12" && names() === "Switch B");
+  check("Search and category retained", field("q").value === "Switch" &&
+    field("chips").querySelector('[aria-pressed="true"]').dataset.cat === "Game");
+  rows("Switch D,,Game,,,,,Yes", hidden);
+  await refresh();
+  check("No hidden constraint when every filter disappears", field("filters").hidden && names() === "Switch D");
+  rows(initial, second, hidden);
+  await refresh();
+  check("Old filters do not return", names() === "Switch|Switch B" && !field("fVid").checked && field("fClear").hidden);
+  change("fObj", "Passing");
+  change("fAge", "U9-U10");
+  check("Genuine empty result remains empty", names() === "" && !field("empty").hidden);
+  field("fClear").click();
+  check("Clear filters recovers both exercises", names() === "Switch|Switch B" && field("empty").hidden);
+  document.title = results.some(line => line.startsWith("FAIL")) ? "FAIL" : "PASS";
+})().catch(err => { report.textContent += "\nERROR " + err; document.title = "ERROR"; });
+</script>
+</html>
