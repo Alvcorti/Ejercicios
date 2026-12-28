@@ -11,18 +11,20 @@
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
 <link rel="stylesheet" href="sessions.css?v=10">
+<link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
+<button type="button" class="skip" aria-controls="mainContent">Skip to main content</button>
 <nav class="topnav" aria-label="Main">
   <a class="brand" href="index.html"><img src="logo.png" srcset="thumbs/logo-96.png 96w, thumbs/logo-400.png 400w" sizes="40px" alt="" class="logo" onerror="if(this.hasAttribute('srcset'))this.removeAttribute('srcset');else this.remove()"><span id="clubName">Firebirds SC</span></a>
 </nav>
 <div class="crumbs" id="crumbs" aria-live="polite"></div>
 
-<main class="mwrap">
+<main id="mainContent" tabindex="-1" class="mwrap">
   <p class="libsync noprint" id="libSync" data-auto hidden></p>
   <!-- THIS WEEK'S SESSION -->
   <section id="weekView" class="msec" hidden>
-    <div class="sechead"><h2 id="weekTitle">This week's session</h2><p>The club's session for this week, ready to run. Use the week list to see previous sessions.</p></div>
+    <div class="sechead"><h1 id="weekTitle">This week's session</h1><p>The club's session for this week, ready to run. Use the week list to see previous sessions.</p></div>
     <div class="sbar">
       <label class="fsel"><span>Week</span><select id="weekPick"></select></label>
       <button type="button" class="btn ghost noprint" id="weekPrint">Print / Save as PDF</button>
@@ -32,7 +34,7 @@
 
   <!-- BUILD MY SESSION -->
   <section id="buildView" class="msec" hidden>
-    <div class="sechead"><h2>Build my session</h2><p>Choose your age group, how many players you have and the concept you want to work on. We pick exercises from the library and put them in order, from warm-up to game.</p></div>
+    <div class="sechead"><h1>Build my session</h1><p>Choose your age group, how many players you have and the concept you want to work on. We pick exercises from the library and put them in order, from warm-up to game.</p></div>
     <form class="bform noprint" id="bForm">
       <label class="fsel"><span>Age group</span><select id="bAge"></select></label>
       <label class="fsel"><span>I have</span><select id="bPlayers"></select></label>
@@ -43,7 +45,7 @@
     </form>
     <div id="bPin"></div>
     <div class="sbar" id="bBar" hidden>
-      <p class="note" id="bNote"></p>
+      <p class="note" id="bNote" role="status"></p>
       <button type="button" class="btn ghost noprint" id="bAgain">Generate again</button>
       <button type="button" class="btn ghost noprint" id="bPrint">Print / Save as PDF</button>
     </div>
@@ -62,8 +64,9 @@
 <script src="learning-data.js"></script>
 <script src="thumbs/index.js"></script>
 <script src="sheet.js?v=9"></script>
-<script src="menu.js?v=8"></script>
-<script src="sessions.js?v=19"></script>
-<script src="zoom.js?v=6"></script>
+<script src="menu.js?v=9"></script>
+<script src="coach-ui.js?v=1"></script>
+<script src="sessions.js?v=20"></script>
+<script src="zoom.js?v=7"></script>
 </body>
 </html>

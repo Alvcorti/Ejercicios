@@ -69,7 +69,7 @@ function renderFilters() {
   const fv = $("fVid");
   if (fv) fv.addEventListener("change", () => { F.vid = fv.checked; render(); });
   else F.vid = false;
-  const cl = $("fClear"); if (cl) cl.addEventListener("click", () => { F.players = F.age = F.obj = ""; F.vid = false; renderFilters(); render(); });
+  const cl = $("fClear"); if (cl) cl.addEventListener("click", () => { F.players = F.age = F.obj = ""; F.vid = false; renderFilters(); render(); q.focus(); });
 }
 
 // Pitch-side summary: the key facts a coach needs before reading the full description.
@@ -96,11 +96,11 @@ function render() {
   $("empty").hidden = list.length > 0;
   $("empty").textContent = "No exercises match your search.";
   grid.innerHTML = list.map(e => `<article class="card">
-    <button type="button" class="thumb" data-view="${e.i}" aria-label="View ${esc(e.name)}">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, CARD_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async">` : ""}</button>
+    <button type="button" class="thumb" data-view="${e.i}" aria-label="Preview ${esc(e.name)}">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, CARD_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async">` : ""}</button>
     <div class="info"><h3 class="ttl">${esc(e.name)}</h3>
       <div class="tags"><span class="cat">${esc(e.cat)}</span>${hasVideo(e) ? '<span class="badge">▶ Video</span>' : ""}</div>
       ${e.players || e.dur ? `<p class="meta">${[e.players && esc(e.players) + " players", e.dur && esc(e.dur)].filter(Boolean).join(" · ")}</p>` : ""}
-      <div class="acts"><button type="button" class="btn ghost" data-view="${e.i}">View</button>${imgSrc(e) ? `<a class="btn" href="${esc(imgSrc(e))}" download="${esc(e.img.split("/").pop())}">Download</a>` : ""}</div>
+      <div class="acts"><button type="button" class="btn ghost" data-view="${e.i}" aria-label="View ${esc(e.name)}">View</button>${imgSrc(e) ? `<a class="btn" aria-label="Download ${esc(e.name)}" href="${esc(imgSrc(e))}" download="${esc(e.img.split("/").pop())}">Download</a>` : ""}</div>
     </div></article>`).join("");
 }
 
@@ -160,7 +160,9 @@ lb.addEventListener("keydown", ev => {
   else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
 });
 
-chips.addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (!b) return; cat = b.dataset.cat; renderChips(); render(); });
+chips.addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (!b) return; cat = b.dataset.cat;
+  chips.querySelectorAll(".chip").forEach(chip => chip.setAttribute("aria-pressed", chip === b));
+  render(); });
 q.addEventListener("input", render);
 grid.addEventListener("click", ev => { const v = ev.target.closest("[data-view]"); if (v) openLb(EX[+v.dataset.view]); });
 $("lbClose").addEventListener("click", closeLb);

@@ -1,0 +1,108 @@
+/* Coach pages only. Keep print layouts and course pages independent. */
+@media print { .skip { display: none } }
+@media screen {
+:root {
+  --action-text: light-dark(#ac0804, #ff8983);
+  --control-edge: light-dark(#838383, #808087);
+}
+.skip {
+  position: fixed; top: -100vh; left: 12px; z-index: 50;
+  padding: 12px 18px; border-radius: 10px; border: 0;
+  background: white; color: #141414; font: 700 16px Karla, sans-serif;
+}
+.skip:focus { top: 8px }
+.sechead h1 { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.15; margin: 0 0 8px }
+.sechead { margin-bottom: 20px }
+.fsel { gap: 5px }
+/* Native macOS menu styling can override the 44px minimum height. */
+@media (forced-colors: none) {
+  .fsel select, .sxorg select {
+    -webkit-appearance: none; appearance: none; padding-right: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%237c7c7c' stroke-width='2'/%3E%3C/svg%3E");
+    background-position: right 10px center; background-size: 16px; background-repeat: no-repeat;
+  }
+}
+.fsel select, .momatch input, .sxorg select, .search, .mocard textarea {
+  font-size: 16px; border-color: var(--control-edge);
+}
+.fchk, .btn.ghost, .chip, .seg, .seg button, .pick button, .weeks button,
+.acts button, .morate button, .mofocusopts button, .dopts button, .sxorg-list label {
+  border-color: var(--control-edge);
+}
+.chip, .sxswap, .dagain, .sxdesc summary, .modesc summary { min-height: 44px }
+.sxdesc summary { padding-block: 9px }
+.btn { text-align: center; padding-block: 8px; overflow-wrap: anywhere }
+.acts, .sbar, .moactions { row-gap: 10px }
+.btn.ghost, .chip, .seg button, .weeks button, .morate button { font-weight: 700 }
+.chip[aria-pressed=true] small { color: white }
+.fclear, .phasecard .pn, .sopinfo .tag, .roles .rn, .scheme td:first-child, .five b {
+  color: var(--action-text);
+}
+.idcard .num { color: #ff8983 }
+.spinok, .mostatus { color: light-dark(#176b31, #78d996) }
+.split .c-psy { color: #141414 }
+.split .c-phys { background: #666 }
+.quick a, .burger, .dclose { border-color: #777 }
+.door h2 { line-height: 1.2; overflow-wrap: anywhere }
+.quick a { text-align: center; justify-content: center }
+#bN { gap: 0; flex-wrap: nowrap }
+#bN button { flex: 1; padding-inline: 8px }
+#bN button[aria-checked=true], .seg button[aria-pressed=true] {
+  background: var(--red); border-color: var(--red); color: white;
+}
+#bN button[aria-checked=true] { border-radius: 0 }
+.sxorg { margin-bottom: 10px }
+.sxorg-list { margin-bottom: 0 }
+button.bigfield, button.mini { display: block; width: 100%; border: 0; cursor: zoom-in }
+.step button.mini { width: calc(100% + 8px) }
+.roles li { display: block; padding: 0 }
+.roles button {
+  display: grid; width: 100%; grid-template-columns: 64px 1fr; gap: 10px;
+  padding: 10px 8px; border: 0; border-radius: inherit; background: transparent;
+  text-align: left; cursor: pointer; color: inherit; font: inherit;
+}
+.roles button b { color: var(--ink); font-size: 16px }
+.roles button[aria-pressed=true] { box-shadow: inset 4px 0 var(--action-text) }
+.drawer a[aria-current] { text-decoration: underline; text-underline-offset: 4px }
+
+/* A two-colour ring stays visible over red controls and dark or light photos. */
+body :is(a,button,input,textarea,select,summary,[tabindex="0"]):focus-visible,
+.drawer :focus-visible, #lbImg:focus-visible {
+  outline: 3px solid #fff; outline-offset: 1px; box-shadow: 0 0 0 6px #101011;
+}
+body :is(.drawer a,.drawer summary,.thumb,.chip,.weeks button,#bN button,[data-zoom]):focus-visible,
+#lbImg:focus-visible {
+  outline-offset: -5px; box-shadow: inset 0 0 0 7px #101011;
+}
+.thumb { position: relative }
+#lbImg:focus-visible { outline: 3px solid #101011; outline-offset: -4px }
+.thumb:focus-visible::after {
+  outline: 3px solid white; outline-offset: -7px; border: 5px solid #101011;
+}
+.thumb:focus-visible::after { content: ""; position: absolute; inset: 0 }
+@media (forced-colors: active) {
+  body :focus-visible, #lbImg:focus-visible { outline: 3px solid Highlight !important }
+}
+@media (max-width: 700px), (max-height: 620px) {
+  .bar { position: static }
+}
+@media (min-width: 701px) and (min-height: 621px) {
+  .grid :focus { scroll-margin-top: 250px }
+}
+@media (max-width: 600px) {
+  .door { padding: 20px }
+  .search, .bform .btn, .sbar .btn, .sbar .fsel, .bform .fsel { flex: 1 1 100%; max-width: 100% }
+  .filters .fsel { flex: 1 1 140px }
+  .filters .fsel:has(#fObj) { flex-basis: 100% }
+  .sbar, .bform, .mopick { gap: 10px }
+  .bform, .mopick, .mofocus, .moprio, .sx { padding: 14px }
+  .sx { gap: 12px }
+  .sxinfo { grid-column: 1 / -1 }
+  .sxswap, .sxorg select, .lbbar .btn { max-width: 100% }
+  .sxswap { width: 100% }
+  .grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door:hover { transform: none }
+}
+}

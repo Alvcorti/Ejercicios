@@ -116,7 +116,7 @@ const shownOpt = o => !o.url || (LIB_STATE === "ok" && !!drillOf(o.url) && drill
 // How wide the drill diagram shows in Post-Game (match-observation.css .mopost): one column up to 900 px.
 const DRILL_SIZES = "(max-width: 900px) calc(90vw - 40px), (max-width: 1240px) calc(50vw - 50px), 570px";
 const drillHTML = (d, alt) => `<figure class="modrill">
-    <img ${window.FSCSheet.pic({ img: d.img }, DRILL_SIZES, [480, 960])} alt="${esc("Diagram: " + (d.name || alt))}" data-zoom loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
+    <img ${window.FSCSheet.pic({ img: d.img }, DRILL_SIZES, [480, 960])} alt="${esc("Diagram: " + (d.name || alt))}" data-zoom role="button" tabindex="0" aria-label="${esc('Enlarge diagram for ' + (d.name || alt))}" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true">
     <figcaption><span>Library drill${d.name ? ": <b>" + esc(d.name) + "</b>" : ""} · tap to enlarge</span><a href="${esc(d.href)}" target="_blank" rel="noopener">Open in the library ↗</a></figcaption>
   </figure>`;
 
@@ -224,10 +224,21 @@ $("moMatch").addEventListener("change", e => {
   if (e.target.id === "mOpp") { if (hasContent(draft)) save(); return; }   // the opponent is a label, not a new match
   lastSaved = null; draft = draftOf(); refreshDraftUI();
 });
+function syncChoices(group, selected) {
+  const buttons = [...group.querySelectorAll('button[role="radio"]')];
+  const current = buttons.find(selected);
+  buttons.forEach(b => {
+    b.setAttribute("aria-checked", b === current);
+    b.tabIndex = b === (current || buttons[0]) ? 0 : -1;
+  });
+}
+function syncRatings() {
+  document.querySelectorAll(".morate").forEach(group =>
+    syncChoices(group, b => draft.ratings[+b.dataset.rate] === b.dataset.val));
+}
 // Shows another match's notes without rebuilding the page, so the field the coach is moving to stays in place.
 function refreshDraftUI() {
   document.querySelectorAll("[data-note]").forEach(t => { t.value = draft.notes[+t.dataset.note] || ""; });
-  document.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-checked", draft.ratings[+b.dataset.rate] === b.dataset.val));
   if (view === "post") renderPost();
   renderMatch(); renderLegacy(); saveState(STORAGE_OK);
 }
@@ -287,8 +298,10 @@ function render() {
   $("moSource").textContent = card.source_reference ? "Source: " + card.source_reference : "";
 }
 function renderPost() {
+  syncRatings();
   $("moFocus").innerHTML = [0, 1].map(i => `<button type="button" role="radio" data-focus="${i}" aria-checked="${draft.focus === i}">
       <b>Watch ${i + 1}</b><span>${esc(card["watch_" + (i + 1)])}</span></button>`).join("");
+  syncChoices($("moFocus"), x => +x.dataset.focus === draft.focus);
   $("moPriority").value = draft.priority || "";
   renderSugg();
 }
@@ -385,13 +398,13 @@ $("moWatches").addEventListener("click", e => {
   const b = e.target.closest("[data-rate]"); if (!b) return;
   const i = +b.dataset.rate, v = b.dataset.val;
   draft.ratings[i] = draft.ratings[i] === v ? null : v; draft.alt[i] = 0; suggNote = ""; save();
-  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x.dataset.val === draft.ratings[i]));
+  syncRatings();
   if (draft.focus === i) renderSugg();
 });
 $("moFocus").addEventListener("click", e => {
   const b = e.target.closest("[data-focus]"); if (!b) return;
   draft.focus = +b.dataset.focus; suggNote = ""; save();   // the priority the coach wrote is kept as it is
-  $("moFocus").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.focus === draft.focus));
+  syncChoices($("moFocus"), x => +x.dataset.focus === draft.focus);
   renderSugg();
 });
 // Post-Game only: fix the drill shown, with its rule and question, in the next session (this device only, no notes).
@@ -413,7 +426,7 @@ $("moSugg").addEventListener("click", e => {
   if (!e.target.closest("#moAlt") || (draft.focus !== 0 && draft.focus !== 1)) return;
   draft.alt[draft.focus] = (draft.alt[draft.focus] || 0) + 1; suggNote = ""; save();
   renderSugg();
-  const h = $("moSugg").querySelector("h4"); if (h) h.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const h = $("moSugg").querySelector("h4"); if (h) h.scrollIntoView({ block: "nearest", behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 $("moPriority").addEventListener("input", e => { draft.priority = e.target.value; save(); });
 $("moUse").addEventListener("click", () => {

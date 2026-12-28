@@ -36,7 +36,7 @@ function exHTML(e, n, swap, extra = "", swapOff = "") {
     : /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   return `<article class="sx">
     <div class="sxn">${n}</div>
-    <div class="sxpic">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, SX_SIZES, [480, 960])} alt="${esc(e.name)}" loading="lazy" decoding="async" data-zoom title="Tap to enlarge">` : ""}</div>
+    <div class="sxpic">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, SX_SIZES, [480, 960])} alt="${esc(e.name)}" loading="lazy" decoding="async" data-zoom role="button" tabindex="0" aria-label="Enlarge diagram for ${esc(e.name)}" title="Tap to enlarge">` : ""}</div>
     <div class="sxinfo">
       <span class="cat">${esc(e.cat)}</span>
       <h3>${esc(e.name)}</h3>
@@ -165,10 +165,17 @@ function readForm() {
   const on = $("bN").querySelector('[aria-checked="true"]');
   return asFilters({ age: $("bAge").value, players: $("bPlayers").value, obj: $("bObj").value, n: on ? on.dataset.n : B.n });
 }
+function selectCount(n) {
+  $("bN").querySelectorAll("button").forEach(x => {
+    const active = +x.dataset.n === n;
+    x.setAttribute("aria-checked", active);
+    x.tabIndex = active ? 0 : -1;
+  });
+}
 function setForm(f) {
   f = asFilters(f);
   $("bAge").value = f.age; $("bPlayers").value = f.players; $("bObj").value = f.obj;
-  $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", +x.dataset.n === f.n));
+  selectCount(f.n);
 }
 const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a[k]) === String(b[k]));
 // True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
@@ -420,12 +427,12 @@ function initForm() {
   showBuilt();
 }
 // Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
-$("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; $("bN").querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b)); refreshBuild(); });
+$("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; selectCount(+b.dataset.n); refreshBuild(); });
 $("bForm").addEventListener("change", e => {
   if (e.target.id === "bTarget") { TARGET = e.target.value; clearSheet(); refreshBuild(); return; }   // the target only changes the time summary
   refreshBuild();
 });
-$("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: "smooth", block: "start" }); });
+$("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
 $("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
 $("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
