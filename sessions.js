@@ -301,11 +301,22 @@ function conceptCount(list, b) {
 }
 const tagFor = x => x.kind === "pinned" ? `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}${B.obj && !fitsObj(x.e, B) ? ` · not ${B.obj}` : ""}`
   : B.obj ? (fitsObj(x.e, B) ? `Works on ${B.obj}` : `General exercise · not ${B.obj}`) : "";
+function organisationHTML(sq, j, current) {
+  const prompt = `Uses ${sq.active} of your ${sq.have} players. How will everybody take part?`;
+  return `<div class="sxorg noprint">
+    <label class="sxorg-menu"><span>${prompt}</span>
+      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === current ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>
+    </label>
+    <fieldset class="sxorg-list"><legend>${prompt}</legend>
+      ${sq.options.map(o => `<label><input type="radio" name="org-${j}" data-org="${j}" value="${esc(o)}"${o === current ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}
+    </fieldset>
+  </div>`;
+}
 function itemExtra(x, j) {
   const sq = squad(x.e, B), reason = mismatch(x), tag = reason ? `Check ${reason} · library updated` : tagFor(x);
   return (tag ? `<p class="${reason ? "note warn" : "sxtag " + x.kind}">${esc(tag)}</p>` : "") +
-    (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") + (sq ? `<label class="sxorg noprint"><span>Uses ${sq.active} of your ${sq.have} players. How will everybody take part?</span>
-      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === x.org ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "");
+    (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") +
+    (sq ? organisationHTML(sq, j, x.org) : "");
 }
 function showBuilt() {
   // Only restore an organisation that is still offered for this drill and squad.
@@ -406,6 +417,11 @@ $("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
 $("bBody").addEventListener("change", e => {
   const s = e.target.closest("[data-org]"); if (!s || pending()) return;
+  // Keep the choice when resizing switches between the list and the menu.
+  $("bBody").querySelectorAll(`[data-org="${s.dataset.org}"]`).forEach(control => {
+    if (control.type === "radio") control.checked = control.value === s.value;
+    else control.value = s.value;
+  });
   built[+s.dataset.org].org = s.value; clearSheet(); refreshBuild();
 });
 $("bPin") && $("bPin").addEventListener("click", e => {
