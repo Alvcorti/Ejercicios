@@ -272,6 +272,26 @@ function timeInfo(list) {
       (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
 }
 const orgNeeded = () => built.map((x, j) => ({ x, j, sq: squad(x.e, B) })).filter(o => o.sq && !o.x.org);
+// A published drill can keep its ID while its requirements change. Keep the
+// coach's plan visible, but apply the same checks as a new build before printing.
+function mismatch(x) {
+  if (!fitsPlayers(x.e, B)) return "player count";
+  if (!fitsAge(x.e, B)) return "age group";
+  // A general exercise or a Post-Game block can intentionally be off topic.
+  if (x.kind === "match" && !fitsObj(x.e, B)) return "concept";
+  return "";
+}
+// The print button and the browser's own print command must agree.
+function printBlocker() {
+  if (pending()) return "The filters changed. Build the session again before printing it.";
+  if (!built.length) return "Build a session first, then print it.";
+  for (const x of built) {
+    const reason = mismatch(x);
+    if (reason) return `${x.e.name} no longer matches the selected ${reason}. Generate the session again before printing.`;
+  }
+  const orgs = orgNeeded();
+  return orgs.length ? `Before printing, choose how all ${B.players} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.` : "";
+}
 // One count for the summary, the warnings and the PDF: how many exercises of the plan work on the concept. Each one is
 // checked against the concept whatever its origin (chosen for it, general, or the block fixed from a match); kind only
 // says where a block comes from and what the coach can do with it.
@@ -280,14 +300,29 @@ function conceptCount(list, b) {
   return { on, general: list.filter(x => x.kind === "general" && off(x)).length, pinnedOff: list.filter(x => x.kind === "pinned" && off(x)).length };
 }
 const tagFor = x => x.kind === "pinned" ? `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}${B.obj && !fitsObj(x.e, B) ? ` · not ${B.obj}` : ""}`
-  : x.kind === "match" ? `Works on ${B.obj}` : x.kind === "general" ? `General exercise · not ${B.obj}` : "";
+  : B.obj ? (fitsObj(x.e, B) ? `Works on ${B.obj}` : `General exercise · not ${B.obj}`) : "";
+function organisationHTML(sq, j, current) {
+  const prompt = `Uses ${sq.active} of your ${sq.have} players. How will everybody take part?`;
+  return `<div class="sxorg noprint">
+    <label class="sxorg-menu"><span>${prompt}</span>
+      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === current ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>
+    </label>
+    <fieldset class="sxorg-list"><legend>${prompt}</legend>
+      ${sq.options.map(o => `<label><input type="radio" name="org-${j}" data-org="${j}" value="${esc(o)}"${o === current ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}
+    </fieldset>
+  </div>`;
+}
 function itemExtra(x, j) {
-  const sq = squad(x.e, B), tag = tagFor(x);
-  return (tag ? `<p class="sxtag ${x.kind}">${esc(tag)}</p>` : "") +
-    (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") + (sq ? `<label class="sxorg noprint"><span>Uses ${sq.active} of your ${sq.have} players. How will everybody take part?</span>
-      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === x.org ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "");
+  const sq = squad(x.e, B), reason = mismatch(x), tag = reason ? `Check ${reason} · library updated` : tagFor(x);
+  return (tag ? `<p class="${reason ? "note warn" : "sxtag " + x.kind}">${esc(tag)}</p>` : "") +
+    (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") +
+    (sq ? organisationHTML(sq, j, x.org) : "");
 }
 function showBuilt() {
+  // Only restore an organisation that is still offered for this drill and squad.
+  for (const x of built) {
+    if (x.org && !squad(x.e, B)?.options.includes(x.org)) x.org = "";
+  }
   renderPin();
   if (MISS && !built.length) {
     $("bBody").innerHTML = `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}
@@ -306,8 +341,8 @@ function showBuilt() {
 }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
-  const stale = pending(), cc = conceptCount(built, B);
-  const orgs = orgNeeded(), short = B.obj && !MISS && cc.on < B.n && built.length < B.n;
+  const stale = pending(), blocker = printBlocker(), cc = conceptCount(built, B);
+  const short = B.obj && !MISS && cc.on < B.n && built.length < B.n;
   // A shorter plan isn't always for lack of exercises (e.g. the block from the match was removed): then say so.
   const spare = short && !REMOVED.length ? poolFor("match", B).filter(e => !usedEx().includes(e)).length : 0;
   $("bBar").hidden = !built.length && !MISS && !REMOVED.length;
@@ -317,20 +352,19 @@ function refreshBuild() {
     note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${cc.on} work${cc.on === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${cc.general ? `, ${cc.general} general (not ${esc(B.obj)})` : ""}${cc.pinnedOff ? `, ${cc.pinnedOff} from your match (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
     if (short && spare) note += `<br><b>Your plan has ${built.length} of ${B.n} exercises.</b> Press <b>Generate again</b> to complete it with ${esc(B.obj)} exercises.`;
     else if (short) note += `<br><b>Only ${cc.on} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
-    if (orgs.length) note += `<br><b>Before printing:</b> choose how all ${esc(B.players)} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`;
+    if (blocker) note += `<br><b>${esc(blocker)}</b>`;
   }
   if (REMOVED.length) note += (note ? "<br>" : "") + `<b>Taken out of your plan:</b> ${REMOVED.map(esc).join(", ")}. ${REMOVED.length === 1 ? "It is" : "They are"} no longer published in the library. Press <b>Generate again</b> to fill the gap.`;
   $("bNote").innerHTML = note;
-  $("bNote").classList.toggle("warn", stale || !!orgs.length);
+  $("bNote").classList.toggle("warn", stale || (!!built.length && !!blocker));
   $("bBody").classList.toggle("stale", stale);
-  $("bPrint").disabled = stale || !built.length || !!orgs.length;
+  $("bPrint").disabled = !!blocker;
   $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix]").forEach(b => { b.disabled = stale; });
   if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale; });
   saveBuild();
 }
 // The plan the builder can print: only one that matches the filters on screen and is ready to run.
 function buildPrint() {
-  if (!built.length || pending() || orgNeeded().length) return null;
   const T = timeInfo(built), cc = conceptCount(built, B);
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
     title: B.obj ? B.obj + " session" : "Training session", notes: "",
@@ -383,6 +417,11 @@ $("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
 $("bBody").addEventListener("change", e => {
   const s = e.target.closest("[data-org]"); if (!s || pending()) return;
+  // Keep the choice when resizing switches between the list and the menu.
+  $("bBody").querySelectorAll(`[data-org="${s.dataset.org}"]`).forEach(control => {
+    if (control.type === "radio") control.checked = control.value === s.value;
+    else control.value = s.value;
+  });
   built[+s.dataset.org].org = s.value; clearSheet(); refreshBuild();
 });
 $("bPin") && $("bPin").addEventListener("click", e => {
@@ -441,10 +480,8 @@ function printHTML(p) {
 // What this view would print now, worked out from the route and the plan on screen (never kept between views).
 function currentPrint() {
   if (isBuildRoute()) {
-    const orgs = !pending() && built.length ? orgNeeded() : [];
-    return { plan: buildPrint(), empty: pending() ? "The filters changed. Build the session again before printing it."
-      : orgs.length ? `Before printing, choose how all ${B.players} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.`
-      : "Build a session first, then print it." };
+    const empty = printBlocker();
+    return { plan: empty ? null : buildPrint(), empty };
   }
   if (!$("weekView").hidden && SESS_READY) {
     const W = weekPlan(curAge(), curWeekKey());
@@ -510,7 +547,8 @@ window.addEventListener("fsc:library", ev => {
   built = built.map(x => { const e = byName(x.e.id); if (!e) gone.push(x.e.name); return e ? Object.assign(x, { e }) : null; }).filter(Boolean);
   REMOVED = REMOVED.concat(gone.filter(n => !REMOVED.includes(n)));
   fillObj();
-  if (isBuildRoute()) showBuilt(); else renderWeek(curAge(), curWeekKey());
+  showBuilt();
+  if (!isBuildRoute()) renderWeek(curAge(), curWeekKey());
 });
 start(false);
 }
