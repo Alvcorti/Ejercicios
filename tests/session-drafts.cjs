@@ -117,6 +117,34 @@ test("unchanged draft restores the organisation and current form separately", as
   assert.equal(pending.ui.bPrint.disabled, true);
   assert.match(pending.print(), /filters changed/);
 });
+test("the compact list and wide menu share one choice per exercise", async () => {
+  const page = await visit(library("6"));
+  page.build();
+  const body = page.ui.bBody;
+  const radios = [...body.innerHTML.matchAll(/type="radio" name="org-0" data-org="0" value="([^"]+)"/g)]
+    .map(([, value]) => ({ type: "radio", value, dataset: { org: "0" } }));
+  assert.equal(radios.length, 3);
+  const menu = { type: "select-one", value: "", dataset: { org: "0" } };
+  body.querySelectorAll = selector => selector === '[data-org="0"]' ? [menu, ...radios] : [];
+  function choose(control) {
+    body.closest = () => control;
+    body.dispatchEvent(new Event("change"));
+  }
+  choose(radios[2]);
+  assert.equal(menu.value, "6 play, the other 6 work at another station");
+  assert.equal(page.saved().items[0].org, menu.value);
+  assert.match(page.print(), /6 play, the other 6 work at another station/);
+  menu.value = radios[0].value;
+  choose(menu);
+  assert.deepEqual(radios.map(r => r.checked), [true, false, false]);
+  const restored = await visit(library("6"), page.saved());
+  assert.match(restored.ui.bBody.innerHTML, /value="2 groups of 6 at the same time" checked/);
+  assert.match(restored.print(), /2 groups of 6 at the same time/);
+  menu.value = "";
+  choose(menu);
+  assert.ok(radios.every(r => !r.checked));
+  assert.equal(page.ui.bPrint.disabled, true);
+});
 for (const mode of ["refresh", "restore"]) {
   async function change(csv) {
     const page = await ready();
