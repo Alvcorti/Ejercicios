@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Coach keyboard checks</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../coach-ui.css">
+<body data-page="library">
+<button type="button" class="skip" aria-controls="content">Skip to main content</button>
+<nav class="topnav"></nav>
+<main id="content" tabindex="-1">
+  <div role="radiogroup" aria-label="Exercises">
+    <button role="radio" aria-checked="true">2</button>
+    <button role="radio" aria-checked="false" tabindex="-1" disabled>3</button>
+    <button role="radio" aria-checked="false" tabindex="-1">4</button>
+  </div>
+  <button class="bigfield" aria-label="Enlarge board"><svg viewBox="0 0 10 5" width="100" height="50"></svg></button>
+  <img data-zoom role="button" tabindex="0" alt="Example diagram" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+  <pre id="report" aria-live="polite">Running…</pre>
+</main>
+<aside inert>Already inactive</aside>
+<script src="../menu.js"></script>
+<script src="../coach-ui.js"></script>
+<script src="../zoom.js"></script>
+<script>
+// Open this file in a browser. No sheet, saved session or network access required.
+(async () => {
+  const find = s => document.querySelector(s);
+  const active = () => document.activeElement;
+  const key = (key, shiftKey = false) => active().dispatchEvent(
+    new KeyboardEvent("keydown", { key, shiftKey, bubbles: true, cancelable: true }));
+  const checks = [];
+  function check(name, passed) {
+    if (!passed) throw Error(name);
+    checks.push(name);
+  }
+  const main = find("main"), burger = find(".burger"), drawer = find("#drawer");
+  const hash = location.hash;
+  find(".skip").click();
+  check("Skip preserves the route", active() === main && location.hash === hash);
+  burger.click();
+  check("Menu isolates the page", main.inert && active() === find(".dclose"));
+  check("Current page marked", drawer.querySelector('a[aria-current="page"]')?.getAttribute("href") === "library.html");
+  key("Tab", true);
+  check("Backwards wrap", drawer.contains(active()) && active() !== find(".dclose"));
+  key("Tab");
+  check("Forwards wrap", active() === find(".dclose"));
+  key("Escape");
+  check("Menu returns focus", active() === burger && !main.inert);
+  burger.click();
+  await new Promise(resolve => setTimeout(resolve, 300));
+  check("Immediate reopen survives the close timer", !drawer.hidden && main.inert);
+  key("Escape");
+
+  const options = [...main.querySelectorAll('[role="radio"]')];
+  let clicked;
+  options.forEach(option => option.addEventListener("click", () => { clicked = option; }));
+  options[0].focus();
+  key("ArrowRight");
+  check("Arrow skips disabled options", active() === options[2] && clicked === active());
+  key("ArrowDown");
+  check("Radio navigation wraps", active() === options[0] && clicked === active());
+  key("End");
+  check("End selects last", active() === options[2]);
+  key("Home");
+  check("Home selects first", active() === options[0]);
+
+  for (const diagram of [find(".bigfield"), find("img")]) {
+    diagram.focus();
+    if (diagram.matches("img")) key("Enter");
+    else diagram.click();
+    check("Zoom " + diagram.tagName, main.inert && active() === find(".zoomx"));
+    check("Tab stays inside zoom", !key("Tab") && active() === find(".zoomx"));
+    key("Escape");
+    check("Zoom restores focus and inert state", active() === diagram && !main.inert && find("aside").inert);
+  }
+  document.title = "PASS " + checks.length;
+  find("#report").textContent = document.title + "\n" + checks.join("\n");
+})().catch(error => {
+  document.title = "FAIL";
+  document.querySelector("#report").textContent = error.message;
+});
+</script>
+</body>
+</html>
