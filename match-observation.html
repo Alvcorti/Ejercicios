@@ -11,17 +11,19 @@
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
 <link rel="stylesheet" href="match-observation.css?v=7">
+<link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="observation">
+<button type="button" class="skip" aria-controls="mainContent">Skip to main content</button>
 <nav class="topnav" aria-label="Main">
   <a class="brand" href="index.html"><img src="logo.png" srcset="thumbs/logo-96.png 96w, thumbs/logo-400.png 400w" sizes="40px" alt="" class="logo" onerror="if(this.hasAttribute('srcset'))this.removeAttribute('srcset');else this.remove()"><span id="clubName">Firebirds SC</span></a>
 </nav>
 <div class="crumbs" id="crumbs" aria-live="polite"></div>
 
-<main class="mwrap">
+<main id="mainContent" tabindex="-1" class="mwrap">
   <section class="msec" id="moView">
     <div class="sechead">
-      <h2 id="moTitle">Pre-Game</h2>
+      <h1 id="moTitle">Pre-Game</h1>
       <p id="moLede"></p>
     </div>
 
@@ -84,9 +86,10 @@
 <script src="learning-data.js"></script>
 <script src="thumbs/index.js"></script>
 <script src="sheet.js?v=9"></script>
-<script src="menu.js?v=8"></script>
+<script src="menu.js?v=9"></script>
+<script src="coach-ui.js?v=1"></script>
 <script src="match-observation-data.js?v=7"></script>
-<script src="match-observation.js?v=13"></script>
-<script src="zoom.js?v=6"></script>
+<script src="match-observation.js?v=14"></script>
+<script src="zoom.js?v=7"></script>
 </body>
 </html>

@@ -34,13 +34,15 @@
 @media(max-width:700px){.doors{grid-template-columns:1fr}.doors>:last-child:nth-child(odd){grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="home">
+<button type="button" class="skip" aria-controls="mainContent">Skip to main content</button>
 <nav class="topnav" aria-label="Main">
   <a class="brand" href="index.html"><img src="logo.png" srcset="thumbs/logo-96.png 96w, thumbs/logo-400.png 400w" sizes="40px" alt="" class="logo" onerror="if(this.hasAttribute('srcset'))this.removeAttribute('srcset');else this.remove()"><span id="clubName">Firebirds SC</span></a>
 </nav>
 
-<main class="home">
+<main id="mainContent" tabindex="-1" class="home">
   <img class="crest" src="logo.png" srcset="thumbs/logo-400.png 400w, logo.png 500w" sizes="(max-width: 722px) 130px, (max-width: 1055px) 18vw, 190px" alt="Club crest">
   <p class="club" id="clubLine">FIREBIRDS SC</p>
   <h1>Coaching Platform</h1>
@@ -100,7 +102,8 @@ window.FSCSheet && window.FSCSheet.library().then(L => {
   document.getElementById("homeCounts").textContent = L.visible.length + " exercises · " + v + " with video";
 }).catch(() => {});
 </script>
-<script src="menu.js?v=8"></script>
+<script src="menu.js?v=9"></script>
+<script src="coach-ui.js?v=1"></script>
 <script>
 { const C = window.CONFIG || {}; if (C.club) { document.getElementById("clubName").textContent = C.club; document.getElementById("clubLine").textContent = C.club.toUpperCase(); } }
 </script>

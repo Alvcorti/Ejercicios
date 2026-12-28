@@ -43,11 +43,14 @@
     <details class="lvl1" id="lpMenu"${onLearn ? " open" : ""}><summary>Learning Path${caret}</summary><ul class="lplist"><li><span class="muted-li">Loading modules…</span></li></ul></details>`;
   document.body.append(shade, drawer);
 
+  drawer.querySelector("a.lvl1.on")?.setAttribute("aria-current", "page");
   const mark = () => drawer.querySelectorAll("[data-route]").forEach(a => {
     const on = a.dataset.obs ? onObs && (current() || "pre").split("/")[0] === a.dataset.route
       // a week (sessions "#week-2/2026-12-07", methodology "#guide-2-w3") still marks its age group
       : (a.dataset.learn ? onLearn : a.dataset.sess ? onSess : onMethod) && a.dataset.route === (a.dataset.learn ? current() : current().replace(/\/.*$/, "").replace(/-w\d+$/, ""));
     a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "location");
+    else a.removeAttribute("aria-current");
     if (on) for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   });
   // Outside the course, the closed submenu needs neither of its two sheet tabs.
@@ -78,12 +81,41 @@
     if (off) { behind = [...document.body.children].filter(el => el !== drawer && el !== shade && el.tagName !== "SCRIPT" && !el.hasAttribute("inert")); behind.forEach(el => el.setAttribute("inert", "")); }
     else { behind.forEach(el => el.removeAttribute("inert")); behind = []; }
   };
-  const open = () => { drawer.hidden = shade.hidden = false; setBehind(true); requestAnimationFrame(() => document.body.classList.add("menu-open")); btn.setAttribute("aria-expanded", "true"); mark(); drawer.querySelector(".dclose").focus(); };
-  const close = () => { document.body.classList.remove("menu-open"); btn.setAttribute("aria-expanded", "false"); setBehind(false); setTimeout(() => { drawer.hidden = shade.hidden = true; }, 250); btn.focus(); };
+  let hideTimer, openFrame;
+  const open = () => {
+    clearTimeout(hideTimer);
+    drawer.inert = false;
+    drawer.hidden = shade.hidden = false;
+    setBehind(true);
+    openFrame = requestAnimationFrame(() => document.body.classList.add("menu-open"));
+    btn.setAttribute("aria-expanded", "true");
+    mark();
+    drawer.querySelector(".dclose").focus();
+  };
+  const close = () => {
+    if (drawer.hidden || drawer.inert) return;
+    cancelAnimationFrame(openFrame);
+    document.body.classList.remove("menu-open");
+    btn.setAttribute("aria-expanded", "false");
+    setBehind(false);
+    btn.focus();
+    drawer.inert = true;
+    hideTimer = setTimeout(() => { drawer.hidden = shade.hidden = true; }, 250);
+  };
   btn.addEventListener("click", open);
   shade.addEventListener("click", close);
   drawer.querySelector(".dclose").addEventListener("click", close);
   drawer.addEventListener("click", e => { if (e.target.closest("a")) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) close(); });
+  document.addEventListener("keydown", e => {
+    if (drawer.hidden || drawer.inert) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    const items = [...drawer.querySelectorAll("button, summary, a[href]")].filter(el => el.getClientRects().length);
+    const first = items[0], last = items[items.length - 1];
+    if (e.target === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first).focus();
+    }
+  });
   window.addEventListener("hashchange", mark);
 }
