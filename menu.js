@@ -50,8 +50,8 @@
     a.classList.toggle("on", on);
     if (on) for (let d = a.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
   });
-  // Learning Path modules come from the sheet (or the bundled copy), so they are filled in once loaded.
-  if (window.FSCSheet) window.FSCSheet.learning().then(L => {
+  // Outside the course, the closed submenu needs neither of its two sheet tabs.
+  const fillModules = () => window.FSCSheet.learning().then(L => {
     const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const cur = (location.hash.match(/^#m-([^/]+)/) || [])[1];
     const PARTS = [["concept", "Concept"], ["lesson", "Lesson"], ["quiz", "Quiz"]];
@@ -62,6 +62,15 @@
       `<li><a href="${pre}#m-${esc(x.id)}/${k}" data-route="m-${esc(x.id)}/${k}" data-learn="1">${label}</a></li>`).join("")}</ul></details>`).join("")}</details>`).join("");
     mark();
   });
+  if (window.FSCSheet) {
+    const section = drawer.querySelector("#lpMenu");
+    if (onLearn || section.open) fillModules();
+    else section.addEventListener("toggle", function whenOpened() {
+      if (!section.open) return;
+      section.removeEventListener("toggle", whenOpened);
+      fillModules();
+    });
+  }
   // While the menu is open, the page behind it can't be reached with Tab or a screen reader (like an open exercise).
   // Only what the menu itself made inert is released when it closes.
   let behind = [];

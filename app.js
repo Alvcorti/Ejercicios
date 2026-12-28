@@ -9,7 +9,7 @@ let EX = [], cat = "";
 
 if (CFG.club) { $("clubName").textContent = CFG.club; $("footClub").textContent = CFG.club; }
 
-// The original diagram (download, the exercise view and zoom); the grid shows small copies that fit the card.
+// Downloads and zoom always use the original diagram.
 const imgSrc = e => window.FSCSheet.imgSrc(e);
 // How wide a card's diagram shows: 1 column under 580 px, then 2, 3 and 4 columns (styles.css .grid).
 const CARD_SIZES = "(max-width: 579px) 90vw, (max-width: 910px) calc(45vw - 10px), (max-width: 1221px) calc(30vw - 14px), 287px";
@@ -27,20 +27,16 @@ function embed(url) {
 }
 
 // A real video (YouTube, Google Drive or a video file) as opposed to a link to a web page or plain text in the video column.
-const hasVideo = e => { const v = e.vid ? embed(e.vid) : null; return !!v && (v.type === "iframe" || v.type === "video"); };
-const pageLink = e => { const v = e.vid ? embed(e.vid) : null; return v && v.type === "link" ? v.src : ""; };
+const hasVideo = e => e.media?.type === "iframe" || e.media?.type === "video";
 
 /* ---------- Filters: players available, age group, objective, with video ---------- */
 // Ages and player numbers are read by the shared adapter, the same way on every page.
-const AGES = window.FSCSheet.AGES, ageRange = window.FSCSheet.ageRange;
+const AGES = window.FSCSheet.AGES;
 const F = { players: "", age: "", obj: "", vid: false };
-// "10", "8-12", "8+" → smallest number of players the drill needs.
-const minPlayers = s => { const r = window.FSCSheet.playerRange(s); return r ? r[0] : null; };
-const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
 function passes(e) {
-  if (F.players) { const p = minPlayers(e.players); if (p === null || p > +F.players) return false; }
-  if (F.age) { const r = ageRange(e.age), a = AGES.find(x => x[0] === F.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
-  if (F.obj && !objectives(e).some(o => fold(o) === fold(F.obj))) return false;
+  if (F.players && (!e.playerRange || e.playerRange[0] > +F.players)) return false;
+  if (F.age) { const r = e.ageRange, a = AGES.find(x => x[0] === F.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
+  if (F.obj && !e.objs.some(o => fold(o) === fold(F.obj))) return false;
   if (F.vid && !hasVideo(e)) return false;
   return true;
 }
@@ -48,13 +44,13 @@ function renderFilters() {
   const box = $("filters"), opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   const sel = (id, label, first, opts) => `<label class="fsel"><span>${label}</span><select id="${id}">${opt("", first)}${opts}</select></label>`;
   let h = "";
-  if (EX.some(e => minPlayers(e.players) !== null)) {
-    const max = Math.max(...EX.map(e => minPlayers(e.players) || 0), 12);
+  if (EX.some(e => e.playerRange)) {
+    const max = Math.max(...EX.map(e => e.playerRange?.[0] || 0), 12);
     let o = ""; for (let n = 2; n <= Math.min(max + 4, 30); n++) o += opt(n, n + " players");
     h += sel("fPlayers", "I have", "Any number", o);
   }
-  if (EX.some(e => ageRange(e.age))) h += sel("fAge", "Age group", "All ages", AGES.map(a => opt(a[0], a[0])).join(""));
-  const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
+  if (EX.some(e => e.ageRange)) h += sel("fAge", "Age group", "All ages", AGES.map(a => opt(a[0], a[0])).join(""));
+  const objs = [...new Set(EX.flatMap(e => e.objs))].sort((a, b) => a.localeCompare(b));
   if (objs.length) h += sel("fObj", "Objective", "Any objective", objs.map(o => opt(o, o)).join(""));
   if (EX.some(hasVideo)) h += `<label class="fchk"><input type="checkbox" id="fVid"${F.vid ? " checked" : ""}> With video <small>${EX.filter(hasVideo).length}</small></label>`;
   if (h) h += `<button type="button" class="fclear" id="fClear" hidden>Clear filters</button>`;
@@ -94,7 +90,7 @@ function renderChips() {
 
 function render() {
   const t = fold(q.value.trim());
-  const list = EX.filter(e => (!cat || e.cat === cat) && passes(e) && (!t || fold(e.name + " " + e.cat + " " + e.obj + " " + e.desc).includes(t)));
+  const list = EX.filter(e => (!cat || e.cat === cat) && passes(e) && (!t || e.searchText.includes(t)));
   const cl = $("fClear"); if (cl) cl.hidden = !(F.players || F.age || F.obj || F.vid);
   $("count").textContent = list.length + (list.length === 1 ? " exercise" : " exercises");
   $("empty").hidden = list.length > 0;
@@ -111,20 +107,27 @@ function render() {
 function openLb(e) {
   $("lbTtl").textContent = e.name; $("lbCat").textContent = e.cat;
   const src = imgSrc(e);
-  $("lbImg").src = src; $("lbImg").alt = e.name; $("lbImg").hidden = !src;
+  // Reuse the 960px preview for large JPGs. WebP originals can be smaller than the JPG preview.
+  const img = $("lbImg");
+  const preview = /\.jpe?g$/i.test(e.img) && window.FSCSheet.thumbsOf(e.img)?.w > 960
+    ? window.FSCSheet.printCopy(e) : src;
+  img.dataset.full = src;
+  img.alt = e.name; img.hidden = !src;
+  img.onerror = preview === src ? null : () => { img.onerror = null; img.src = src; };
+  if (src) img.src = preview; else img.removeAttribute("src");
   const dl = $("lbDl"); dl.hidden = !src; dl.href = src; dl.setAttribute("download", e.img.split("/").pop());
   const fx = facts(e);
   $("lbFacts").innerHTML = fx.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   $("lbFacts").hidden = !fx.length;
   $("lbDesc").innerHTML = e.desc ? `<p class="desc">${esc(e.desc)}</p>` : `<p class="muted">No description yet for this exercise.</p>`;
-  const v = e.vid ? embed(e.vid) : null;
+  const v = e.media;
   let h = "";
   if (v && v.type === "iframe") h = `<div class="video"><iframe src="${esc(v.src)}" title="Video: ${esc(e.name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p class="vlink"><a href="${esc(e.vid)}" target="_blank" rel="noopener">Open video in a new tab ↗</a></p>`;
   else if (v && v.type === "video") h = `<div class="video"><video controls preload="metadata" playsinline src="${esc(v.src)}"></video></div>`;
   // Without a video the video section is not shown; a link to a web page is offered as a related page, not as a video.
   $("lbVid").innerHTML = h;
   $("lbVidSec").hidden = !h;
-  const link = pageLink(e);
+  const link = v?.type === "link" ? v.src : "";
   $("lbLink").innerHTML = link ? `<a href="${esc(link)}" target="_blank" rel="noopener">Related page ↗</a>` : "";
   $("lbLinkSec").hidden = !link;
   if (!lb.classList.contains("open")) opener = document.activeElement;
@@ -166,7 +169,9 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && lb.class
 
 // The library comes from the shared adapter (sheet.js), so it reads the sheet exactly like the other pages.
 function apply(L) {
-  EX = L.visible.map((e, i) => Object.assign({}, e, { i }));
+  // Normalize the searchable text and video once per library update, not on every keystroke.
+  EX = L.visible.map((e, i) => ({ ...e, i, media: e.vid ? embed(e.vid) : null,
+    searchText: fold(e.name + " " + e.cat + " " + e.obj + " " + e.desc) }));
   if (cat && !EX.some(e => e.cat === cat)) cat = "";
   // Counts come from the data: only real videos count as "with video".
   $("nEx").textContent = EX.length; $("nCat").textContent = cats().length; $("nVid").textContent = EX.filter(hasVideo).length;

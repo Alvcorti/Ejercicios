@@ -13,8 +13,6 @@ const store = {
 };
 
 /* ---------- Exercise library ---------- */
-const ageRange = window.FSCSheet.ageRange;
-const objectives = e => e.obj.split(/[,;/]/).map(x => x.trim()).filter(Boolean);
 const STAGE = { "technical": 1, "rondo": 2, "possession game": 3, "position game": 3, "situation game": 4, "finishing": 4, "game": 5 };
 const stage = e => STAGE[fold(e.cat)] || 3;
 const minutes = s => { s = String(s); const m = s.match(/(\d+)\s*x\s*(\d+)/i); if (m) return m[1] * m[2]; const n = s.match(/\d+/); return n ? +n[0] : 0; };
@@ -72,11 +70,20 @@ const parseKey = k => window.FSCSheet.parseDay(k);
 // Only rows coaches may see (sheet.js sessionRow): Visible, not a draft or example in the optional Estado column (older
 // rows without it count as published), not a template ("EXAMPLE ·" / "EJEMPLO ·" title), with a date and exercises.
 // Anything else never reaches the week, the picker, a direct link or the PDF.
-let SESS = [], SESS_ERR = null;
+let SESS = [], SESS_ERR = null, weekRequest = null, weekReady = false;
 const loadSess = () => window.FSCSheet.rows("Sesiones", { need: ["edad|age", "fecha|date|start", "ejercicio 1|exercise 1"] }).then(rows => {
   SESS_ERR = null;
   SESS = rows.map(window.FSCSheet.sessionRow).filter(s => s.state === "shown").map(s => Object.assign(s, { mon: mondayOf(s.day) }));
 }).catch(err => { SESS = []; SESS_ERR = err || window.FSCSheet.fail("network"); });
+// Start in parallel with the library on a weekly link, or on first visit from the builder.
+function requestWeek() {
+  if (weekRequest) return;
+  weekReady = false;
+  weekRequest = loadSess().then(() => {
+    weekReady = true;
+    if (SESS_READY && !isBuildRoute()) renderWeek(curAge(), curWeekKey());
+  });
+}
 // Published sessions for an age up to the current club week, newest first (future weeks stay hidden).
 function weeksFor(age) {
   const thisMon = mondayOf(clubToday());
@@ -99,8 +106,14 @@ function weekPlan(ai, key) {
       meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}${missing.length ? ` of ${ex.length}` : ""}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
 }
 function renderWeek(ai, key) {
-  const W = weekPlan(ai, key), age = W.age, list = W.list;
+  const age = AGES[ai][0];
   $("weekTitle").textContent = `${age} · This week's session`;
+  if (!weekReady) {
+    $("weekPick").parentElement.hidden = $("weekPrint").hidden = true;
+    $("weekBody").innerHTML = '<p class="note" role="status">Loading weekly sessions…</p>';
+    return;
+  }
+  const W = weekPlan(ai, key), list = W.list;
   $("weekPick").innerHTML = list.map(s => `<option value="${ymd(s.day)}">${s.mon === W.thisMon ? "This week" : "Week " + esc(s.week || "")} · ${weekRange(s.mon)}</option>`).join("");
   $("weekPick").parentElement.hidden = $("weekPrint").hidden = !list.length;
   // A network failure is not the same as "no session": say which one it is.
@@ -128,8 +141,9 @@ $("weekPick").addEventListener("change", () => {
 });
 $("weekBody").addEventListener("click", e => {
   if (!e.target.closest("#weekRetry")) return;
-  $("weekBody").innerHTML = `<p class="note">Loading…</p>`;
-  window.FSCSheet.rows && loadSess().then(() => renderWeek(curAge(), curWeekKey()));
+  weekRequest = null;
+  requestWeek();
+  renderWeek(curAge(), curWeekKey());
 });
 $("weekPrint").addEventListener("click", () => printSession($("weekPrint")));
 // The browser's own print (Cmd/Ctrl+P) uses the same source as the buttons: whatever this view shows now.
@@ -163,14 +177,13 @@ const filtersText = f => [f.age || "All ages", f.players ? f.players + " players
 const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "" })), form: readForm(), target: TARGET });
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
-const playerRange = window.FSCSheet.playerRange;
-const fitsPlayers = (e, b) => { if (!b.players) return true; const r = playerRange(e.players); return !!r && r[0] <= +b.players; };
-const fitsAge = (e, b) => { if (!b.age) return true; const r = ageRange(e.age), a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
-const fitsObj = (e, b) => !b.obj || objectives(e).some(o => fold(o) === fold(b.obj));
+const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerRange; return !!r && r[0] <= +b.players; };
+const fitsAge = (e, b) => { if (!b.age) return true; const r = e.ageRange, a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
+const fitsObj = (e, b) => !b.obj || e.objs.some(o => fold(o) === fold(b.obj));
 const fits = (e, b, withObj) => fitsPlayers(e, b) && fitsAge(e, b) && (!withObj || fitsObj(e, b));
 // How the players a coach has fit an exercise: everybody plays, or some must be organised (groups or rotation).
 function squad(e, b) {
-  const have = +b.players, r = playerRange(e.players);
+  const have = +b.players, r = e.playerRange;
   if (!have || !r || r[1] >= have) return null;
   const out = [], max = r[1], min = r[0], g = Math.ceil(have / max);
   if (Math.floor(have / g) >= min) out.push(g === 2 && have % 2 === 0 ? `2 groups of ${have / 2} at the same time` : `${g} groups at the same time (${Math.floor(have / g)}–${Math.ceil(have / g)} players each)`);
@@ -200,7 +213,7 @@ function pinCheck(b) {
   if (!e) return { ok: false, why: `"${PIN.name}" isn't published in the library right now.`, fixes: [{ label: "Remove the block", remove: true }] };
   const probs = [];
   if (b.age && !fitsAge(e, b)) { probs.push(`it is for ${e.age}, not ${b.age}`); if (PIN.age && PIN.age !== b.age) fixes.push({ label: `Use ${PIN.age}`, set: { age: PIN.age } }); }
-  if (b.players && !fitsPlayers(e, b)) { const need = (playerRange(e.players) || [0])[0]; probs.push(`it needs at least ${need} players and you have ${b.players}`); fixes.push({ label: `Use ${need} players`, set: { players: String(need) } }); }
+  if (b.players && !fitsPlayers(e, b)) { const need = (e.playerRange || [0])[0]; probs.push(`it needs at least ${need} players and you have ${b.players}`); fixes.push({ label: `Use ${need} players`, set: { players: String(need) } }); }
   (PIN.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
   fixes.push({ label: "Remove the block", remove: true });
   return { ok: !probs.length, e, why: probs.length ? `${e.name} can't go in this session: ${probs.join(" and ")}.` : "", fixes };
@@ -251,7 +264,7 @@ function addGeneral() {
 function diagnose(b) {
   const conc = b.obj ? EX.filter(e => fitsObj(e, b)) : EX.slice(), name = b.obj || "these filters";
   const byAge = conc.filter(e => fitsAge(e, b)), byPl = conc.filter(e => fitsPlayers(e, b));
-  const need = byAge.map(e => (playerRange(e.players) || [0])[0]).filter(n => n > 0 && n <= 24).sort((x, y) => x - y);
+  const need = byAge.map(e => (e.playerRange || [0])[0]).filter(n => n > 0 && n <= 24).sort((x, y) => x - y);
   const lines = [], fixes = [];
   if (b.obj) lines.push(`The library has ${conc.length} visible exercise${conc.length === 1 ? "" : "s"} for <b>${esc(b.obj)}</b>.`);
   if (b.age) lines.push(`${byAge.length} of them fit <b>${esc(b.age)}</b>${byAge.length && b.players ? ` and they need at least ${need[0]} players` : ""}.`);
@@ -337,8 +350,9 @@ function showBuilt() {
   }
   clearSheet();
   refreshBuild();
-  window.FSCSheet.preparePrint(built.map(x => x.e));
+  if (!$("buildView").hidden) prepareBuilderPrint();
 }
+function prepareBuilderPrint() { window.FSCSheet.preparePrint(built.map(x => x.e)); }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
   const stale = pending(), blocker = printBlocker(), cc = conceptCount(built, B);
@@ -377,7 +391,7 @@ function buildPrint() {
 // Concepts offered in the form: the objectives of the published exercises.
 function fillObj() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`, cur = $("bObj").value;
-  const objs = [...new Set(EX.flatMap(objectives))].sort((a, b) => a.localeCompare(b));
+  const objs = [...new Set(EX.flatMap(e => e.objs))].sort((a, b) => a.localeCompare(b));
   $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
   $("bObj").value = objs.includes(cur) ? cur : "";
 }
@@ -479,11 +493,13 @@ function printHTML(p) {
 }
 // What this view would print now, worked out from the route and the plan on screen (never kept between views).
 function currentPrint() {
+  if (!SESS_READY) return { plan: null, empty: "The exercise library is not ready." };
   if (isBuildRoute()) {
     const empty = printBlocker();
     return { plan: empty ? null : buildPrint(), empty };
   }
-  if (!$("weekView").hidden && SESS_READY) {
+  if (!$("weekView").hidden) {
+    if (!weekReady || SESS_ERR) return { plan: null, empty: weekReady ? "Couldn't load the weekly sessions." : "Loading weekly sessions…" };
     const W = weekPlan(curAge(), curWeekKey());
     return { plan: W.s ? W.print : null, empty: `There is no session published for ${W.age} yet.` };
   }
@@ -521,6 +537,9 @@ let SESS_READY = false;
 function route() {
   clearSheet();
   const isBuild = isBuildRoute();
+  if (!isBuild) requestWeek();
+  if (!SESS_READY) return;
+  if (isBuild && $("buildView").hidden) prepareBuilderPrint();
   $("weekView").hidden = isBuild; $("buildView").hidden = !isBuild;
   $("crumbs").innerHTML = isBuild ? `<span>Sessions</span><b>›</b><strong>Build my session</strong>`
     : `<span>Sessions</span><b>›</b><span>This week's session</span><b>›</b><strong>${AGES[curAge()][0]}</strong>`;
@@ -532,7 +551,8 @@ window.addEventListener("hashchange", route);
 $("crumbs").innerHTML = `<span>Sessions</span>`;
 function start(fresh) {
   $("sEmpty").hidden = true;
-  Promise.all([loadEx(fresh), loadSess()]).then(() => { SESS_READY = true; initForm(); route(); }).catch(err => {
+  if (!isBuildRoute()) requestWeek();
+  loadEx(fresh).then(() => { SESS_READY = true; initForm(); route(); }).catch(err => {
     clearSheet();
     $("sEmpty").hidden = false;
     $("sEmpty").innerHTML = `Couldn't load the exercise library: ${esc(window.FSCSheet.why(err))}. <button type="button" class="btn ghost" id="sRetry">Try again</button>`;
