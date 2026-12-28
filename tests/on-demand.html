@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="img-src data:; media-src data:">
+<title>On-demand loading checks</title>
+<body data-page="library">
+<nav class="topnav"></nav>
+<pre id="report" role="status">Running…</pre>
+<div hidden>
+  <input id="q"><div id="chips"></div><div id="filters"></div>
+  <p id="count"></p><div id="grid"></div><p id="empty"></p>
+  <span id="nEx"></span><span id="nCat"></span><span id="nVid"></span>
+  <div id="libSync" class="libsync" data-auto></div>
+  <div id="lb"><button id="lbClose"></button><span id="lbTtl"></span><span id="lbCat"></span>
+    <img id="lbImg" data-zoom alt=""><a id="lbDl"></a><div id="lbFacts"></div>
+    <div id="lbDesc"></div><div id="lbVid"></div><div id="lbVidSec"></div>
+    <div id="lbLink"></div><div id="lbLinkSec"></div>
+  </div>
+</div>
+<script>
+// Synthetic tabs and memory only. No club data or coach storage.
+const calls = [], memory = new Map();
+Object.defineProperty(window, "localStorage", { value: {
+  getItem: k => memory.get(k) || null, setItem: (k,v) => memory.set(k,v)
+} });
+const tabs = {
+  Ejercicios: "Exercise,Image,Description,Video\nCircle,test.jpg,Ángulo,clip.mp4\nFinal,test.webp,Turn,https://example.org",
+  Modules: "Module,Pillar,ID\nDemo,Tactical,one",
+  Quiz: "Question,Module ID"
+};
+window.fetch = async url => {
+  const tab = new URL(url).searchParams.get("sheet");
+  calls.push(tab);
+  return { ok: true, text: async () => tabs[tab] };
+};
+window.FSC_THUMBS = { "test.jpg": { w: 2000, h: 1125, s: [480,960], v: "1" } };
+</script>
+<script src="../sheet.js"></script>
+<script src="../menu.js"></script>
+<script src="../app.js"></script>
+<script src="../zoom.js"></script>
+<script>
+(async () => {
+  const el = id => document.getElementById(id);
+  const checks = [];
+  function check(name, ok) {
+    checks.push((ok ? "PASS " : "FAIL ") + name);
+    el("report").textContent = checks.join("\n");
+  }
+  await FSCSheet.library();
+  check("Closed menu leaves only the library request", calls.join() === "Ejercicios");
+  const section = el("lpMenu");
+  async function toggle(open) {
+    const changed = new Promise(resolve => section.addEventListener("toggle", resolve, {once:true}));
+    section.open = open;
+    await changed;
+  }
+  await toggle(true);
+  await toggle(false);
+  await toggle(true);
+  check("Opening twice loads each tab once and builds the links",
+    calls.join() === "Ejercicios,Modules,Quiz" && section.querySelectorAll("[data-learn]").length === 3);
+  const search = text => { el("q").value = text; el("q").dispatchEvent(new Event("input")); };
+  search("angulo");
+  check("Description search ignores accents", el("grid").querySelectorAll(".card").length === 1);
+  const img = el("lbImg");
+  el("grid").querySelector(".thumb").click();
+  check("JPG preview keeps original for download", img.getAttribute("src") === "thumbs/test-960.jpg?v=1" &&
+    el("lbDl").getAttribute("href") === "test.jpg" && !el("lbVidSec").hidden);
+  img.click();
+  check("Zoom uses original", document.querySelector(".zoomv img")?.getAttribute("src") === "test.jpg");
+  document.querySelector(".zoomx").click();
+  img.dispatchEvent(new Event("error"));
+  check("Missing thumbnail falls back once", img.getAttribute("src") === "test.jpg" && !img.onerror);
+  el("lbClose").click();
+  search("final");
+  el("grid").querySelector(".thumb").click();
+  check("WebP and related link replace previous media", img.getAttribute("src") === "test.webp" &&
+    img.dataset.full === "test.webp" && el("lbVidSec").hidden && !el("lbLinkSec").hidden);
+  el("lbClose").click();
+  tabs.Ejercicios = "Exercise,Image,Description\nFinal,,Other";
+  await FSCSheet.refreshLibrary();
+  search("turn");
+  check("Refresh replaces the search index", !el("grid").querySelector(".card"));
+  document.title = checks.every(line => line.startsWith("PASS")) ? "PASS" : "FAIL";
+})().catch(err => { document.getElementById("report").textContent += "\nERROR " + err; document.title = "ERROR"; });
+</script>
+</body>
+</html>

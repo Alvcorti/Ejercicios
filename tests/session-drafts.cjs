@@ -35,7 +35,7 @@ class Field extends EventTarget {
   querySelector() { return null; }
   querySelectorAll() { return []; }
 }
-async function visit(csv = library(), draft, pin) {
+async function visit(csv = library(), draft, pin, { hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
   const ui = Object.fromEntries([...read("sessions.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
   const buttons = [2,3,4,5].map(n => ({
@@ -50,19 +50,27 @@ async function visit(csv = library(), draft, pin) {
   const window = new EventTarget();
   const document = Object.assign(new Field(), { getElementById: id => ui[id] });
   document.querySelectorAll = selector => selector.startsWith(".libsync") ? [ui.libSync] : [];
-  const location = { hash: "#build" };
+  const location = { hash };
+  ui.buildView.hidden = ui.weekView.hidden = true;
+  const requests = [], previews = [];
   let printed = "";
   Object.assign(window, { scrollTo() {}, requestIdleCallback() {}, print() { printed = ui.printSheet.innerHTML; } });
   const ctx = vm.createContext({ window, document, location, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
     localStorage: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => memory.set(k,v), removeItem: k => memory.delete(k) },
-    fetch: async url => ({ ok: true, text: async () => url.includes("sheet=Sesiones") ? "Age,Date,Exercise 1" : csv })
+    fetch: async url => {
+      const tab = new URL(url).searchParams.get("sheet");
+      requests.push(tab);
+      return { ok: true, text: async () => tab === "Sesiones" ? weekly() : csv };
+    }
   });
-  for (const file of ["sheet.js", "sessions.js"]) vm.runInContext(read(file), ctx, { filename: file });
+  vm.runInContext(read("sheet.js"), ctx, { filename: "sheet.js" });
+  window.FSCSheet.preparePrint = list => previews.push(...list.map(x => x.name));
+  vm.runInContext(read("sessions.js"), ctx, { filename: "sessions.js" });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
   const saved = () => JSON.parse(memory.get("fsc-s-build"));
   const names = () => saved().items.map(x => x.name);
-  return { ui, saved, names,
+  return { ui, saved, names, requests, previews,
     build(n = 2, obj = "Passing") {
       ui.bAge.value = "U11-U12"; ui.bPlayers.value = "12"; ui.bObj.value = obj;
       buttons.forEach(b => b.selected = +b.dataset.n === n);
@@ -78,6 +86,47 @@ async function visit(csv = library(), draft, pin) {
     print() { window.dispatchEvent(new Event("beforeprint")); return ui.printSheet.innerHTML; }
   };
 }
+const published = "Age,Date,Exercise 1,Title\nU11-U12,2025-01-06,Circle,Club plan";
+const settled = () => new Promise(resolve => setImmediate(resolve));
+test("builder skips weekly data and a slow week cannot replace a visible draft", async () => {
+  const week = Promise.withResolvers();
+  const page = await visit(library(), { names: ["Final"] }, null, { weekly: () => week.promise });
+  assert.deepEqual(page.requests, ["Ejercicios"]);
+  assert.deepEqual(page.previews, ["Final"]);
+  page.route("#week-1");
+  page.route("#week-2");
+  assert.match(page.print(), /Loading weekly sessions/);
+  assert.ok(page.ui.weekPrint.hidden);
+  page.route("#build");
+  week.resolve(published);
+  await settled();
+  assert.match(page.print(), /Final/);
+  assert.ok(!page.previews.includes("Circle"));
+  page.route("#week-2");
+  assert.match(page.print(), /Club plan/);
+  assert.deepEqual(page.requests, ["Ejercicios", "Sesiones"]);
+});
+test("a weekly link prepares only its own diagrams until the builder opens", async () => {
+  const page = await visit(library(), { names: ["Final"] }, null,
+    { hash: "#week-2/2025-01-06", weekly: () => published });
+  assert.deepEqual(page.previews, ["Circle"]);
+  assert.match(page.print(), /Club plan/);
+  page.route("#build");
+  assert.deepEqual(page.previews, ["Circle", "Final"]);
+  assert.match(page.print(), /Final/);
+});
+test("weekly sheet failure has a retry and never prints an empty schedule as fact", async () => {
+  let valid = false;
+  const page = await visit(library(), null, null, { hash: "#week-2", weekly: () => valid ? published : "Invalid" });
+  assert.match(page.ui.weekBody.innerHTML, /weekRetry/);
+  assert.match(page.print(), /load the weekly sessions/);
+  valid = true;
+  page.ui.weekBody.closest = selector => selector === "#weekRetry";
+  page.ui.weekBody.dispatchEvent(new Event("click"));
+  await settled();
+  assert.match(page.print(), /Club plan/);
+  assert.equal(page.requests.filter(t => t === "Sesiones").length, 2);
+});
 async function ready() {
   const page = await visit();
   page.build();
