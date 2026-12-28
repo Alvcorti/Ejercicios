@@ -13,8 +13,7 @@ const store = {
 };
 
 /* ---------- Exercise library ---------- */
-const STAGE = { "technical": 1, "rondo": 2, "possession game": 3, "position game": 3, "situation game": 4, "finishing": 4, "game": 5 };
-const stage = e => STAGE[fold(e.cat)] || 3;
+const planner = window.FSCPlanner;
 const minutes = s => { s = String(s); const m = s.match(/(\d+)\s*x\s*(\d+)/i); if (m) return m[1] * m[2]; const n = s.match(/\d+/); return n ? +n[0] : 0; };
 // The original diagram (print and zoom); the page shows a small copy that fits the screen (sheet.js pic).
 const imgSrc = e => window.FSCSheet.imgSrc(e);
@@ -30,7 +29,7 @@ const byName = n => { const e = LIB && LIB.resolve(n); return e && e.visible ? e
 
 /* ---------- One exercise inside a session ---------- */
 function exHTML(e, n, swap, extra = "", swapOff = "") {
-  const facts = [["Players", e.players], ["Space", e.space], ["Duration", e.dur], ["Equipment", e.equip], ["Objective", e.obj]].filter(f => f[1]);
+  const facts = [["Players", e.players], ["Space", e.space], [swap ? "Library duration" : "Duration", e.dur], ["Equipment", e.equip], ["Objective", e.obj]].filter(f => f[1]);
   // Only a real video is called a video; a web page is offered as a related page.
   const vid = window.FSCSheet.isVideo(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">▶ Watch the video ↗</a>`
     : /^https?:\/\//i.test(e.vid) ? `<a class="vlink" href="${esc(e.vid.trim())}" target="_blank" rel="noopener">Related page ↗</a>` : "";
@@ -151,15 +150,39 @@ window.addEventListener("beforeprint", () => fillSheet());
 window.addEventListener("afterprint", () => clearSheet());
 
 /* ---------- Build my session ---------- */
-const PLAN = { 2: [3, 5], 3: [2, 3, 5], 4: [2, 3, 4, 5], 5: [1, 2, 3, 4, 5] };
-const BREAK_MIN = 2;   // water and set-up between two exercises
-// B: the filters the plan on screen was built with. The form can differ until the coach builds again.
+const TIMING_NOTE = "Suggested timings are flexible. Coaches are encouraged to adapt each activity through progressions, constraints and variations according to their players’ needs.";
+const validGap = n => Number.isInteger(n) && n >= 0 && n <= 5 ? n : 2;
 const SAVED = store.get("build") || {};
 const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
-// built: [{ e: exercise, kind: "match" | "general" | "any", org: how all the players take part }]
+// Each draft slot keeps the chosen drill, source, role, minutes and participation plan.
 let B = asFilters(SAVED.applied || SAVED), built = [], MISS = null, TARGET = String(SAVED.target || "");
 // Exercises taken out of the plan because the library no longer publishes them (shown until the next build).
-let REMOVED = [];
+let REMOVED = [], gap = validGap(SAVED.gap);
+const duration = x => x.minutes ?? minutes(x.e.dur);
+function retime() {
+  const values = planner.distribute(built.map(x => minutes(x.e.dur)), +TARGET, gap);
+  built.forEach((x, i) => { x.minutes = values[i] || null; });
+}
+function gameNote() {
+  const last = built[built.length - 1];
+  if (!last || (last.role === "T" && fitsObj(last.e, B))) return "";
+  const cues = {
+    "1v1": "Encourage players to recognize when to take on a defender, change pace or pass to a teammate.",
+    "breaking lines": "Watch for passes that take an opposing line out of the game.",
+    "build-up": "Watch how players support the goalkeeper against pressure.",
+    "defending": "Watch how defenders adjust their distance and protect the goal.",
+    "dribbling": "Look for changes of direction and carries into open space.",
+    "finishing": "Watch how players create space to shoot before a defender closes them down.",
+    "passing & receiving": "Watch for scanning before receiving and a first touch that sets up the next pass.",
+    "possession": "Look for passing options around the player receiving under pressure.",
+    "pressing": "Watch who starts the press and how teammates support it.",
+    "progression": "Watch when players choose to carry forward or pass ahead.",
+    "transition": "Focus on the first decision after winning or losing the ball."
+  };
+  const key = fold(B.obj);
+  const cue = Object.hasOwn(cues, key) ? cues[key] : "Look for the decisions the players practised today.";
+  return "Recommended finish · Real Game — Finish with a free game. " + cue + " Adjust the exercise times to leave room for the game.";
+}
 // The only place that reads the four values of the form.
 function readForm() {
   const on = $("bN").querySelector('[aria-checked="true"]');
@@ -181,7 +204,7 @@ const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a
 // True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
 const pending = () => (built.length > 0 || !!MISS) && !sameFilters(readForm(), B);
 const filtersText = f => [f.age || "All ages", f.players ? f.players + " players" : "any number of players", f.obj || "any concept", f.n + " exercises"].join(" · ");
-const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "" })), form: readForm(), target: TARGET });
+const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form: readForm(), target: TARGET });
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
 const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerRange; return !!r && r[0] <= +b.players; };
@@ -199,15 +222,12 @@ function squad(e, b) {
   return { active: max, have, options: out };
 }
 
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-// Picks from a pool the exercise closest to a stage of the session (1 warm-up/technical … 5 game).
-function choose(pool, target, used) {
-  const free = pool.filter(e => !used.includes(e));
-  return shuffle(free.filter(e => stage(e) === target))[0] || shuffle(free).sort((x, y) => Math.abs(stage(x) - target) - Math.abs(stage(y) - target))[0] || null;
-}
 const poolFor = (kind, b) => kind === "match" ? EX.filter(e => fits(e, b, true))
   : kind === "general" ? EX.filter(e => fits(e, b, false) && !fitsObj(e, b)) : EX.filter(e => fits(e, b, false));
-const usedEx = () => built.map(x => x.e);
+function alternatives(x) {
+  if (x.kind === "pinned") return [];
+  return poolFor(x.kind, B).filter(e => planner.allows(e, x.role) && !built.some(y => y.e.id === e.id));
+}
 
 /* ---------- A block chosen in a match observation (Post-Game "Add to next session") ----------
    Saved on this device only: exercise ID, behaviour, rule and question. No notes, nothing in the URL. */
@@ -221,6 +241,14 @@ function pinCheck(b) {
   const probs = [];
   if (b.age && !fitsAge(e, b)) { probs.push(`it is for ${e.age}, not ${b.age}`); if (PIN.age && PIN.age !== b.age) fixes.push({ label: `Use ${PIN.age}`, set: { age: PIN.age } }); }
   if (b.players && !fitsPlayers(e, b)) { const need = (e.playerRange || [0])[0]; probs.push(`it needs at least ${need} players and you have ${b.players}`); fixes.push({ label: `Use ${need} players`, set: { players: String(need) } }); }
+  if (b.n === 2 && planner.profile(e).roles === "A") {
+    probs.push("it is an activation and a two-exercise plan assumes you have your own");
+    fixes.push({ label: "Use 3 exercises", set: { n: 3 } });
+  }
+  if (b.obj && !fitsObj(e, b) && planner.profile(e).roles === "T") {
+    probs.push("its only role is transfer for a different concept");
+    fixes.push({ label: "Use any concept", set: { obj: "" } });
+  }
   (PIN.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
   fixes.push({ label: "Remove the block", remove: true });
   return { ok: !probs.length, e, why: probs.length ? `${e.name} can't go in this session: ${probs.join(" and ")}.` : "", fixes };
@@ -247,24 +275,28 @@ function removePin() {
 
 function build() {
   B = readForm(); MISS = null; REMOVED = [];
-  const kind = B.obj ? "match" : "any", pc = pinCheck(B), pinned = pc && pc.ok ? pc.e : null;
-  const pool = poolFor(kind, B).filter(e => e !== pinned), used = pinned ? [pinned] : [];
-  // The pinned block takes the slot of the session closest to its stage; the others are chosen around it.
-  const targets = PLAN[B.n].slice();
-  if (pinned) targets.splice(targets.reduce((bi, t, j) => Math.abs(t - stage(pinned)) < Math.abs(targets[bi] - stage(pinned)) ? j : bi, 0), 1);
+  const kind = B.obj ? "match" : "any", pc = pinCheck(B);
+  const pool = poolFor(kind, B).map(e => ({ e, kind, org: "" }));
+  if (pc && pc.ok) {
+    pool.unshift({ e: pc.e, kind: "pinned", org: "", fixed: true, offTopic: !fitsObj(pc.e, B) });
+  }
   if (!pool.length) MISS = diagnose(B);
-  // Only exercises that really work on the concept; never fill the plan with others without asking.
-  for (const t of targets) { const e = choose(pool, t, used); if (e) used.push(e); }
-  built = used.sort((a, b) => stage(a) - stage(b)).map(e => ({ e, kind: e === pinned ? "pinned" : kind, org: "" }));
+  built = planner.select(pool, B, built.map(x => x.e.id));
+  retime();
   showBuilt();
 }
-// Adds general exercises (clearly marked as not working on the concept) to complete the number asked for.
+// General exercises still require the coach's explicit choice. Preserve existing roles.
+function withGeneral() {
+  const fixed = built.map(x => ({ ...x, fixed: true, offTopic: !fitsObj(x.e, B) }));
+  const other = poolFor("general", B).filter(e => !built.some(x => x.e.id === e.id))
+    .map(e => ({ e, kind: "general", org: "", offTopic: true }));
+  return planner.select([...fixed, ...other], B);
+}
 function addGeneral() {
-  const want = PLAN[B.n].slice(), have = usedEx();
-  have.forEach(e => { let i = want.reduce((bi, t, j) => Math.abs(t - stage(e)) < Math.abs(want[bi] - stage(e)) ? j : bi, 0); want.splice(i, 1); });
-  const pool = poolFor("general", B), used = have.slice();
-  for (const t of want) { const e = choose(pool, t, used); if (e) { used.push(e); built.push({ e, kind: "general", org: "" }); } }
-  built.sort((a, b) => stage(a.e) - stage(b.e));
+  const next = withGeneral();
+  if (next.length <= built.length) return;
+  built = next;
+  retime();
   showBuilt();
 }
 // Why nothing (or not enough) matches, and the changes that would help. Counts come from the library itself.
@@ -283,11 +315,11 @@ function diagnose(b) {
 }
 // Time: work (exercise durations) and breaks between exercises, against the coach's target length.
 function timeInfo(list) {
-  const work = list.reduce((s, x) => s + minutes(x.e.dur), 0), unknown = list.filter(x => !minutes(x.e.dur)).map(x => x.e.name);
-  const breaks = Math.max(list.length - 1, 0) * BREAK_MIN, tot = work + breaks, target = +TARGET || 0;
+  const work = list.reduce((s, x) => s + duration(x), 0), unknown = list.filter(x => !duration(x)).map(x => x.e.name);
+  const breaks = Math.max(list.length - 1, 0) * gap, tot = work + breaks, target = +TARGET || 0;
   const diff = target ? target - tot : null;
   return { work, breaks, tot, target, diff, unknown,
-    text: `Work ${work} min · breaks ${breaks} min (${BREAK_MIN} min between exercises) · total ${tot} min` +
+    text: `Work ${work} min · breaks ${breaks} min (${gap} min between exercises) · total ${tot} min` +
       (target ? ` · target ${target} min: ${diff === 0 ? "on target" : diff > 0 ? `${diff} min left` : `${-diff} min over`}` : "") +
       (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
 }
@@ -299,6 +331,7 @@ function mismatch(x) {
   if (!fitsAge(x.e, B)) return "age group";
   // A general exercise or a Post-Game block can intentionally be off topic.
   if (x.kind === "match" && !fitsObj(x.e, B)) return "concept";
+  if (x.role && !planner.allows(x.e, x.role)) return "session role";
   return "";
 }
 // The print button and the browser's own print command must agree.
@@ -334,7 +367,9 @@ function organisationHTML(sq, j, current) {
 }
 function itemExtra(x, j) {
   const sq = squad(x.e, B), reason = mismatch(x), tag = reason ? `Check ${reason} · library updated` : tagFor(x);
-  return (tag ? `<p class="${reason ? "note warn" : "sxtag " + x.kind}">${esc(tag)}</p>` : "") +
+  const role = planner.labels[x.role] || "Saved exercise";
+  const timing = `<label class="sxtime"><span>${esc(role)} · Minutes</span><input type="number" min="1" step="1" inputmode="numeric" data-minutes="${j}" aria-label="Minutes for ${esc(x.e.name)}" value="${duration(x) || ""}"></label>`;
+  return timing + (tag ? `<p class="${reason ? "note warn" : "sxtag " + x.kind}">${esc(tag)}</p>` : "") +
     (x.kind === "pinned" && PIN ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") +
     (sq ? organisationHTML(sq, j, x.org) : "");
 }
@@ -350,10 +385,16 @@ function showBuilt() {
       <div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>`;
   } else {
     $("bBody").innerHTML = (built.length ? built.map((x, j) => {
-      const alt = x.kind === "pinned" ? 0 : poolFor(x.kind, B).filter(e => !usedEx().includes(e)).length;
-      return exHTML(x.e, j + 1, true, itemExtra(x, j), x.kind === "pinned" ? "Fixed from your match" : alt ? "" : "No other exercise fits these filters");
+      const alt = alternatives(x).length;
+      return exHTML(x.e, j + 1, true, itemExtra(x, j), x.kind === "pinned" ? "Fixed from your match" : alt ? "" : "No alternative for this role");
     }).join("") : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`)
       + (MISS ? `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}<div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>` : "");
+  }
+  if (built.length) {
+    const finish = gameNote();
+    const guidance = (finish ? `<p class="sfinish">${esc(finish)}</p>` : "") +
+      `<p class="note">${TIMING_NOTE}</p>`;
+    $("bBody").insertAdjacentHTML("beforeend", guidance);
   }
   clearSheet();
   refreshBuild();
@@ -363,16 +404,20 @@ function prepareBuilderPrint() { window.FSCSheet.preparePrint(built.map(x => x.e
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
   const stale = pending(), blocker = printBlocker(), cc = conceptCount(built, B);
-  const short = B.obj && !MISS && cc.on < B.n && built.length < B.n;
-  // A shorter plan isn't always for lack of exercises (e.g. the block from the match was removed): then say so.
-  const spare = short && !REMOVED.length ? poolFor("match", B).filter(e => !usedEx().includes(e)).length : 0;
+  const short = !MISS && built.length > 0 && built.length < B.n;
   $("bBar").hidden = !built.length && !MISS && !REMOVED.length;
   let note = "";
   if (stale) note = `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`;
   else if (built.length) {
     note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${cc.on} work${cc.on === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${cc.general ? `, ${cc.general} general (not ${esc(B.obj)})` : ""}${cc.pinnedOff ? `, ${cc.pinnedOff} from your match (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
-    if (short && spare) note += `<br><b>Your plan has ${built.length} of ${B.n} exercises.</b> Press <b>Generate again</b> to complete it with ${esc(B.obj)} exercises.`;
-    else if (short) note += `<br><b>Only ${cc.on} of ${B.n} exercises work on ${esc(B.obj)} with these filters.</b> Keep this shorter plan, or <button type="button" class="linkbtn" id="bFill">add ${B.n - built.length} general exercise${B.n - built.length === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
+    if (B.n === 2) note += "<br>Use your own activation before these exercises.";
+    if (short) {
+      note += `<br><b>Your plan has ${built.length} of ${B.n} exercises.</b>`;
+      if (B.n > 2 && built[0].role !== "A") note += " Add your own activation or change the filters.";
+      const extra = B.obj && !REMOVED.length ? withGeneral().length - built.length : 0;
+      if (extra > 0) note += ` <button type="button" class="linkbtn" id="bFill">Add ${extra} general exercise${extra === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
+      else note += " Generate again or adjust the filters.";
+    }
     if (blocker) note += `<br><b>${esc(blocker)}</b>`;
   }
   if (REMOVED.length) note += (note ? "<br>" : "") + `<b>Taken out of your plan:</b> ${REMOVED.map(esc).join(", ")}. ${REMOVED.length === 1 ? "It is" : "They are"} no longer published in the library. Press <b>Generate again</b> to fill the gap.`;
@@ -380,16 +425,18 @@ function refreshBuild() {
   $("bNote").classList.toggle("warn", stale || (!!built.length && !!blocker));
   $("bBody").classList.toggle("stale", stale);
   $("bPrint").disabled = !!blocker;
-  $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix]").forEach(b => { b.disabled = stale; });
+  $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix],[data-minutes]").forEach(b => { b.disabled = stale; });
   if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale; });
+  $("bReset").disabled = stale || !built.length;
   saveBuild();
 }
 // The plan the builder can print: only one that matches the filters on screen and is ready to run.
 function buildPrint() {
   const T = timeInfo(built), cc = conceptCount(built, B);
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
-    title: B.obj ? B.obj + " session" : "Training session", notes: "",
-    ex: built.map(x => Object.assign({}, x.e, { ptag: tagFor(x), porg: x.org && `${B.players} players: ${x.org}`,
+    title: B.obj ? B.obj + " session" : "Training session", notes: TIMING_NOTE, finish: gameNote(),
+    ex: built.map(x => Object.assign({}, x.e, { dur: duration(x) ? duration(x) + " min" : x.e.dur,
+      ptag: [planner.labels[x.role], tagFor(x)].filter(Boolean).join(" · "), porg: x.org && `${B.players} players: ${x.org}`,
       prule: x.kind === "pinned" && PIN ? PIN.rule : "", pask: x.kind === "pinned" && PIN ? PIN.ask : "", pbeh: x.kind === "pinned" && PIN ? PIN.behaviour : "" })),
     meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${cc.on} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
       `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
@@ -410,13 +457,19 @@ function initForm() {
   $("bN").innerHTML = [2, 3, 4, 5].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${n === +B.n}">${n}</button>`).join("");
   $("bTarget").innerHTML = opt("", "No target") + [45, 60, 75, 90, 105, 120].map(m => opt(m, m + " min")).join("");
   $("bTarget").value = TARGET;
+  $("bGap").value = String(gap);
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
   // Older saved plans only kept names: work out whether each one works on the concept.
   const items = SAVED.items || (SAVED.names || []).map(name => ({ name }));
   // A saved exercise the library no longer publishes is not kept: it leaves the plan and the coach is told.
   REMOVED = items.filter(it => !byName(it.id || it.name)).map(it => it.name || it.id).filter(Boolean);
-  built = items.map(it => { const e = byName(it.id || it.name); return e && { e, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" }; }).filter(Boolean)
-    .filter(x => x.kind !== "pinned" || (PIN && pinEx() === x.e));
+  built = items.map(it => {
+    const e = byName(it.id || it.name);
+    if (!e) return null;
+    const role = Object.hasOwn(planner.labels, it.role) ? it.role : planner.profile(e).roles[0];
+    const savedMinutes = Number.isSafeInteger(it.minutes) && it.minutes > 0 ? it.minutes : null;
+    return { e, role, minutes: savedMinutes, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" };
+  }).filter(x => x && (x.kind !== "pinned" || (PIN && pinEx() === x.e)));
   setForm(SAVED.form || B);
   // Just arrived from Post-Game: use the age group of the observation and build with the block fixed.
   if (PIN && PIN.fresh) {
@@ -429,15 +482,28 @@ function initForm() {
 // Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
 $("bN").addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; selectCount(+b.dataset.n); refreshBuild(); });
 $("bForm").addEventListener("change", e => {
-  if (e.target.id === "bTarget") { TARGET = e.target.value; clearSheet(); refreshBuild(); return; }   // the target only changes the time summary
+  if (e.target.id === "bTarget" || e.target.id === "bGap") {
+    TARGET = $("bTarget").value;
+    gap = validGap(+$("bGap").value);
+    retime(); showBuilt(); return;
+  }
   refreshBuild();
 });
 $("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
+$("bReset").addEventListener("click", () => { if (!pending()) { retime(); showBuilt(); } });
 $("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
 $("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
 $("bBody").addEventListener("change", e => {
-  const s = e.target.closest("[data-org]"); if (!s || pending()) return;
+  if (pending()) return;
+  const input = e.target.closest("[data-minutes]");
+  if (input) {
+    const x = built[+input.dataset.minutes], value = +input.value;
+    if (Number.isSafeInteger(value) && value > 0) x.minutes = value;
+    input.value = duration(x) || "";
+    clearSheet(); refreshBuild(); return;
+  }
+  const s = e.target.closest("[data-org]"); if (!s) return;
   // Keep the choice when resizing switches between the list and the menu.
   $("bBody").querySelectorAll(`[data-org="${s.dataset.org}"]`).forEach(control => {
     if (control.type === "radio") control.checked = control.value === s.value;
@@ -460,8 +526,13 @@ $("bBody").addEventListener("click", e => {
   if (f && MISS && !pending()) { setForm(Object.assign(readForm(), MISS.fixes[+f.dataset.fix].set)); build(); return; }
   const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
   const k = +b.dataset.swap, old = built[k]; if (old.kind === "pinned") return;
-  const next = choose(poolFor(old.kind, B), stage(old.e), usedEx());
-  if (next) { built[k] = { e: next, kind: old.kind, org: "" }; built.sort((a, b) => stage(a.e) - stage(b.e)); showBuilt(); }
+  const choices = alternatives(old);
+  const next = choices[Math.floor(Math.random() * choices.length)];
+  if (next) {
+    built[k] = { e: next, kind: old.kind, role: old.role, minutes: duration(old) || null, org: "" };
+    showBuilt();
+    $("bBody").querySelector(`[data-swap="${k}"]`)?.focus();
+  }
 });
 
 /* ---------- Printable session plan: a clean page layout, one block per exercise that never splits ---------- */
@@ -496,6 +567,7 @@ function printHTML(p) {
       ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
       ${bodyHTML(e)}
     </li>`).join("")}</ol>
+    ${p.finish ? `<p class="pnotes">${esc(p.finish)}</p>` : ""}
     <footer class="pfoot">${club} · Coaching Platform</footer>`;
 }
 // What this view would print now, worked out from the route and the plan on screen (never kept between views).
