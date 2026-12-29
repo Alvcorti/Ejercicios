@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="sessions.css?v=10">
+<link rel="stylesheet" href="sessions.css?v=11">
 <link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
@@ -34,18 +34,20 @@
 
   <!-- BUILD MY SESSION -->
   <section id="buildView" class="msec" hidden>
-    <div class="sechead"><h1>Build my session</h1><p>Choose your age group, how many players you have and the concept you want to work on. We pick exercises from the library and put them in order, from warm-up to game.</p></div>
+    <div class="sechead"><h1>Build my session</h1><p>Choose your age group, how many players you have and the concept you want to work on. Choose two exercises if you already have an activation. You can adjust the timings and swap exercises within the same part of the session.</p></div>
     <form class="bform noprint" id="bForm">
       <label class="fsel"><span>Age group</span><select id="bAge"></select></label>
       <label class="fsel"><span>I have</span><select id="bPlayers"></select></label>
       <label class="fsel"><span>Concept</span><select id="bObj"></select></label>
       <div class="fsel"><span>Exercises</span><div class="seg" id="bN" role="radiogroup" aria-label="Number of exercises"></div></div>
       <label class="fsel"><span>Session length</span><select id="bTarget"></select></label>
+      <label class="fsel"><span>Breaks</span><select id="bGap"><option value="0">0 min</option><option value="1">1 min</option><option value="2" selected>2 min</option><option value="3">3 min</option><option value="4">4 min</option><option value="5">5 min</option></select></label>
       <button type="submit" class="btn">Build my session</button>
     </form>
     <div id="bPin"></div>
     <div class="sbar" id="bBar" hidden>
       <p class="note" id="bNote" role="status"></p>
+      <button type="button" class="btn ghost noprint" id="bReset">Reset timings</button>
       <button type="button" class="btn ghost noprint" id="bAgain">Generate again</button>
       <button type="button" class="btn ghost noprint" id="bPrint">Print / Save as PDF</button>
     </div>
@@ -66,7 +68,8 @@
 <script src="sheet.js?v=9"></script>
 <script src="menu.js?v=9"></script>
 <script src="coach-ui.js?v=1"></script>
-<script src="sessions.js?v=20"></script>
+<script src="session-planner.js?v=1"></script>
+<script src="sessions.js?v=21"></script>
 <script src="zoom.js?v=7"></script>
 </body>
 </html>

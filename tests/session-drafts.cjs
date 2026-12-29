@@ -9,12 +9,12 @@ const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 
 function library(players = "8", age = "U11-U12", objective = "Passing", visible = "Yes") {
   return [
-    "Exercise,Image,Category,Players,Age,Objective,Visible,Duration",
-    `Circle,,Rondo,${players},${age},${objective},${visible},10`,
-    "Final,,Game,12,U11-U12,Passing,Yes,20",
+    "Exercise,Image,Category,Players,Age,Objective,Visible,Duration,Alias",
+    `Circle,,Rondo,${players},${age},${objective},${visible},10,Pass and Move Squares`,
+    "Final,,Game,12,U11-U12,Passing,Yes,20,Game 7v7 Break the Line",
     "Older,,Game,12,U15-U19,Passing,Yes,12",
     "Large,,Rondo,16,U11-U12,Passing,Yes,15",
-    "Other,,Technical,12,U11-U12,Pressing,Yes,7",
+    "Other,,Technical,12,U11-U12,Pressing,Yes,7,Third-Man Passing Activation",
     "Hidden,,Rondo,8,U11-U12,Passing,No,10"
   ].join("\n");
 }
@@ -29,6 +29,7 @@ class Field extends EventTarget {
     this.parentElement = {};
     this.classList = { add() {}, toggle() {} };
   }
+  insertAdjacentHTML(where, html) { this.innerHTML += html; }
   contains() { return false; }
   setAttribute() {}
   scrollIntoView() {}
@@ -65,6 +66,7 @@ async function visit(csv = library(), draft, pin, { hash = "#build", weekly = ()
   });
   vm.runInContext(read("sheet.js"), ctx, { filename: "sheet.js" });
   window.FSCSheet.preparePrint = list => previews.push(...list.map(x => x.name));
+  vm.runInContext(read("session-planner.js"), ctx, { filename: "session-planner.js" });
   vm.runInContext(read("sessions.js"), ctx, { filename: "sessions.js" });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
@@ -77,7 +79,7 @@ async function visit(csv = library(), draft, pin, { hash = "#build", weekly = ()
       ui.bForm.dispatchEvent(new Event("submit"));
     },
     organise(value = "8 play, the other 4 rotate in every few minutes") {
-      ui.bBody.closest = () => ({ dataset: { org: "0" }, value });
+      ui.bBody.closest = selector => selector === "[data-org]" ? { dataset: { org: "0" }, value } : null;
       ui.bBody.dispatchEvent(new Event("change"));
     },
     async refresh(next) { csv = next; await window.FSCSheet.refreshLibrary(); },
@@ -146,7 +148,7 @@ test("filters, order, target time, requested count and no silent fillers", async
     page.build(n);
     assert.deepEqual(page.names(), ["Circle", "Final"]);
     assert.equal(page.saved().applied.n, n);
-    assert.match(page.ui.bNote.innerHTML, /total 32 min.*target 60 min: 28 min left/);
+    assert.match(page.ui.bNote.innerHTML, /total 60 min.*target 60 min: on target/);
     assert.equal(page.ui.bPrint.disabled, true);
     assert.match(page.print(), /choose how all 12 players/);
   }
@@ -176,7 +178,7 @@ test("the compact list and wide menu share one choice per exercise", async () =>
   const menu = { type: "select-one", value: "", dataset: { org: "0" } };
   body.querySelectorAll = selector => selector === '[data-org="0"]' ? [menu, ...radios] : [];
   function choose(control) {
-    body.closest = () => control;
+    body.closest = selector => selector === "[data-org]" ? control : null;
     body.dispatchEvent(new Event("change"));
   }
   choose(radios[2]);
@@ -288,8 +290,7 @@ test("the button and browser print command both reject stale rotations", async (
 test("a deliberately off-topic Post-Game block is still printable", async () => {
   const page = await visit(library(), null, { id: "other", name: "Other", principle: "Cover", watch: "2", rule: "Check behind" });
   page.build(3);
-  page.ui.bBody.closest = () => ({ dataset: { org: "1" }, value: "8 play, the other 4 rotate in every few minutes" });
-  page.ui.bBody.dispatchEvent(new Event("change"));
+  bodyEvent(page, "change", "org", 1, "8 play, the other 4 rotate in every few minutes");
   assert.deepEqual(page.names(), ["Other", "Circle", "Final"]);
   assert.equal(page.ui.bPrint.disabled, false);
   assert.match(page.print(), /Check behind/);
@@ -304,4 +305,129 @@ test("no matches prevents stale output and a new build recovers", async () => {
   assert.doesNotMatch(page.print(), /Circle|Final/);
   page.build();
   assert.deepEqual(page.names(), ["Circle", "Final"]);
+});
+
+// Synthetic counts let us exercise the slot rules without a network or a live sheet.
+const duels = [
+  "Exercise,Image,Category,Players,Age,Objective,Visible,Duration",
+  "1v1 Competition,,Technical,12,U11-U12,1v1,Yes,12",
+  "1v1 +4,,Technical,12,U11-U12,1v1,Yes,10",
+  "1v1 Two-Sided Game,,Technical,12,U11-U12,1v1,Yes,10",
+  "Individual Defense Game,,Technical,12,U11-U12,1v1,Yes,15",
+  "Game 7v7 Build Up,,Game,12,U11-U12,Build-up,Yes,20",
+  "Game 7v7 Break the Line,,Game,14,U11-U12,1v1,Yes,20"
+].join("\n");
+function bodyEvent(page, event, key, index, value) {
+  const selector = "[data-" + key + "]";
+  const control = { dataset: { [key]: String(index) }, value };
+  page.ui.bBody.closest = query => query === selector ? control : null;
+  page.ui.bBody.dispatchEvent(new Event(event));
+}
+function changeSetting(page, id, value) {
+  const event = new Event("change");
+  page.ui[id].value = String(value);
+  Object.defineProperty(event, "target", { value: page.ui[id] });
+  page.ui.bForm.dispatchEvent(event);
+}
+
+test("1v1 without an eligible transfer keeps the requested count and recommends a game in both print paths", async () => {
+  const page = await visit(duels);
+  for (const n of [2, 3, 4]) {
+    page.build(n, "1v1");
+    const roles = page.saved().items.map(x => x.role);
+    assert.equal(new Set(page.names()).size, n);
+    assert.equal(roles.includes("A"), n > 2);
+    if (n > 2) assert.equal(roles[0], "A");
+    assert.equal(roles.at(-1), "P");
+    assert.ok(!roles.includes("T"));
+    assert.match(page.ui.bBody.innerHTML, /Real Game.*take on a defender/);
+    assert.match(page.print(), /Real Game.*take on a defender/);
+    assert.equal(page.printButton(), page.print());
+  }
+});
+
+test("transfer is preferred even outside Game, with one candidate reserved for the last slot", async () => {
+  const page = await visit(duels + "\nBuild Up 8v6,,Situation Game,12,U11-U12,1v1,Yes,20");
+  page.build(4, "1v1");
+  assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","P","T"]);
+  assert.equal(page.names().at(-1), "Build Up 8v6");
+  assert.doesNotMatch(page.ui.bBody.innerHTML, /Real Game/);
+  assert.doesNotMatch(page.print(), /Real Game/);
+  await page.refresh(duels);
+  assert.match(page.print(), /Real Game/);
+});
+
+test("manual minutes survive same-role swaps, reload and a library refresh", async () => {
+  const page = await visit(duels);
+  page.build(3, "1v1");
+  changeSetting(page, "bGap", 0);
+  changeSetting(page, "bTarget", 75);
+  const first = page.saved().items;
+  assert.equal(first.reduce((sum, x) => sum + x.minutes, 0), 75);
+  bodyEvent(page, "change", "minutes", 0, "38");
+  bodyEvent(page, "click", "swap", 0);
+  const swapped = page.saved().items;
+  assert.equal(swapped[0].role, "A");
+  assert.equal(swapped[0].minutes, 38);
+  assert.ok(swapped[0].id !== first[0].id);
+  assert.deepEqual(swapped.slice(1), first.slice(1));
+  const restored = await visit(duels, page.saved());
+  await restored.refresh(duels);
+  assert.deepEqual(restored.saved().items, swapped);
+  assert.match(restored.print(), /38 min/);
+  assert.match(restored.print(), /Suggested timings are flexible/);
+  changeSetting(restored, "bGap", 3);
+  assert.equal(restored.saved().items.reduce((sum, x) => sum + x.minutes, 0), 69);
+  assert.match(restored.print(), /on target/);
+});
+
+test("role priority never consumes the only activation and position games stay in the middle", async () => {
+  const page = await visit([
+    duels.split("\n")[0], duels.split("\n")[1],
+    "Position Game Attacking Mid Third,,Game,12,U11-U12,1v1,Yes,15",
+    "Break the Line 4v2,,Position Game,12,U11-U12,1v1,Yes,10"
+  ].join("\n"));
+  page.build(3, "1v1");
+  assert.equal(page.names()[0], "1v1 Competition");
+  assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","P"]);
+  bodyEvent(page, "click", "swap", 0);
+  assert.equal(page.names()[0], "1v1 Competition");
+});
+
+test("five exercises without transfer and one pinned block keep five distinct slots", async () => {
+  const csv = duels + "\nRondo 4v2,,Rondo,12,U11-U12,1v1,Yes,4x3";
+  const page = await visit(csv, null, { id: "1v1-competition", name: "1v1 Competition", rule: "Change pace" });
+  page.build(5, "1v1");
+  page.ui.bAgain.dispatchEvent(new Event("click"));
+  assert.equal(new Set(page.names()).size, 5);
+  assert.equal(page.saved().items[0].role, "A");
+  assert.equal(page.saved().items.filter(x => x.kind === "pinned").length, 1);
+  assert.match(page.print(), /Change pace/);
+  assert.match(page.print(), /Real Game/);
+});
+
+test("timing reset keeps the exercises and restores the requested length", async () => {
+  const page = await visit(duels);
+  page.build(2, "1v1");
+  changeSetting(page, "bTarget", 60);
+  const names = page.names();
+  bodyEvent(page, "change", "minutes", 0, "38");
+  assert.equal(page.saved().items[0].minutes, 38);
+  page.ui.bReset.dispatchEvent(new Event("click"));
+  assert.deepEqual(page.names(), names);
+  assert.match(page.ui.bNote.innerHTML, /Work 58 min.*breaks 2 min.*total 60 min/);
+  assert.equal(page.printButton(), page.print());
+});
+
+test("a general activation is only added explicitly and does not displace a transfer", async () => {
+  const page = await visit(library("12"));
+  page.build(3);
+  assert.deepEqual(page.names(), ["Circle", "Final"]);
+  assert.match(page.ui.bNote.innerHTML, /bFill/);
+  page.ui.bNote.closest = selector => selector === "#bFill";
+  page.ui.bNote.dispatchEvent(new Event("click"));
+  assert.deepEqual(page.names(), ["Other", "Circle", "Final"]);
+  assert.deepEqual(page.saved().items.map(x => x.role), ["A", "D", "T"]);
+  assert.match(page.print(), /Passing \(2 of 3 exercises\)/);
+  assert.doesNotMatch(page.print(), /Real Game/);
 });
