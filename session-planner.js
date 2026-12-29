@@ -123,22 +123,87 @@ window.FSCPlanner = (() => {
     const start = n === 2 ? "" : "A", middle = n - start.length;
     return Array.from({ length: middle + 1 }, (_, i) => start + "D".repeat(i) + "P".repeat(middle - i));
   }
-  function score(e, role, filters) {
-    const p = profile(e);
-    const age = window.FSCSheet.AGES.findIndex(a => a[0] === filters.age);
-    const target = Math.min(3, (role === "A" || role === "D" ? 1 : 2) + (age >= (role === "A" ? 3 : 2) ? 1 : 0));
-    let penalty = 0;
-    if (filters.players && e.playerRange && +filters.players > e.playerRange[1]) {
-      const [min, max] = e.playerRange;
-      penalty = Math.floor(filters.players / Math.ceil(filters.players / max)) >= min ? 3 : 6;
+  // Legacy drafts stored names only, or the preferred role of each exercise
+  // in isolation. Keep the coach's order and never invent a role to fill a gap.
+  function restoreRoles(items, n, onTopic) {
+    if (!items.length || items.length > 5) return;
+    const options = items.map(({ e }, i) => [...profile(e).roles].filter(role =>
+      allows(e, role) && (role !== "A" || (i === 0 && n > 2)) &&
+      (role !== "T" || (i === items.length - 1 && onTopic(e)))));
+    const ordered = roles => !roles.join("").includes("PD");
+    if (items.every((x, i) => options[i].includes(x.role)) && ordered(items.map(x => x.role))) return;
+
+    // At most five slots. Prefer a complete assignment, then endpoints,
+    // a development/application progression and the original labels.
+    let best, highest = -1;
+    function assign(roles, points) {
+      const i = roles.length;
+      if (i === items.length) {
+        if (roles.includes("D") && roles.includes("P")) points += 20;
+        if (points > highest) { highest = points; best = roles; }
+        return;
+      }
+      for (const role of options[i]) {
+        const next = [...roles, role];
+        if (!ordered(next)) continue;
+        const endpoint = role === "A" || role === "T";
+        assign(next, points + 200 + (endpoint ? 50 : 0) + (role === items[i].role ? 2 : 0)
+          + Number(role === profile(items[i].e).roles[0]));
+      }
+      assign([...roles, null], points);
     }
-    return (p.roles[0] === role ? 5 : 0) - 2 * Math.abs(target - p.complexity) - penalty + (role === "P" ? p.realism : 0);
+    assign([], 0);
+    items.forEach((x, i) => { x.role = best[i]; });
   }
 
-  // At most five slots. Each mask records the best assignment to a subset of
+  // Soft complexity targets for the club's curriculum stages. Eligibility
+  // still comes from the library. Later phases move towards match decisions.
+  const targets = {
+    "U7-U8":   { A: 1, D: 1, P: 1, T: 1 }, // simple individual actions
+    "U9-U10":  { A: 1, D: 1, P: 2, T: 2 }, // solve small-group problems
+    "U11-U12": { A: 1, D: 2, P: 2, T: 3 }, // technique into tactical decisions
+    "U13-U14": { A: 2, D: 2, P: 3, T: 3 }, // tactical awareness
+    "U15-U19": { A: 2, D: 3, P: 3, T: 3 }  // positional and transition demands
+  };
+  function score(e, role, filters) {
+    const p = profile(e);
+    const target = targets[filters.age]?.[role];
+    let penalty = target ? 3 * Math.abs(target - p.complexity) : 0;
+    if (filters.players && e.playerRange && +filters.players > e.playerRange[1]) {
+      const [min, max] = e.playerRange;
+      penalty += Math.floor(filters.players / Math.ceil(filters.players / max)) >= min ? 3 : 6;
+    }
+    return (p.roles[0] === role ? 5 : 0) - penalty + (role === "P" ? p.realism : 0);
+  }
+
+  // A preference, never a filter. Penalize repeated formats and steps
+  // backwards in complexity, especially within the same phase.
+  function progression(left, right) {
+    if (!left || !right) return 0;
+    const a = profile(left.e), b = profile(right.e);
+    const repeat = left.e.cat === right.e.cat ? 2 : 0;
+    const drop = Math.max(0, a.complexity - b.complexity);
+    return repeat + (left.role === right.role ? 4 : 2) * drop;
+  }
+  function variety(e, recent) {
+    return Math.random() * 1.8 - (recent.get(e.id) || 0);
+  }
+  function replacement(choices, items, i, filters, recent) {
+    let best, highest = -Infinity;
+    const role = items[i].role;
+    for (const e of choices) {
+      const x = { e, role };
+      const value = score(e, role, filters) + variety(e, recent)
+        - progression(items[i - 1], x) - progression(x, items[i + 1]);
+      if (value > highest) { best = e; highest = value; }
+    }
+    return best;
+  }
+
+  // At most five slots. Each mask records one candidate assignment to a subset of
   // slots. Walk backwards so the same drill cannot be used twice. This keeps
   // a flexible drill available for the one slot no other exercise can fill.
-  function select(candidates, filters, previous = []) {
+  function select(candidates, filters, recent = new Map()) {
     const unique = new Map();
     for (const x of candidates) {
       if (!unique.has(x.e.id) || x.fixed) unique.set(x.e.id, x);
@@ -146,16 +211,15 @@ window.FSCPlanner = (() => {
     const pool = [...unique.values()].sort((a, b) => Number(!!b.fixed) - Number(!!a.fixed));
     const canClose = x => !x.offTopic && allows(x.e, "T");
     const hasTransfer = pool.some(canClose);
-    const recent = new Set(previous);
+    const variation = new Map(pool.map(x => [x, variety(x.e, recent)]));
     let best = null;
     for (const pattern of patterns(filters.n, hasTransfer)) {
       const states = [{ score: 0, items: [] }], end = (1 << pattern.length) - 1;
       for (const x of pool) {
-        const variety = Math.random() * 1.8 - (recent.has(x.e.id) ? 10 : 0);
         const weights = [...pattern].map(role => {
           if (x.role && x.role !== role) return null;
           if (role === "T" ? !canClose(x) : !allows(x.e, role)) return null;
-          return score(x.e, role, filters) + variety;
+          return score(x.e, role, filters) + variation.get(x);
         });
         for (let mask = end - 1; mask >= 0; mask--) {
           const old = states[mask];
@@ -163,10 +227,12 @@ window.FSCPlanner = (() => {
           for (let j = 0; j < pattern.length; j++) {
             const bit = 1 << j, next = mask | bit;
             if ((mask & bit) || weights[j] === null) continue;
-            const value = old.score + weights[j];
+            const item = { ...x, role: pattern[j] };
+            const value = old.score + weights[j]
+              - progression(old.items[j - 1], item) - progression(item, old.items[j + 1]);
             if (states[next] && states[next].score >= value) continue;
             const items = old.items.slice();
-            items[j] = { ...x, role: pattern[j] };
+            items[j] = item;
             states[next] = { score: value, items };
           }
         }
@@ -188,7 +254,15 @@ window.FSCPlanner = (() => {
         if (!best || (difference !== -1 && rank[difference] > best.rank[difference])) best = { items, rank };
       }
     }
-    return best ? best.items : [];
+    const result = best ? best.items : [];
+    // Only order new blocks within the same phase. Never move a saved draft
+    // or rearrange the coach's existing blocks when filling a short session.
+    if (!pool.some(x => x.role)) {
+      result.sort((a, b) => "ADPT".indexOf(a.role) - "ADPT".indexOf(b.role)
+        || profile(a.e).complexity - profile(b.e).complexity
+        || profile(a.e).realism - profile(b.e).realism);
+    }
+    return result;
   }
 
   // Round cumulative shares so every minute is accounted for, even with odd totals.
@@ -205,5 +279,5 @@ window.FSCPlanner = (() => {
       return duration;
     });
   }
-  return { labels, profile, allows, select, distribute };
+  return { labels, profile, allows, restoreRoles, select, replacement, distribute };
 })();

@@ -431,3 +431,88 @@ test("a general activation is only added explicitly and does not displace a tran
   assert.match(page.print(), /Passing \(2 of 3 exercises\)/);
   assert.doesNotMatch(page.print(), /Real Game/);
 });
+
+test("repair legacy transition roles in place, including a draft already saved with four activations", async () => {
+  const names = ["Directional Rondo", "5 Team Rondo", "Conditional Rondo", "Rondo 4v2", "Game 7v7 Build Up"];
+  const csv = [duels.split("\n")[0], ...names.map((name, i) =>
+    name + ",," + (i === 4 ? "Game" : "Rondo") + ",18,U11-U12,Transition,Yes,12")].join("\n");
+  const applied = { age: "U11-U12", players: "18", obj: "Transition", n: 5 };
+  const items = names.map((name, i) => ({ name, role: i === 4 ? "T" : "A", minutes: [10,12,16,20,24][i] }));
+  for (const draft of [{ ...applied, names }, { applied, items, target: "90", gap: 2 }]) {
+    const page = await visit(csv, draft);
+    assert.deepEqual(page.names(), names);
+    assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","D","D","T"]);
+    if (draft.items) assert.deepEqual(page.saved().items.map(x => x.minutes), items.map(x => x.minutes));
+    assert.deepEqual((await visit(csv, page.saved())).saved(), page.saved());
+    assert.doesNotMatch(page.print(), /Real Game/);
+  }
+});
+
+test("repair respects the two-drill exception and never invents a role for an activation-only drill", async () => {
+  const csv = duels + "\nRondo 4v1,,Rondo,12,U11-U12,1v1,Yes,10";
+  const draft = { n: 2, obj: "1v1", names: ["1v1 Competition", "Individual Defense Game"] };
+  const page = await visit(csv, draft);
+  assert.deepEqual(page.saved().items.map(x => x.role), ["D","P"]);
+  assert.match(page.print(), /Real Game/);
+  const old = await visit(csv, { ...draft, names: ["1v1 Competition", "Rondo 4v1"] });
+  assert.deepEqual(old.saved().items.map(x => x.role), ["D", null]);
+  assert.match(old.ui.bNote.innerHTML, /Some saved exercises/);
+  assert.match(old.print(), /Rondo 4v1/);
+});
+
+const rotation = [duels.split("\n")[0], ...["Pass and Move Profiles", "Rondo 4v1",
+  "Mannequin Rondo", "Wheel of Passes: Progressive Passing", "Individual Defense Game", "Game 7v7 Break the Line"]
+  .map(name => name + ",,Technical,12,U11-U12,1v1,Yes,12")].join("\n");
+
+test("rotate four suitable openings across builds and reloads without changing the closing block", async () => {
+  let page = await visit(rotation);
+  const seen = new Set();
+  for (let i = 0; i < 4; i++) {
+    page.build(3, "1v1");
+    assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","T"]);
+    assert.equal(page.names()[2], "Game 7v7 Break the Line");
+    seen.add(page.names()[0]);
+    page = await visit(rotation, page.saved());
+  }
+  assert.equal(seen.size, 4);
+  page.build(2, "1v1");
+  assert.deepEqual(page.saved().items.map(x => x.role), ["D","T"]);
+  for (let i = 0; i < 15; i++) page.build(3, "1v1");
+  assert.equal(page.saved().recent.length, 12);
+});
+
+test("repeated swaps prefer unused activations and preserve the other exercises", async () => {
+  const page = await visit(rotation);
+  page.build(3, "1v1");
+  const middleAndEnd = page.saved().items.slice(1);
+  const seen = new Set([page.names()[0]]);
+  for (let i = 0; i < 3; i++) {
+    bodyEvent(page, "click", "swap", 0);
+    assert.deepEqual(page.saved().items.slice(1), middleAndEnd);
+    seen.add(page.names()[0]);
+  }
+  assert.equal(seen.size, 4);
+});
+
+test("when both fit, prefer a simpler closing situation for younger players", async () => {
+  const csv = [duels.split("\n")[0], ...["Individual Defense Game", "One-Minute 2v2 Promotion Games", "Game 7v7 Break the Line"]
+    .map(name => name + ",,Situation Game,12,U7-U19,1v1,Yes,12")].join("\n");
+  const page = await visit(csv);
+  page.build(2, "1v1");
+  for (const [age, last] of [["U7-U8","One-Minute 2v2 Promotion Games"], ["U15-U19","Game 7v7 Break the Line"]]) {
+    page.ui.bAge.value = age;
+    page.ui.bForm.dispatchEvent(new Event("submit"));
+    assert.equal(page.names().at(-1), last);
+    assert.deepEqual(page.saved().items.map(x => x.role), ["D","T"]);
+  }
+});
+
+test("a repeated development phase progresses from simpler to more complex tasks", async () => {
+  const csv = [duels.split("\n")[0], ...["Pass and Move Profiles", "Positional Rondo 5v2",
+    "1v1 Competition", "3 Team Possession Breaking the Line", "Game 7v7 Break the Line"]
+    .map(name => name + ",,Rondo,12,U11-U12,Passing,Yes,12")].join("\n");
+  const page = await visit(csv);
+  page.build(5);
+  assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","D","P","T"]);
+  assert.deepEqual(page.names().slice(1,3), ["1v1 Competition","Positional Rondo 5v2"]);
+});
