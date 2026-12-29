@@ -159,9 +159,9 @@ let B = asFilters(SAVED.applied || SAVED), built = [], MISS = null, TARGET = Str
 // Exercises taken out of the plan because the library no longer publishes them (shown until the next build).
 let REMOVED = [], gap = validGap(SAVED.gap);
 const duration = x => x.minutes ?? minutes(x.e.dur);
-function retime() {
-  const values = planner.distribute(built.map(x => minutes(x.e.dur)), +TARGET, gap);
-  built.forEach((x, i) => { x.minutes = values[i] || null; });
+function retime(items = built) {
+  const values = planner.distribute(items.map(x => minutes(x.e.dur)), +TARGET, gap);
+  items.forEach((x, i) => { x.minutes = values[i] || null; });
 }
 function gameNote() {
   const last = built[built.length - 1];
@@ -219,7 +219,8 @@ function repetitionCosts() {
   });
   return costs;
 }
-const saveBuild = () => store.set("build", { recent, applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form: readForm(), target: TARGET });
+const draftState = (applied, items, form) => ({ recent, applied, items: items.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form, target: TARGET });
+const saveBuild = () => store.set("build", draftState(B, built, readForm()));
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
 const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerRange; return !!r && r[0] <= +b.players; };
@@ -249,12 +250,12 @@ function alternatives(x) {
 let PIN = store.get("pin");
 const pinEx = () => PIN && byName(PIN.id);          // only if the library still publishes it
 // Can the block go into a session with these filters? If not, why, and what the coach can do instead.
-function pinCheck(b) {
-  if (!PIN) return null;
-  const e = pinEx(), fixes = [];
-  if (!e) return { ok: false, why: `"${PIN.name}" isn't published in the library right now.`, fixes: [{ label: "Remove the block", remove: true }] };
+function pinCheck(b, pin = PIN) {
+  if (!pin) return null;
+  const e = byName(pin.id), fixes = [];
+  if (!e) return { ok: false, why: `"${pin.name}" isn't published in the library right now.`, fixes: [{ label: "Remove the block", remove: true }] };
   const probs = [];
-  if (b.age && !fitsAge(e, b)) { probs.push(`it is for ${e.age}, not ${b.age}`); if (PIN.age && PIN.age !== b.age) fixes.push({ label: `Use ${PIN.age}`, set: { age: PIN.age } }); }
+  if (b.age && !fitsAge(e, b)) { probs.push(`it is for ${e.age}, not ${b.age}`); if (pin.age && pin.age !== b.age) fixes.push({ label: `Use ${pin.age}`, set: { age: pin.age } }); }
   if (b.players && !fitsPlayers(e, b)) { const need = (e.playerRange || [0])[0]; probs.push(`it needs at least ${need} players and you have ${b.players}`); fixes.push({ label: `Use ${need} players`, set: { players: String(need) } }); }
   if (b.n === 2 && planner.profile(e).roles === "A") {
     probs.push("it is an activation and a two-exercise plan assumes you have your own");
@@ -264,7 +265,7 @@ function pinCheck(b) {
     probs.push("its only role is transfer for a different concept");
     fixes.push({ label: "Use any concept", set: { obj: "" } });
   }
-  (PIN.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
+  (pin.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
   fixes.push({ label: "Remove the block", remove: true });
   return { ok: !probs.length, e, why: probs.length ? `${e.name} can't go in this session: ${probs.join(" and ")}.` : "", fixes };
 }
@@ -278,7 +279,7 @@ function renderPin() {
     ${PIN.behaviour ? `<p class="spinb">${esc(PIN.behaviour)}</p>` : ""}
     ${!c.ok ? `<p class="spinw"><b>${esc(c.why)}</b> Choose an alternative:</p><div class="sfix">${c.fixes.map((f, i) => `<button type="button" class="btn ghost" data-pinfix="${i}">${esc(f.label)}</button>`).join("")}</div>`
       : `<p class="spinok">${inPlan ? "It is fixed in your plan below; Generate again keeps it." : "Build the session to add it."}</p>`}
-    <div class="sfix"><a class="btn ghost" href="match-observation.html#post/${encodeURIComponent(PIN.card || "")}">← Back to the match</a>
+    <div class="sfix"><a class="btn ghost" href="${esc(matchLink(PIN))}">← Back to the match</a>
       ${c.ok ? `<button type="button" class="btn ghost" data-pinfix="remove">Remove from this session</button>` : ""}</div>
     <p class="mohint">Removing the block doesn't touch your match notes.</p></div>`;
 }
@@ -288,16 +289,199 @@ function removePin() {
   showBuilt();
 }
 
+// A Post-Game suggestion is separate from the active block and draft. Opening
+// this screen, changing options or failing validation must not replace either.
+let offer = store.get("offer");
+if (!offer && PIN?.fresh) { offer = PIN; PIN = null; } // legacy hand-off
+const matchLink = pin => "match-observation.html#post/" + encodeURIComponent(pin.card || "")
+  + "?age=" + encodeURIComponent(pin.age || "") + (pin.ref ? "&ref=" + encodeURIComponent(pin.ref) : "");
+const option = (value, label) => `<option value="${esc(value)}">${esc(label)}</option>`;
+const sameAge = () => !B.age || B.age === offer.age;
+const offeredDrills = () => [offer, ...(offer.alts || [])];
+const offered = () => offeredDrills()[+$("choiceDrill").value] || offer;
+const offerAge = () => AGES.findIndex(a => a[0] === offer.age);
+const clubWeek = () => weekReady && !SESS_ERR && offerAge() >= 0 ? weekPlan(offerAge(), "").current : null;
+
+function weeklyChoices() {
+  const prior = $("choiceWeek").value, club = clubWeek();
+  const saved = built.length && sameAge();
+  const objectives = [...new Set(EX.flatMap(e => e.objs))].sort();
+  const values = [["", "Choose a weekly objective"]];
+  if (saved) values.push(["draft", "My session · " + (B.obj || "Any concept")]);
+  if (club) values.push(["club", "Club · " + (club.obj || club.title || "This week")]);
+  for (const obj of objectives) values.push(["new:" + obj, "New · " + obj]);
+  $("choiceWeek").innerHTML = values.map(([v, label]) => option(v, label)).join("");
+  $("choiceWeek").value = prior && values.some(([v]) => v === prior) ? prior : saved ? "draft" : club ? "club" : "";
+  choiceDetail(false);
+}
+function matchChoices() {
+  const e = byName(offered().id), options = e?.objs || [];
+  $("choiceFocus").innerHTML = (options.length === 1 ? "" : option("", options.length ? "Choose a focus" : "No concept available"))
+    + options.map(o => option(o, o)).join("");
+  $("choiceFocus").value = options.length === 1 ? options[0] : "";
+  $("choiceFocus").disabled = options.length < 2;
+}
+function choiceDetail(clear = true) {
+  if (clear) $("choiceError").textContent = "";
+  const source = $("choiceWeek").value, club = clubWeek();
+  const names = source === "draft" ? built.map(x => x.e.name) : source === "club" && club ? club.ex : [];
+  $("choiceDetail").textContent = names.length
+    ? "Combine keeps these exercises and includes the match drill once. " + names.join(" · ")
+    : "For a new plan, Combine includes the match drill in your exercise count. The other exercises follow the weekly objective.";
+  const drill = byName(offered().id);
+  if (names.length && drill) {
+    const list = source === "draft" ? built.slice() : names.map(name => ({ e: byName(name) }));
+    if (list.every(x => x.e)) {
+      if (!list.some(x => x.e.id === drill.id)) list.push({ e: drill });
+      const timing = timeInfo(list);
+      if (!timing.unknown.length) $("choiceDetail").textContent +=
+        " · " + timing.tot + " min including breaks" + (timing.target ? " (target " + timing.target + " min)" : "") + ". You can adjust the times.";
+    }
+  }
+  if (SESS_ERR) $("choiceDetail").textContent += " Could not load the club schedule. You can still select a weekly objective.";
+  if (!weekReady) $("choiceDetail").textContent += " Checking the club schedule…";
+  $("choiceKeep").textContent = names.length ? "Keep weekly session" : "Weekly objective only";
+}
+function openChoice() {
+  $("buildIntro").hidden = $("bEditor").hidden = true;
+  $("bChoice").hidden = false;
+  $("choiceFrom").textContent = [offer.age, offer.principle, "Watch " + offer.watch].join(" · ");
+  $("choiceSummary").textContent = [offer.behaviour, built.length
+    ? "Your saved plan (" + filtersText(B) + ") stays unchanged until you choose a new plan."
+    : "Choose how to use this observation in your next session."].filter(Boolean).join(" ");
+  $("choiceBack").href = matchLink(offer);
+  $("choiceDrill").innerHTML = offeredDrills().map((d, i) => option(i, byName(d.id)?.name || d.name + " (unavailable)")).join("");
+  $("choiceDrill").value = "0";
+  $("choiceDrill").disabled = offeredDrills().length === 1;
+  $("choicePlayers").innerHTML = $("bPlayers").innerHTML;
+  $("choicePlayers").value = sameAge() ? B.players : "";
+  $("choiceCount").innerHTML = [2,3,4,5].map(n => option(n, n)).join("");
+  $("choiceCount").value = String(sameAge() ? B.n : 3);
+  matchChoices();
+  weeklyChoices();
+  requestWeek();
+  weekRequest.then(() => { if (offer) weeklyChoices(); });
+}
+function closeChoice() {
+  if (store.get("offer")?.added === offer.added) store.del("offer");
+  if (store.get("pin")?.fresh) store.del("pin");
+  offer = null;
+  $("bChoice").hidden = true;
+  $("buildIntro").hidden = $("bEditor").hidden = false;
+  clearSheet();
+  $("bAge").focus?.();
+}
+
+// Preserve all existing exercises, their order, custom times and rotations.
+// Prefer a middle role so a different concept cannot take over the finish.
+function combineWeek(items, e, filters) {
+  const same = items.find(x => x.e.id === e.id);
+  if (same) {
+    if (same.role === "T" && !fitsObj(e, filters)) return false;
+    same.kind = "pinned";
+    return true;
+  }
+  const role = ["D", "P", "A", "T"].find(r => planner.allows(e, r) &&
+    (r !== "A" || filters.n > 2 && !items.some(x => x.role === "A")) &&
+    (r !== "T" || fitsObj(e, filters) && !items.some(x => x.role === "T")));
+  if (!role) return false;
+  const index = items.findIndex(x => "ADPT".indexOf(x.role) > "ADPT".indexOf(role));
+  items.splice(index < 0 ? items.length : index, 0, { e, role, kind: "pinned", org: "", minutes: minutes(e.dur) || null });
+  return true;
+}
+function chooseSession(mode) {
+  if (!offer) return;
+  const fail = msg => { $("choiceError").textContent = msg + " Your saved session has not changed."; };
+  const source = $("choiceWeek").value, club = clubWeek();
+  const weekly = mode !== "match", useDraft = weekly && source === "draft", useClub = weekly && source === "club";
+  if (weekly && !source) return fail("Choose a weekly session or objective first.");
+  if (useClub && !club) return fail("This week's club session is unavailable.");
+  if (mode === "keep" && (useDraft || useClub)) {
+    const ageIndex = offerAge();
+    closeChoice();
+    if (useClub) location.hash = "#week-" + ageIndex + "/" + ymd(club.day);
+    return;
+  }
+  if (JSON.stringify(store.get("build") || {}) !== JSON.stringify(SAVED) ||
+      (store.get("offer")?.added !== offer.added && !offer.fresh))
+    return fail("Your plan or match suggestion changed in another tab. Reload this page before choosing.");
+  const selected = offered(), drill = byName(selected.id);
+  const filters = { age: offer.age, players: $("choicePlayers").value, n: +$("choiceCount").value,
+    obj: !weekly ? $("choiceFocus").value : useDraft ? B.obj : useClub ? club.obj : source.slice(4) };
+  if (offerAge() < 0) return fail("Check the age group in Post-Game.");
+  if (useDraft) {
+    if (B.obj && !EX.some(e => e.objs.includes(B.obj))) return fail("The saved objective is no longer available.");
+    filters.n = B.n;
+  }
+  if (useClub) {
+    filters.n = Math.max(2, club.ex.length);
+    // Published objectives can be free text. Never create an invalid filter.
+    filters.obj = EX.flatMap(e => e.objs).find(o => fold(o) === fold(club.obj)) || "";
+  }
+  const pin = mode === "keep" ? null : { ...offer, ...selected, fresh: false,
+    alts: offeredDrills().filter(d => d.id !== selected.id).map(({ id, name, level, rule, ask }) => ({ id, name, level, rule, ask })) };
+  if (pin) {
+    if (!drill) return fail("This drill is no longer published. Choose another suggestion.");
+    if (!weekly && (!filters.obj || !fitsObj(drill, filters))) return fail("Choose a match focus for this drill.");
+    const check = pinCheck(filters, pin);
+    if (!check.ok) return fail(check.why + " Adjust the setup or choose another suggestion.");
+  }
+  let next;
+  if (useDraft || useClub) {
+    if (useDraft && (REMOVED.length || built.some(x => mismatch(x) || (x.kind === "pinned" && x.e.id !== drill.id))))
+      return fail("The draft has an incompatible exercise or another fixed block. Review it before combining.");
+    next = useDraft ? built.map(x => ({ ...x })) : club.ex.map(name => ({ e: byName(name), kind: "general", org: "" }));
+    if (!next.length || next.some(x => !x.e || !fits(x.e, filters, false)))
+      return fail("A weekly exercise is unavailable or does not fit this age or group size.");
+    if (useClub) {
+      next.forEach(x => { x.kind = fitsObj(x.e, filters) ? "match" : "general"; });
+      planner.restoreRoles(next, filters.n, e => fitsObj(e, filters));
+    }
+    if (!combineWeek(next, drill, filters)) return fail("This drill cannot fit the weekly progression. Choose another suggestion.");
+  } else {
+    next = selectPlan(filters, pin);
+    if (!next.length || (pin && !next.some(x => x.kind === "pinned")) ||
+        (mode === "mix" && !next.some(x => x.kind === "match")))
+      return fail("There is no compatible plan for this setup. Try a different group size, count or drill.");
+  }
+  // Commit only after the incoming exercise and the whole candidate plan pass.
+  const priorPin = store.get("pin"), priorRecent = recent.slice();
+  remember(built);
+  if (!useDraft && !useClub) retime(next);
+  try {
+    if (pin) localStorage.setItem("fsc-s-pin", JSON.stringify(pin));
+    else localStorage.removeItem("fsc-s-pin");
+    localStorage.setItem("fsc-s-build", JSON.stringify(draftState(filters, next, filters)));
+  } catch (err) {
+    recent.splice(0, recent.length, ...priorRecent);
+    if (priorPin) store.set("pin", priorPin); else store.del("pin");
+    return fail("This browser could not save the plan. Check device storage and try again.");
+  }
+  B = filters; built = next; PIN = pin; MISS = null; REMOVED = [];
+  closeChoice();
+  setForm(B);
+  showBuilt();
+}
+$("choiceDrill").addEventListener("change", () => { matchChoices(); choiceDetail(); });
+$("choiceWeek").addEventListener("change", choiceDetail);
+$("choiceMix").addEventListener("click", () => chooseSession("mix"));
+$("choiceMatch").addEventListener("click", () => chooseSession("match"));
+$("choiceKeep").addEventListener("click", () => chooseSession("keep"));
+$("choiceCancel").addEventListener("click", closeChoice);
+
+function selectPlan(filters, pin, recentCosts = new Map()) {
+  const kind = filters.obj ? "match" : "any", pc = pinCheck(filters, pin);
+  const pool = poolFor(kind, filters).map(e => ({ e, kind, org: "" }));
+  if (pc && pc.ok) {
+    pool.unshift({ e: pc.e, kind: "pinned", org: "", fixed: true, offTopic: !fitsObj(pc.e, filters) });
+  }
+  return planner.select(pool, filters, recentCosts);
+}
 function build() {
   remember(built);
   B = readForm(); MISS = null; REMOVED = [];
-  const kind = B.obj ? "match" : "any", pc = pinCheck(B);
-  const pool = poolFor(kind, B).map(e => ({ e, kind, org: "" }));
-  if (pc && pc.ok) {
-    pool.unshift({ e: pc.e, kind: "pinned", org: "", fixed: true, offTopic: !fitsObj(pc.e, B) });
-  }
-  if (!pool.length) MISS = diagnose(B);
-  built = planner.select(pool, B, repetitionCosts());
+  built = selectPlan(B, PIN, repetitionCosts());
+  if (!built.length) MISS = diagnose(B);
   retime();
   showBuilt();
 }
@@ -426,6 +610,7 @@ function refreshBuild() {
   if (stale) note = `<b>Filters changed.</b> The plan below is still for ${esc(filtersText(B))}. Press <b>Build my session</b> or <b>Generate again</b> to update it.`;
   else if (built.length) {
     note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${cc.on} work${cc.on === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${cc.general ? `, ${cc.general} general (not ${esc(B.obj)})` : ""}${cc.pinnedOff ? `, ${cc.pinnedOff} from your match (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
+    if (built.length > B.n) note += `<br>Includes an extra match exercise. Generate again will build a new plan with ${B.n} exercises in total.`;
     if (B.n === 2) note += "<br>Use your own activation before these exercises.";
     if (built.some(x => !x.role)) note += "<br>Some saved exercises do not fit the session progression. Keep your plan or generate again to update it.";
     if (short) {
@@ -445,7 +630,7 @@ function refreshBuild() {
   $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix],[data-minutes]").forEach(b => { b.disabled = stale; });
   if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale; });
   $("bReset").disabled = stale || !built.length;
-  saveBuild();
+  if (!offer) saveBuild();
 }
 // The plan the builder can print: only one that matches the filters on screen and is ready to run.
 function buildPrint() {
@@ -489,12 +674,7 @@ function initForm() {
   }).filter(x => x && (x.kind !== "pinned" || (PIN && pinEx() === x.e)));
   planner.restoreRoles(built, B.n, e => fitsObj(e, B));
   setForm(SAVED.form || B);
-  // Just arrived from Post-Game: use the age group of the observation and build with the block fixed.
-  if (PIN && PIN.fresh) {
-    PIN.fresh = false; store.set("pin", PIN);
-    if (PIN.age && AGES.some(a => a[0] === PIN.age)) $("bAge").value = PIN.age;
-    build(); return;
-  }
+  if (offer) openChoice();
   showBuilt();
 }
 // Changing a filter only changes the form; the plan on screen is marked as out of date until it is rebuilt.
@@ -593,7 +773,7 @@ function printHTML(p) {
 function currentPrint() {
   if (!SESS_READY) return { plan: null, empty: "The exercise library is not ready." };
   if (isBuildRoute()) {
-    const empty = printBlocker();
+    const empty = offer ? "Choose a session or cancel before printing." : printBlocker();
     return { plan: empty ? null : buildPrint(), empty };
   }
   if (!$("weekView").hidden) {
@@ -637,7 +817,7 @@ function route() {
   const isBuild = isBuildRoute();
   if (!isBuild) requestWeek();
   if (!SESS_READY) return;
-  if (isBuild && $("buildView").hidden) prepareBuilderPrint();
+  if (isBuild && $("buildView").hidden && !offer) prepareBuilderPrint();
   $("weekView").hidden = isBuild; $("buildView").hidden = !isBuild;
   $("crumbs").innerHTML = isBuild ? `<span>Sessions</span><b>›</b><strong>Build my session</strong>`
     : `<span>Sessions</span><b>›</b><span>This week's session</span><b>›</b><strong>${AGES[curAge()][0]}</strong>`;
@@ -665,6 +845,7 @@ window.addEventListener("fsc:library", ev => {
   built = built.map(x => { const e = byName(x.e.id); if (!e) gone.push(x.e.name); return e ? Object.assign(x, { e }) : null; }).filter(Boolean);
   REMOVED = REMOVED.concat(gone.filter(n => !REMOVED.includes(n)));
   fillObj();
+  if (offer) { matchChoices(); weeklyChoices(); }
   showBuilt();
   if (!isBuildRoute()) renderWeek(curAge(), curWeekKey());
 });

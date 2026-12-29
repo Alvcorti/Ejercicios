@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="sessions.css?v=11">
+<link rel="stylesheet" href="sessions.css?v=12">
 <link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
@@ -34,7 +34,31 @@
 
   <!-- BUILD MY SESSION -->
   <section id="buildView" class="msec" hidden>
-    <div class="sechead"><h1>Build my session</h1><p>Choose your age group, how many players you have and the concept you want to work on. Choose two exercises if you already have an activation. You can adjust the timings and swap exercises within the same part of the session.</p></div>
+    <div class="sechead"><h1>Build my session</h1><p id="buildIntro">Choose your age group, how many players you have and the concept you want to work on. Choose two exercises if you already have an activation. You can adjust the timings and swap exercises within the same part of the session.</p></div>
+    <section id="bChoice" class="spin noprint" aria-labelledby="choiceTitle" hidden>
+      <p class="spink" id="choiceFrom"></p>
+      <h2 class="stitle" id="choiceTitle">What would you like to train?</h2>
+      <p id="choiceSummary"></p>
+      <div class="bform">
+        <label class="fsel">Weekly plan or objective<select id="choiceWeek"></select></label>
+        <label class="fsel">Suggested exercise<select id="choiceDrill"></select></label>
+        <label class="fsel">Match focus<select id="choiceFocus"></select></label>
+        <label class="fsel">Players<select id="choicePlayers"></select></label>
+        <label class="fsel">Exercises in a new plan<select id="choiceCount"></select></label>
+      </div>
+      <p class="spinb" id="choiceDetail" aria-live="polite"></p>
+      <div class="sfix">
+        <button type="button" class="btn" id="choiceMix">Combine both</button>
+        <button type="button" class="btn ghost" id="choiceMatch">Train the match focus</button>
+        <button type="button" class="btn ghost" id="choiceKeep">Weekly plan only</button>
+      </div>
+      <p id="choiceError" class="note warn" role="alert"></p>
+      <div class="sfix">
+        <button type="button" id="choiceCancel" class="linkbtn">Cancel without changes</button>
+        <a id="choiceBack" class="linkbtn">Back to the match</a>
+      </div>
+    </section>
+    <div id="bEditor">
     <form class="bform noprint" id="bForm">
       <label class="fsel"><span>Age group</span><select id="bAge"></select></label>
       <label class="fsel"><span>I have</span><select id="bPlayers"></select></label>
@@ -52,6 +76,7 @@
       <button type="button" class="btn ghost noprint" id="bPrint">Print / Save as PDF</button>
     </div>
     <div id="bBody"></div>
+    </div>
   </section>
 
   <p class="empty" id="sEmpty" hidden></p>
@@ -69,7 +94,7 @@
 <script src="menu.js?v=9"></script>
 <script src="coach-ui.js?v=1"></script>
 <script src="session-planner.js?v=2"></script>
-<script src="sessions.js?v=22"></script>
+<script src="sessions.js?v=23"></script>
 <script src="zoom.js?v=7"></script>
 </body>
 </html>
