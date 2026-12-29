@@ -204,7 +204,22 @@ const sameFilters = (a, b) => ["age", "players", "obj", "n"].every(k => String(a
 // True when the form no longer matches the plan on screen: the plan can't be swapped or printed until it is rebuilt.
 const pending = () => (built.length > 0 || !!MISS) && !sameFilters(readForm(), B);
 const filtersText = f => [f.age || "All ages", f.players ? f.players + " players" : "any number of players", f.obj || "any concept", f.n + " exercises"].join(" · ");
-const saveBuild = () => store.set("build", { applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form: readForm(), target: TARGET });
+// Local to this browser. Retain only filter values and drill IDs from
+// up to three recent choices per setup, with a bound across all setups.
+const recent = Array.isArray(SAVED.recent) ? SAVED.recent.filter(x => x?.filters && Array.isArray(x.ids)).slice(0, 12) : [];
+function remember(items) {
+  if (!items.length) return;
+  recent.unshift({ filters: B, ids: items.map(x => x.e.id) });
+  if (recent.length > 12) recent.pop();
+}
+function repetitionCosts() {
+  const costs = new Map();
+  recent.filter(x => sameFilters(x.filters, B)).slice(0, 3).forEach(({ ids }, i) => {
+    for (const id of ids) costs.set(id, (costs.get(id) || 0) + [12, 7, 4][i]);
+  });
+  return costs;
+}
+const saveBuild = () => store.set("build", { recent, applied: B, items: built.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form: readForm(), target: TARGET });
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
 const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerRange; return !!r && r[0] <= +b.players; };
@@ -274,6 +289,7 @@ function removePin() {
 }
 
 function build() {
+  remember(built);
   B = readForm(); MISS = null; REMOVED = [];
   const kind = B.obj ? "match" : "any", pc = pinCheck(B);
   const pool = poolFor(kind, B).map(e => ({ e, kind, org: "" }));
@@ -281,7 +297,7 @@ function build() {
     pool.unshift({ e: pc.e, kind: "pinned", org: "", fixed: true, offTopic: !fitsObj(pc.e, B) });
   }
   if (!pool.length) MISS = diagnose(B);
-  built = planner.select(pool, B, built.map(x => x.e.id));
+  built = planner.select(pool, B, repetitionCosts());
   retime();
   showBuilt();
 }
@@ -290,7 +306,7 @@ function withGeneral() {
   const fixed = built.map(x => ({ ...x, fixed: true, offTopic: !fitsObj(x.e, B) }));
   const other = poolFor("general", B).filter(e => !built.some(x => x.e.id === e.id))
     .map(e => ({ e, kind: "general", org: "", offTopic: true }));
-  return planner.select([...fixed, ...other], B);
+  return planner.select([...fixed, ...other], B, repetitionCosts());
 }
 function addGeneral() {
   const next = withGeneral();
@@ -411,6 +427,7 @@ function refreshBuild() {
   else if (built.length) {
     note = `${built.length} exercise${built.length === 1 ? "" : "s"}` + (B.obj ? `: ${cc.on} work${cc.on === 1 ? "s" : ""} on <b>${esc(B.obj)}</b>${cc.general ? `, ${cc.general} general (not ${esc(B.obj)})` : ""}${cc.pinnedOff ? `, ${cc.pinnedOff} from your match (not ${esc(B.obj)})` : ""}` : "") + `.<br>${esc(timeInfo(built).text)}.`;
     if (B.n === 2) note += "<br>Use your own activation before these exercises.";
+    if (built.some(x => !x.role)) note += "<br>Some saved exercises do not fit the session progression. Keep your plan or generate again to update it.";
     if (short) {
       note += `<br><b>Your plan has ${built.length} of ${B.n} exercises.</b>`;
       if (B.n > 2 && built[0].role !== "A") note += " Add your own activation or change the filters.";
@@ -466,10 +483,11 @@ function initForm() {
   built = items.map(it => {
     const e = byName(it.id || it.name);
     if (!e) return null;
-    const role = Object.hasOwn(planner.labels, it.role) ? it.role : planner.profile(e).roles[0];
+    const role = Object.hasOwn(planner.labels, it.role) ? it.role : null;
     const savedMinutes = Number.isSafeInteger(it.minutes) && it.minutes > 0 ? it.minutes : null;
     return { e, role, minutes: savedMinutes, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" };
   }).filter(x => x && (x.kind !== "pinned" || (PIN && pinEx() === x.e)));
+  planner.restoreRoles(built, B.n, e => fitsObj(e, B));
   setForm(SAVED.form || B);
   // Just arrived from Post-Game: use the age group of the observation and build with the block fixed.
   if (PIN && PIN.fresh) {
@@ -527,8 +545,9 @@ $("bBody").addEventListener("click", e => {
   const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
   const k = +b.dataset.swap, old = built[k]; if (old.kind === "pinned") return;
   const choices = alternatives(old);
-  const next = choices[Math.floor(Math.random() * choices.length)];
+  const next = planner.replacement(choices, built, k, B, repetitionCosts());
   if (next) {
+    remember([old]);
     built[k] = { e: next, kind: old.kind, role: old.role, minutes: duration(old) || null, org: "" };
     showBuilt();
     $("bBody").querySelector(`[data-swap="${k}"]`)?.focus();
