@@ -219,7 +219,7 @@ function repetitionCosts(filters = B) {
   });
   return costs;
 }
-const draftState = (applied, items, form) => ({ recent, applied, items: items.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, org: x.org || "", role: x.role, minutes: x.minutes })), gap, form, target: TARGET });
+const draftState = (applied, items, form) => ({ recent, applied, items: items.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, role: x.role, minutes: x.minutes })), gap, form, target: TARGET });
 const saveBuild = () => store.set("build", draftState(B, built, readForm()));
 
 /* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
@@ -227,15 +227,19 @@ const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerR
 const fitsAge = (e, b) => { if (!b.age) return true; const r = e.ageRange, a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
 const fitsObj = (e, b) => !b.obj || e.objs.some(o => fold(o) === fold(b.obj));
 const fits = (e, b, withObj) => fitsPlayers(e, b) && fitsAge(e, b) && (!withObj || fitsObj(e, b));
-// How the players a coach has fit an exercise: everybody plays, or some must be organised (groups or rotation).
-function squad(e, b) {
-  const have = +b.players, r = e.playerRange;
-  if (!have || !r || r[1] >= have) return null;
-  const out = [], max = r[1], min = r[0], g = Math.ceil(have / max);
-  if (Math.floor(have / g) >= min) out.push(g === 2 && have % 2 === 0 ? `2 groups of ${have / 2} at the same time` : `${g} groups at the same time (${Math.floor(have / g)}–${Math.ceil(have / g)} players each)`);
-  else { const k = Math.floor(have / min), rest = have - k * min; if (k >= 2) out.push(`${k} groups of ${min} at the same time${rest ? `, ${rest} rotating in` : ""}`); }
-  out.push(`${max} play, the other ${have - max} rotate in every few minutes`, `${max} play, the other ${have - max} work at another station`);
-  return { active: max, have, options: out };
+// Give one reminder for the plan. The coach decides how to adapt each exercise.
+function playerNote() {
+  const ranges = built.map(x => x.e.playerRange);
+  if (!B.players) {
+    const known = ranges.filter(Boolean);
+    return Math.max(...known.map(r => r[0])) > Math.min(...known.map(r => r[1]))
+      ? "These exercises use different numbers of players. Adapt them to your group size." : "";
+  }
+  const ids = ranges.flatMap((r, i) => r && +B.players > r[1] ? [i + 1] : []);
+  if (!ids.length) return "";
+  const which = ids.length === 1 ? "exercise " + ids[0]
+    : "exercises " + ids.slice(0, -1).join(", ") + " and " + ids[ids.length - 1];
+  return `Adapt ${which} to include all ${B.players} players.`;
 }
 
 const poolFor = (kind, b) => kind === "match" ? EX.filter(e => fits(e, b, true))
@@ -469,7 +473,7 @@ function combineWeek(items, e, filters) {
     (r !== "T" || fitsObj(e, filters) && !items.some(x => x.role === "T")));
   if (!role) return false;
   const index = items.findIndex(x => "ADPT".indexOf(x.role) > "ADPT".indexOf(role));
-  items.splice(index < 0 ? items.length : index, 0, { e, role, kind: "pinned", org: "", minutes: minutes(e.dur) || null });
+  items.splice(index < 0 ? items.length : index, 0, { e, role, kind: "pinned", minutes: minutes(e.dur) || null });
   return true;
 }
 function chooseSession(mode) {
@@ -513,7 +517,7 @@ function chooseSession(mode) {
   if (useDraft || useClub) {
     if (useDraft && (REMOVED.length || built.some(x => mismatch(x) || (x.kind === "pinned" && x.e.id !== drill.id))))
       return fail("The draft has an incompatible exercise or another fixed block. Review it before combining.");
-    next = useDraft ? built.map(x => ({ ...x })) : club.ex.map(name => ({ e: byName(name), kind: "general", org: "" }));
+    next = useDraft ? built.map(x => ({ ...x })) : club.ex.map(name => ({ e: byName(name), kind: "general" }));
     if (!next.length || next.some(x => !x.e || !fits(x.e, filters, false)))
       return fail("A weekly exercise is unavailable or does not fit this age or group size.");
     if (useClub) {
@@ -560,9 +564,9 @@ $("choiceCancel").addEventListener("click", closeChoice);
 
 function selectPlan(filters, pin, recentCosts = new Map()) {
   const kind = filters.obj ? "match" : "any", pc = pinCheck(filters, pin);
-  const pool = poolFor(kind, filters).map(e => ({ e, kind, org: "" }));
+  const pool = poolFor(kind, filters).map(e => ({ e, kind }));
   if (pc && pc.ok) {
-    pool.unshift({ e: pc.e, kind: "pinned", org: "", fixed: true, offTopic: !fitsObj(pc.e, filters) });
+    pool.unshift({ e: pc.e, kind: "pinned", fixed: true, offTopic: !fitsObj(pc.e, filters) });
   }
   return planner.select(pool, filters, recentCosts);
 }
@@ -596,7 +600,7 @@ function build() {
 function withGeneral() {
   const fixed = built.map(x => ({ ...x, fixed: true, offTopic: !fitsObj(x.e, B) }));
   const other = poolFor("general", B).filter(e => !built.some(x => x.e.id === e.id))
-    .map(e => ({ e, kind: "general", org: "", offTopic: true }));
+    .map(e => ({ e, kind: "general", offTopic: true }));
   return planner.select([...fixed, ...other], B, repetitionCosts());
 }
 function addGeneral() {
@@ -630,7 +634,6 @@ function timeInfo(list) {
       (target ? ` · target ${target} min: ${diff === 0 ? "on target" : diff > 0 ? `${diff} min left` : `${-diff} min over`}` : "") +
       (unknown.length ? ` · no duration for ${unknown.join(", ")}` : "") };
 }
-const orgNeeded = () => built.map((x, j) => ({ x, j, sq: squad(x.e, B) })).filter(o => o.sq && !o.x.org);
 // A published drill can keep its ID while its requirements change. Keep the
 // coach's plan visible, but apply the same checks as a new build before printing.
 function mismatch(x) {
@@ -649,8 +652,7 @@ function printBlocker() {
     const reason = mismatch(x);
     if (reason) return `${x.e.name} no longer matches the selected ${reason}. Generate the session again before printing.`;
   }
-  const orgs = orgNeeded();
-  return orgs.length ? `Before printing, choose how all ${B.players} players take part in exercise ${orgs.map(o => o.j + 1).join(", ")}.` : "";
+  return "";
 }
 // One count for the summary, the warnings and the PDF: how many exercises of the plan work on the concept. Each one is
 // checked against the concept whatever its origin (chosen for it, general, or the block fixed from a match); kind only
@@ -661,30 +663,14 @@ function conceptCount(list, b) {
 }
 const tagFor = x => x.kind === "pinned" ? fromLibrary() ? "Fixed from Exercise Library" : `From your match · ${PIN ? PIN.principle + ", Watch " + PIN.watch : "observation"}${B.obj && !fitsObj(x.e, B) ? ` · not ${B.obj}` : ""}`
   : B.obj ? (fitsObj(x.e, B) ? `Works on ${B.obj}` : `General exercise · not ${B.obj}`) : "";
-function organisationHTML(sq, j, current) {
-  const prompt = `Uses ${sq.active} of your ${sq.have} players. How will everybody take part?`;
-  return `<div class="sxorg noprint">
-    <label class="sxorg-menu"><span>${prompt}</span>
-      <select data-org="${j}"><option value="">Choose…</option>${sq.options.map(o => `<option${o === current ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>
-    </label>
-    <fieldset class="sxorg-list"><legend>${prompt}</legend>
-      ${sq.options.map(o => `<label><input type="radio" name="org-${j}" data-org="${j}" value="${esc(o)}"${o === current ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}
-    </fieldset>
-  </div>`;
-}
 function itemExtra(x, j) {
-  const sq = squad(x.e, B), reason = mismatch(x), tag = reason ? `Check ${reason} · library updated` : tagFor(x);
+  const reason = mismatch(x), tag = reason ? `Check ${reason} · library updated` : tagFor(x);
   const role = planner.labels[x.role] || "Saved exercise";
   const timing = `<label class="sxtime"><span>${esc(role)} · Minutes</span><input type="number" min="1" step="1" inputmode="numeric" data-minutes="${j}" aria-label="Minutes for ${esc(x.e.name)}" value="${duration(x) || ""}"></label>`;
   return timing + (tag ? `<p class="${reason ? "note warn" : "sxtag " + x.kind}">${esc(tag)}</p>` : "") +
-    (x.kind === "pinned" && PIN && !fromLibrary() ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "") +
-    (sq ? organisationHTML(sq, j, x.org) : "");
+    (x.kind === "pinned" && PIN && !fromLibrary() ? `<dl class="sxpin">${PIN.rule ? `<div><dt>Rule for this behaviour</dt><dd>${esc(PIN.rule)}</dd></div>` : ""}${PIN.ask ? `<div><dt>Ask the players</dt><dd>“${esc(PIN.ask)}”</dd></div>` : ""}</dl>` : "");
 }
 function showBuilt() {
-  // Only restore an organisation that is still offered for this drill and squad.
-  for (const x of built) {
-    if (x.org && !squad(x.e, B)?.options.includes(x.org)) x.org = "";
-  }
   renderPin();
   if (MISS && !built.length) {
     $("bBody").innerHTML = `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}
@@ -727,6 +713,8 @@ function refreshBuild() {
       if (extra > 0) note += ` <button type="button" class="linkbtn" id="bFill">Add ${extra} general exercise${extra === 1 ? "" : "s"} (not ${esc(B.obj)})</button>.`;
       else note += " Generate again or adjust the filters.";
     }
+    const reminder = !blocker && playerNote();
+    if (reminder) note += `<br><b>${esc(reminder)}</b>`;
     if (blocker) note += `<br><b>${esc(blocker)}</b>`;
   }
   if (REMOVED.length) note += (note ? "<br>" : "") + `<b>Taken out of your plan:</b> ${REMOVED.map(esc).join(", ")}. ${REMOVED.length === 1 ? "It is" : "They are"} no longer published in the library. Press <b>Generate again</b> to fill the gap.`;
@@ -734,7 +722,7 @@ function refreshBuild() {
   $("bNote").classList.toggle("warn", stale || (!!built.length && !!blocker));
   $("bBody").classList.toggle("stale", stale);
   $("bPrint").disabled = !!blocker;
-  $("bBody").querySelectorAll("[data-swap],[data-org],[data-fix],[data-minutes]").forEach(b => { b.disabled = stale; });
+  $("bBody").querySelectorAll("[data-swap],[data-fix],[data-minutes]").forEach(b => { b.disabled = stale; });
   if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale && !fromLibrary(); });
   $("bReset").disabled = stale || !built.length;
   if (!offer && !libraryId) saveBuild();
@@ -743,9 +731,9 @@ function refreshBuild() {
 function buildPrint() {
   const T = timeInfo(built), cc = conceptCount(built, B);
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
-    title: B.obj ? B.obj + " session" : "Training session", notes: TIMING_NOTE, finish: gameNote(),
+    title: B.obj ? B.obj + " session" : "Training session", notes: [playerNote(), TIMING_NOTE].filter(Boolean).join(" "), finish: gameNote(),
     ex: built.map(x => Object.assign({}, x.e, { dur: duration(x) ? duration(x) + " min" : x.e.dur,
-      ptag: [planner.labels[x.role], tagFor(x)].filter(Boolean).join(" · "), porg: x.org && `${B.players} players: ${x.org}`,
+      ptag: [planner.labels[x.role], tagFor(x)].filter(Boolean).join(" · "),
       prule: x.kind === "pinned" && PIN ? PIN.rule : "", pask: x.kind === "pinned" && PIN ? PIN.ask : "", pbeh: x.kind === "pinned" && PIN ? PIN.behaviour : "" })),
     meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${cc.on} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
       `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
@@ -781,7 +769,7 @@ function initForm() {
     if (!e) return null;
     const role = Object.hasOwn(planner.labels, it.role) ? it.role : null;
     const savedMinutes = Number.isSafeInteger(it.minutes) && it.minutes > 0 ? it.minutes : null;
-    return { e, role, minutes: savedMinutes, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any"), org: it.org || "" };
+    return { e, role, minutes: savedMinutes, kind: it.kind || (B.obj ? (fitsObj(e, B) ? "match" : "general") : "any") };
   }).filter(x => x && (x.kind !== "pinned" || (PIN && pinEx() === x.e)));
   planner.restoreRoles(built, B.n, e => fitsObj(e, B));
   setForm(SAVED.form || B);
@@ -813,13 +801,6 @@ $("bBody").addEventListener("change", e => {
     input.value = duration(x) || "";
     clearSheet(); refreshBuild(); return;
   }
-  const s = e.target.closest("[data-org]"); if (!s) return;
-  // Keep the choice when resizing switches between the list and the menu.
-  $("bBody").querySelectorAll(`[data-org="${s.dataset.org}"]`).forEach(control => {
-    if (control.type === "radio") control.checked = control.value === s.value;
-    else control.value = s.value;
-  });
-  built[+s.dataset.org].org = s.value; clearSheet(); refreshBuild();
 });
 $("bPin") && $("bPin").addEventListener("click", e => {
   const b = e.target.closest("[data-pinfix]"); if (!b || (pending() && !fromLibrary())) return;
@@ -840,7 +821,7 @@ $("bBody").addEventListener("click", e => {
   const next = planner.replacement(choices, built, k, B, repetitionCosts());
   if (next) {
     remember([old]);
-    built[k] = { e: next, kind: old.kind, role: old.role, minutes: duration(old) || null, org: "" };
+    built[k] = { e: next, kind: old.kind, role: old.role, minutes: duration(old) || null };
     showBuilt();
     $("bBody").querySelector(`[data-swap="${k}"]`)?.focus();
   }
@@ -873,7 +854,6 @@ function printHTML(p) {
     ${p.notes ? `<p class="pnotes">${esc(p.notes)}</p>` : ""}
     <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
       <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span>${e.ptag ? `<span class="ptag">${esc(e.ptag)}</span>` : ""}</div></div>
-      ${e.porg ? `<p class="porg"><b>Organisation</b> ${esc(e.porg)}</p>` : ""}
       ${e.pbeh ? `<p class="porg"><b>Behaviour</b> ${esc(e.pbeh)}</p>` : ""}${e.prule ? `<p class="porg"><b>Rule</b> ${esc(e.prule)}</p>` : ""}${e.pask ? `<p class="porg"><b>Ask the players</b> ${esc(e.pask)}</p>` : ""}
       ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
       ${bodyHTML(e)}

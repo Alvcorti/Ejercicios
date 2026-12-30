@@ -75,19 +75,6 @@
 .sxtag{margin:6px 0 0;display:inline-block;font:700 12px Karla,sans-serif;text-transform:uppercase;letter-spacing:.4px;padding:3px 8px;border-radius:6px}
 .sxtag.match{background:#1f7a3a;color:#fff}
 .sxtag.general{background:color-mix(in srgb,var(--ink) 10%,var(--card));color:var(--ink)}
-.sxorg{container-type:inline-size;margin-top:10px;font-size:14px;font-weight:600}
-.sxorg-menu{display:none}
-.sxorg-list{margin:0 0 10px;padding:0;border:0}
-.sxorg-list legend{padding:0;max-width:100%}
-.sxorg-list label{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:400 15px/1.35 Karla,sans-serif;cursor:pointer}
-.sxorg-list input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--red)}
-.sxorg-list label:has(:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--card))}
-/* The information column can also be narrow beside a diagram on a tablet. */
-@container (min-width:28rem){
-  .sxorg-menu{display:grid;gap:4px}
-  .sxorg-list{display:none}
-}
-.sxorg select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:15px Karla,sans-serif;padding:0 10px;max-width:100%}
 .smiss{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:18px}
 .smiss h3{font:600 22px/1.2 Oswald,sans-serif;margin:0 0 8px}
 .smiss p{margin:0 0 8px;line-height:1.5}
