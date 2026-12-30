@@ -114,11 +114,13 @@
 .sfinish{padding:14px 16px;border-left:4px solid var(--red);background:var(--card);border-radius:8px;line-height:1.5}
 .pnotes{break-inside:avoid}
 
-/* Post-Game decision. Keep long drill names inside their columns. */
-#bChoice{border-left-color:var(--red)}
-#bChoice .bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding:0;border:0}
-#bChoice select{width:100%;text-overflow:ellipsis}
-#bChoice .btn{flex:1 1 190px;padding:10px 14px;text-align:center}
-#bChoice .linkbtn{min-height:44px;display:inline-flex;align-items:center}
-#bChoice .sfix:last-child{justify-content:space-between}
-#choiceError:empty{display:none}
+/* Post-Game and library decisions. Keep long drill names inside their columns. */
+:is(#bChoice,#bLibrary){border-left-color:var(--red)}
+:is(#bChoice,#bLibrary) .bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding:0;border:0}
+:is(#bChoice,#bLibrary) select{width:100%;text-overflow:ellipsis}
+:is(#bChoice,#bLibrary) .btn{flex:1 1 190px;padding:10px 14px;text-align:center}
+:is(#bChoice,#bLibrary) .linkbtn{min-height:44px;display:inline-flex;align-items:center}
+:is(#bChoice,#bLibrary) .sfix:last-child{justify-content:space-between}
+#choiceError:empty,#libError:empty{display:none}
+#libStart:disabled{opacity:.5;cursor:not-allowed}
+#libPreview ol{margin:6px 0;padding-left:22px}

@@ -104,7 +104,32 @@ function render() {
     </div></article>`).join("");
 }
 
+// Keep the search in this tab only. Back also works without session storage.
+function libraryState(id) {
+  return { id, cat, search: q.value, filters: { ...F } };
+}
+$("lbBuild")?.addEventListener("click", () => {
+  try { sessionStorage.setItem("fsc-library-return", JSON.stringify(libraryState(shownId))); } catch {}
+});
+function restoreLibrary() {
+  try {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const state = history.state?.library || (new URLSearchParams(location.search).has("resume")
+      && JSON.parse(sessionStorage.getItem("fsc-library-return")));
+    if (state?.id !== id) return;
+    cat = state.cat; q.value = state.search;
+    Object.assign(F, state.filters);
+  } catch {} // A direct link still opens the exercise.
+}
 function openLb(e) {
+  const build = $("lbBuild");
+  if (build) {
+    const params = new URLSearchParams({ exercise: e.id });
+    for (const key of ["age", "players", "obj"]) if (F[key]) params.set(key, F[key]);
+    build.href = "sessions.html?" + params + "#build";
+    build.hidden = !e.id;
+  }
   $("lbTtl").textContent = e.name; $("lbCat").textContent = e.cat;
   const src = imgSrc(e);
   // Reuse the 960px preview for large JPGs. WebP originals can be smaller than the JPG preview.
@@ -134,7 +159,7 @@ function openLb(e) {
   shownId = e.id;
   lb.classList.add("open"); lb.removeAttribute("aria-hidden"); lb.scrollTop = 0; document.body.style.overflow = "hidden";
   setBackground(true); $("lbClose").focus();
-  history.replaceState(null, "", "#" + encodeURIComponent(e.id || e.i));
+  history.replaceState({ library: libraryState(e.id) }, "", "#" + encodeURIComponent(e.id || e.i));
 }
 function closeLb() {
   if (!lb.classList.contains("open")) return;
@@ -171,6 +196,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && lb.class
 
 // The library comes from the shared adapter (sheet.js), so it reads the sheet exactly like the other pages.
 function apply(L) {
+  if (!opened) restoreLibrary();
   // Normalize the searchable text and video once per library update, not on every keystroke.
   EX = L.visible.map((e, i) => ({ ...e, i, media: e.vid ? embed(e.vid) : null,
     searchText: fold(e.name + " " + e.cat + " " + e.obj + " " + e.desc) }));
@@ -201,7 +227,11 @@ window.addEventListener("fsc:library", ev => {
 function openFromHash(L) {
   const h = location.hash.slice(1); if (!h) return;
   const rec = L.resolve(h), hit = rec && rec.visible && EX.find(e => e.id === rec.id);
-  if (hit) return openLb(hit);
+  if (hit) {
+    openLb(hit);
+    opener = grid.querySelector(`button.btn[data-view="${hit.i}"]`);
+    return;
+  }
   const box = document.createElement("p");
   box.className = "note libnote"; box.setAttribute("role", "status");
   box.textContent = rec ? "That exercise isn't published in the library right now. Here are the exercises that are."

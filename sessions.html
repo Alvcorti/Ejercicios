@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="sessions.css?v=12">
+<link rel="stylesheet" href="sessions.css?v=13">
 <link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
@@ -35,6 +35,25 @@
   <!-- BUILD MY SESSION -->
   <section id="buildView" class="msec" hidden>
     <div class="sechead"><h1>Build my session</h1><p id="buildIntro">Choose your age group, how many players you have and the concept you want to work on. Choose two exercises if you already have an activation. You can adjust the timings and swap exercises within the same part of the session.</p></div>
+    <section id="bLibrary" class="spin noprint" aria-labelledby="libTitle" hidden>
+      <p class="spink">From Exercise Library</p>
+      <h2 class="stitle" id="libTitle"></h2>
+      <p id="libFacts"></p>
+      <div class="bform" id="libSetup">
+        <label class="fsel">Age group<select id="libAge"></select></label>
+        <label class="fsel">Players<select id="libPlayers"></select></label>
+        <label class="fsel">Concept<select id="libConcept"></select></label>
+        <label class="fsel">Exercises<select id="libCount"></select></label>
+      </div>
+      <div class="spinb" id="libPreview" aria-live="polite"></div>
+      <p id="libSummary"></p>
+      <p id="libError" class="note warn" role="alert"></p>
+      <button type="button" class="btn" id="libStart">Build my session</button>
+      <div class="sfix">
+        <button type="button" class="linkbtn" id="libCancel">Cancel without changes</button>
+        <a class="linkbtn" id="libBack">Back to exercise</a>
+      </div>
+    </section>
     <section id="bChoice" class="spin noprint" aria-labelledby="choiceTitle" hidden>
       <p class="spink" id="choiceFrom"></p>
       <h2 class="stitle" id="choiceTitle">What would you like to train?</h2>
@@ -94,7 +113,7 @@
 <script src="menu.js?v=9"></script>
 <script src="coach-ui.js?v=1"></script>
 <script src="session-planner.js?v=2"></script>
-<script src="sessions.js?v=23"></script>
+<script src="sessions.js?v=24"></script>
 <script src="zoom.js?v=7"></script>
 </body>
 </html>
