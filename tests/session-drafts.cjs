@@ -36,7 +36,7 @@ class Field extends EventTarget {
   querySelector() { return null; }
   querySelectorAll() { return []; }
 }
-async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
+async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, search = "", hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
   const ui = Object.fromEntries([...read("sessions.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
   const buttons = [2,3,4,5].map(n => ({
@@ -53,12 +53,13 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, h
   window.FSC_NOW = now;
   const document = Object.assign(new Field(), { getElementById: id => ui[id] });
   document.querySelectorAll = selector => selector.startsWith(".libsync") ? [ui.libSync] : [];
-  const location = { hash };
+  const location = { hash, search, pathname: "/sessions.html" };
+  const history = { replaceState(_data, _title, path) { location.search = new URL(path, "https://example.org").search; } };
   ui.buildView.hidden = ui.weekView.hidden = true;
   const requests = [], previews = [];
   let printed = "";
   Object.assign(window, { scrollTo() {}, requestIdleCallback() {}, print() { printed = ui.printSheet.innerHTML; } });
-  const ctx = vm.createContext({ window, document, location, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
+  const ctx = vm.createContext({ window, document, location, history, URLSearchParams, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
     localStorage: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => {
       if (failBuildSave && k === "fsc-s-build") throw new Error("storage full");
       memory.set(k,v);
@@ -77,7 +78,7 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, h
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
   const saved = () => JSON.parse(memory.get("fsc-s-build"));
   const names = () => saved().items.map(x => x.name);
-  return { ui, saved, names, requests, previews, location, stored: k => JSON.parse(memory.get("fsc-s-" + k) || "null"),
+  return { ui, saved, names, requests, previews, location, externalDraft: draft => memory.set("fsc-s-build", JSON.stringify(draft)), stored: k => JSON.parse(memory.get("fsc-s-" + k) || "null"),
     build(n = 2, obj = "Passing") {
       ui.bAge.value = "U11-U12"; ui.bPlayers.value = "12"; ui.bObj.value = obj;
       buttons.forEach(b => b.selected = +b.dataset.n === n);
@@ -699,4 +700,106 @@ test("a multi-concept suggestion requires a deliberate match focus and uses the 
   assert.equal(page.stored("pin").id, alt.id);
   assert.match(page.print(), /Scan first/);
   assert.doesNotMatch(page.print(), /Start at the goalkeeper/);
+});
+
+const startLibrary = page => page.ui.libStart.dispatchEvent(new Event("click"));
+const setupLibrary = (page, id, value) => {
+  page.ui[id].value = value;
+  page.ui.libSetup.dispatchEvent(new Event("change"));
+};
+const buildUpLink = "?exercise=build-up-8v6&age=U15-U19&players=15&obj=Build-up";
+
+test("a library proposal previews the actual plan and only replaces a draft on confirmation", async () => {
+  const page = await visit(tuesday, finishing, suggestion, { search: buildUpLink });
+  assert.equal(page.ui.bEditor.hidden, true);
+  assert.deepEqual(page.saved(), finishing);
+  assert.deepEqual(page.stored("pin"), suggestion);
+  assert.match(page.print(), /cancel before printing/);
+  assert.deepEqual(page.requests, ["Ejercicios"]);
+  assert.match(page.ui.libPreview.innerHTML, /Transfer · Build Up 8v6 <strong>\(fixed\)/);
+  startLibrary(page);
+  assert.equal(page.location.search, "");
+  assert.deepEqual(page.saved().applied, { age: "U15-U19", players: "15", obj: "Build-up", n: 3 });
+  assert.equal(page.saved().target, "75");
+  assert.deepEqual(page.names(), ["Directional Rondo", "Possession 8v5", "Build Up 8v6"]);
+  assert.equal(page.stored("pin").source, "library");
+  assert.match(page.ui.bPin.innerHTML, /library.html\?resume=1#build-up-8v6/);
+  assert.doesNotMatch(page.ui.bPin.innerHTML, /match notes|match observation/);
+  assert.match(page.print(), /Fixed from Exercise Library/);
+  assert.doesNotMatch(page.print(), /From your match|Start at the goalkeeper/);
+});
+
+test("a library selection stays fixed across swaps, regeneration and reload without forcing a transfer", async () => {
+  const page = await visit(duels, null, null, { search: "?exercise=1v1-competition&age=U11-U12&players=12" });
+  setupLibrary(page, "libCount", "2");
+  startLibrary(page);
+  assert.equal(page.names().length, 2);
+  assert.equal(page.saved().items.find(i => i.kind === "pinned").role, "D");
+  assert.match(page.print(), /Real Game/);
+  const next = await visit(duels, page.saved(), page.stored("pin"));
+  bodyEvent(next, "click", "swap", next.names().indexOf("1v1 Competition"));
+  next.ui.bAgain.dispatchEvent(new Event("click"));
+  assert.equal(next.names().filter(name => name === "1v1 Competition").length, 1);
+  assert.match(next.print(), /Fixed from Exercise Library/);
+  next.build(3, "Build-up");
+  assert.match(next.ui.bNote.textContent, /remove the fixed exercise/);
+  assert.ok(next.names().includes("1v1 Competition"));
+  next.ui.bPin.closest = () => ({ dataset: { pinfix: "remove" } });
+  next.ui.bPin.dispatchEvent(new Event("click"));
+  assert.equal(next.stored("pin"), null);
+  assert.ok(!next.names().includes("1v1 Competition"));
+});
+
+test("a two-exercise setup cannot silently discard an activation-only selection", async () => {
+  const page = await visit(tuesday, finishing, null, { search: "?exercise=rondo-4v1" });
+  setupLibrary(page, "libCount", "2");
+  assert.match(page.ui.libError.textContent, /activation/);
+  startLibrary(page);
+  assert.deepEqual(page.saved(), finishing);
+  setupLibrary(page, "libCount", "3");
+  startLibrary(page);
+  assert.equal(page.saved().items[0].kind, "pinned");
+  assert.equal(page.saved().items[0].role, "A");
+});
+
+test("a hidden or withdrawn exercise cannot overwrite a plan, even after a refresh", async () => {
+  const page = await visit(library(), finishing, suggestion, { search: "?exercise=circle" });
+  assert.equal(page.ui.libStart.disabled, false);
+  await page.refresh(library("8", "U11-U12", "Passing", "No"));
+  assert.match(page.ui.libError.textContent, /no longer published/);
+  startLibrary(page);
+  assert.deepEqual(page.saved(), finishing);
+  assert.deepEqual(page.stored("pin"), suggestion);
+  page.ui.libCancel.dispatchEvent(new Event("click"));
+  assert.equal(page.ui.bEditor.hidden, false);
+  assert.deepEqual(page.saved(), finishing);
+  assert.equal(page.location.search, "");
+});
+
+test("library proposals validate multiple objectives, age and players without losing a pending match offer", async () => {
+  const page = await visit(library("12", "U11-U12", "Pressing;Passing"), finishing, null,
+    { search: "?exercise=circle&age=U15-U19&players=8", offer: suggestion });
+  assert.match(page.ui.libError.textContent, /Choose which concept/);
+  setupLibrary(page, "libConcept", "Passing");
+  assert.match(page.ui.libError.textContent, /U11-U12.*12 players/);
+  setupLibrary(page, "libPlayers", "12");
+  setupLibrary(page, "libAge", "U11-U12");
+  assert.equal(page.ui.libStart.disabled, false);
+  startLibrary(page);
+  assert.equal(page.saved().applied.obj, "Passing");
+  assert.deepEqual(page.stored("offer"), suggestion);
+  assert.equal(page.stored("pin").id, "circle");
+});
+
+test("a newer draft or failed save leaves the library proposal and prior pin intact", async () => {
+  for (const failBuildSave of [false, true]) {
+    const page = await visit(tuesday, finishing, suggestion, { search: buildUpLink, failBuildSave });
+    const current = failBuildSave ? finishing : { ...finishing, target: "90" };
+    page.externalDraft(current);
+    startLibrary(page);
+    assert.match(page.ui.libError.textContent, failBuildSave ? /storage/ : /another tab/);
+    assert.deepEqual(page.saved(), current);
+    assert.deepEqual(page.stored("pin"), suggestion);
+    assert.equal(page.ui.bLibrary.hidden, false);
+  }
 });
