@@ -36,7 +36,7 @@ class Field extends EventTarget {
   querySelector() { return null; }
   querySelectorAll() { return []; }
 }
-async function visit(csv = library(), draft, pin, { hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
+async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
   const ui = Object.fromEntries([...read("sessions.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
   const buttons = [2,3,4,5].map(n => ({
@@ -47,8 +47,10 @@ async function visit(csv = library(), draft, pin, { hash = "#build", weekly = ()
   ui.bN.querySelector = () => buttons.find(b => b.selected);
   const memory = new Map();
   if (draft) memory.set("fsc-s-build", JSON.stringify(draft));
+  if (offer) memory.set("fsc-s-offer", JSON.stringify(offer));
   if (pin) memory.set("fsc-s-pin", JSON.stringify(pin));
   const window = new EventTarget();
+  window.FSC_NOW = now;
   const document = Object.assign(new Field(), { getElementById: id => ui[id] });
   document.querySelectorAll = selector => selector.startsWith(".libsync") ? [ui.libSync] : [];
   const location = { hash };
@@ -57,7 +59,10 @@ async function visit(csv = library(), draft, pin, { hash = "#build", weekly = ()
   let printed = "";
   Object.assign(window, { scrollTo() {}, requestIdleCallback() {}, print() { printed = ui.printSheet.innerHTML; } });
   const ctx = vm.createContext({ window, document, location, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
-    localStorage: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => memory.set(k,v), removeItem: k => memory.delete(k) },
+    localStorage: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => {
+      if (failBuildSave && k === "fsc-s-build") throw new Error("storage full");
+      memory.set(k,v);
+    }, removeItem: k => memory.delete(k) },
     fetch: async url => {
       const tab = new URL(url).searchParams.get("sheet");
       requests.push(tab);
@@ -72,7 +77,7 @@ async function visit(csv = library(), draft, pin, { hash = "#build", weekly = ()
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
   const saved = () => JSON.parse(memory.get("fsc-s-build"));
   const names = () => saved().items.map(x => x.name);
-  return { ui, saved, names, requests, previews,
+  return { ui, saved, names, requests, previews, location, stored: k => JSON.parse(memory.get("fsc-s-" + k) || "null"),
     build(n = 2, obj = "Passing") {
       ui.bAge.value = "U11-U12"; ui.bPlayers.value = "12"; ui.bObj.value = obj;
       buttons.forEach(b => b.selected = +b.dataset.n === n);
@@ -515,4 +520,183 @@ test("a repeated development phase progresses from simpler to more complex tasks
   page.build(5);
   assert.deepEqual(page.saved().items.map(x => x.role), ["A","D","D","P","T"]);
   assert.deepEqual(page.names().slice(1,3), ["1v1 Competition","Positional Rondo 5v2"]);
+});
+
+const tuesday = [
+  duels.split("\n")[0],
+  "Rondo 4v1,,Rondo,15,U11-U19,Finishing,Yes,10",
+  "Individual Defense Game,,Technical,15,U11-U19,Finishing,Yes,12",
+  "Game 7v7 Break the Line,,Game,15,U11-U19,Finishing,Yes,20",
+  "Build Up 8v6,,Situation Game,15,U11-U19,Build-up,Yes,20",
+  "Directional Rondo,,Rondo,15,U11-U19,Build-up,Yes,10",
+  "Possession 8v5,,Possession Game,15,U11-U19,Build-up,Yes,12"
+].join("\n");
+const suggestion = { id: "build-up-8v6", name: "Build Up 8v6", age: "U15-U19", principle: "Build play",
+  card: "shared", watch: "1", rule: "Start at the goalkeeper", ask: "Where is the support?", ref: "abc", added: 10 };
+const finishing = { applied: { age: "U15-U19", obj: "Finishing", players: "15", n: 3 }, gap: 2, target: "75",
+  items: ["Rondo 4v1", "Individual Defense Game", "Game 7v7 Break the Line"].map((name, i) =>
+    ({ name, kind: "match", minutes: [12, 38, 21][i], role: "ADT"[i] })) };
+const choose = (page, action) => page.ui["choice" + action].dispatchEvent(new Event("click"));
+
+test("opening, rejecting or cancelling a Post-Game offer never replaces the plan or the existing pin", async () => {
+  const prior = { ...suggestion, id: "rondo-4v1", added: 2 };
+  const page = await visit(tuesday, finishing, prior, { offer: suggestion });
+  assert.equal(page.ui.bChoice.hidden, false);
+  assert.deepEqual(page.saved(), finishing);
+  assert.deepEqual(page.stored("pin"), prior);
+  assert.match(page.print(), /Choose a session/);
+  page.ui.choicePlayers.value = "12";
+  for (const action of ["Mix", "Match"]) {
+    choose(page, action);
+    assert.match(page.ui.choiceError.textContent, /at least 15/);
+    assert.deepEqual(page.saved(), finishing);
+    assert.deepEqual(page.stored("pin"), prior);
+  }
+  choose(page, "Cancel");
+  assert.deepEqual(page.saved(), finishing);
+  assert.equal(page.stored("offer"), null);
+  assert.deepEqual(page.stored("pin"), prior);
+});
+
+test("combine keeps the complete weekly draft, timings, order and closing transfer across reload", async () => {
+  const page = await visit(tuesday, finishing, null, { offer: suggestion });
+  assert.match(page.ui.choiceDetail.textContent, /97 min including breaks/);
+  choose(page, "Mix");
+  assert.equal(page.saved().applied.obj, "Finishing");
+  assert.deepEqual(page.names(), ["Rondo 4v1", "Individual Defense Game", "Build Up 8v6", "Game 7v7 Break the Line"]);
+  assert.deepEqual(page.saved().items.map(x => x.minutes), [12,38,20,21]);
+  assert.match(page.print(), /Start at the goalkeeper/);
+  assert.match(page.ui.bPin.innerHTML, /#post\/shared\?age=U15-U19&amp;ref=abc/);
+  const again = await visit(tuesday, page.saved(), page.stored("pin"), { offer: suggestion });
+  choose(again, "Mix");
+  assert.deepEqual(again.names(), page.names());
+  assert.deepEqual(again.saved().items, page.saved().items);
+});
+
+test("match-only switches from Finishing to Build-up and keeps the selected drill fixed", async () => {
+  const page = await visit(tuesday, finishing, null, { offer: suggestion });
+  choose(page, "Match");
+  assert.equal(page.saved().applied.obj, "Build-up");
+  assert.equal(page.saved().items.filter(x => x.kind === "pinned").length, 1);
+  assert.deepEqual(page.names(), ["Directional Rondo", "Possession 8v5", "Build Up 8v6"]);
+  assert.match(page.print(), /Where is the support/);
+  assert.doesNotMatch(page.print(), /Finishing/);
+});
+
+test("weekly only keeps the coach's exact plan even when the suggestion is unavailable", async () => {
+  const page = await visit(tuesday, finishing, null, { offer: { ...suggestion, id: "missing" } });
+  choose(page, "Keep");
+  assert.deepEqual(page.saved(), finishing);
+  assert.equal(page.stored("pin"), null);
+  assert.equal(page.stored("offer"), null);
+  assert.doesNotMatch(page.print(), /Start at the goalkeeper/);
+});
+
+test("a coach starting on Tuesday can choose a new weekly objective with or without the match block", async () => {
+  for (const action of ["Keep", "Mix"]) {
+    const page = await visit(tuesday, null, null, { offer: suggestion });
+    page.ui.choiceWeek.value = "new:Finishing";
+    page.ui.choiceCount.value = "4";
+    choose(page, action);
+    assert.equal(page.saved().applied.obj, "Finishing");
+    assert.equal(page.names().includes("Build Up 8v6"), action === "Mix");
+    assert.equal(page.names().at(-1), "Game 7v7 Break the Line");
+    assert.equal(page.saved().items[0].role, "A");
+  }
+});
+
+test("published club plan uses this week and observation age only, leaving private draft alone on weekly-only", async () => {
+  const options = { offer: suggestion, now: "2026-12-29T18:00:00Z", weekly: () => [
+    "Age,Date,Objective,Exercise 1,Exercise 2,Exercise 3",
+    "U15-U19,2026-12-21,Build-up,Directional Rondo,Possession 8v5,Build Up 8v6",
+    "U15-U19,2026-12-28,Finishing,Rondo 4v1,Individual Defense Game,Game 7v7 Break the Line"
+  ].join("\n") };
+  for (const action of ["Keep","Mix"]) {
+    const page = await visit(tuesday, finishing, null, options);
+    assert.match(page.ui.choiceWeek.innerHTML, /Club · Finishing/);
+    page.ui.choiceWeek.value = "club";
+    choose(page, action);
+    if (action === "Keep") {
+      assert.equal(page.location.hash, "#week-4/2026-12-28");
+      assert.deepEqual(page.saved(), finishing);
+    } else {
+      assert.deepEqual(page.names(), ["Rondo 4v1", "Individual Defense Game", "Build Up 8v6", "Game 7v7 Break the Line"]);
+    }
+  }
+});
+
+test("Post-Game hand-off returns to the original team, game and shared age without sending notes", async () => {
+  const ui = Object.fromEntries([...read("match-observation.html").matchAll(/id="(\w+)"/g)]
+    .map(([, id]) => [id, new Field(id)]));
+  const document = Object.assign(new Field(), { getElementById: id => ui[id], body: new Field() });
+  const window = Object.assign(new EventTarget(), { scrollTo() {}, FSCSheet: {
+    rows: async tab => tab === "Match Observation" ? [{ id: "shared", age_group: "U13-U14, U15-U19",
+      phase: "Attacking", principle: "Build play", watch_1: "Support", watch_2: "Move" }]
+      : [{ card_id: "shared", watch: "1", drill_url: "build-up-8v6", rule: "Support", ask: "Where?" }],
+    library: async () => ({ resolve: () => ({ ...suggestion, visible: true }) }),
+    syncLine() {}, imgSrc() { return ""; }, pic() { return ""; }, preparePrint() {}
+  } });
+  const location = { hash: "#pre/shared?age=U15-U19" };
+  const history = { replaceState(a, b, hash) { location.hash = hash; } };
+  const localStorage = { getItem(k) { return this[k] || null; }, setItem(k,v) { this[k] = v; }, removeItem(k) { delete this[k]; } };
+  vm.runInNewContext(read("match-observation.js"), { document, window, location, history, localStorage,
+    URLSearchParams, crypto: require("node:crypto").webcrypto, setTimeout, clearTimeout });
+  await settled();
+  assert.equal(ui.pAge.value, "U15-U19");
+  assert.match(ui.moActions.innerHTML, /#post\/shared\?age=U15-U19/);
+  const route = hash => { ui.pAge.value = ""; location.hash = hash; window.dispatchEvent(new Event("hashchange")); };
+  route("#post/shared?age=U15-U19");
+  ui.mTeam.value = "Team A";
+  ui.mGame.value = "2";
+  ui.moMatch.dispatchEvent(new Event("change"));
+  ui.moPriority.value = "private note";
+  ui.moPriority.dispatchEvent(new Event("input"));
+  ui.moFocus.closest = () => ({ dataset: { focus: "0" } });
+  ui.moFocus.dispatchEvent(new Event("click"));
+  ui.moSugg.closest = selector => selector === "#moAddNext";
+  ui.moSugg.dispatchEvent(new Event("click"));
+  const offer = JSON.parse(localStorage["fsc-s-offer"]);
+  assert.equal(localStorage["fsc-s-pin"], undefined);
+  assert.doesNotMatch(JSON.stringify(offer), /Team A|private note/);
+  assert.equal(location.href, "sessions.html#build");
+  ui.mTeam.value = "Team B";
+  ui.mGame.value = "1";
+  ui.moMatch.dispatchEvent(new Event("change"));
+  const page = await visit(tuesday, finishing, null, { offer });
+  const link = page.ui.choiceBack.href;
+  assert.doesNotMatch(link, /Team A|private note/);
+  route(link.slice(link.indexOf("#")));
+  assert.equal(ui.mTeam.value, "Team A");
+  assert.equal(ui.mGame.value, "2");
+  assert.equal(ui.pAge.value, "U15-U19");
+  assert.equal(ui.moPriority.value, "private note");
+  route(location.hash + "x");
+  assert.equal(ui.moCard.hidden, true);
+  assert.match(ui.moEmpty.innerHTML, /unavailable/);
+});
+
+test("storage failure rolls back the pin and leaves the weekly plan and proposal recoverable", async () => {
+  const prior = { ...suggestion, id: "rondo-4v1", added: 2 };
+  const page = await visit(tuesday, finishing, prior, { offer: suggestion, failBuildSave: true });
+  choose(page, "Match");
+  assert.match(page.ui.choiceError.textContent, /storage/);
+  assert.deepEqual(page.saved(), finishing);
+  assert.deepEqual(page.stored("pin"), prior);
+  assert.deepEqual(page.stored("offer"), suggestion);
+});
+
+test("a multi-concept suggestion requires a deliberate match focus and uses the selected alternative's cues", async () => {
+  const alt = { id: "directional-rondo", name: "Directional Rondo", rule: "Scan first", ask: "Who is free?" };
+  const csv = tuesday.replace("Directional Rondo,,Rondo,15,U11-U19,Build-up,", "Directional Rondo,,Rondo,15,U11-U19,Build-up;Possession,");
+  const page = await visit(csv, finishing, null, { offer: { ...suggestion, alts: [alt] } });
+  page.ui.choiceDrill.value = "1";
+  page.ui.choiceDrill.dispatchEvent(new Event("change"));
+  choose(page, "Match");
+  assert.match(page.ui.choiceError.textContent, /Choose a match focus/);
+  assert.deepEqual(page.saved(), finishing);
+  page.ui.choiceFocus.value = "Build-up";
+  choose(page, "Match");
+  assert.equal(page.stored("pin").id, alt.id);
+  assert.match(page.print(), /Scan first/);
+  assert.doesNotMatch(page.print(), /Start at the goalkeeper/);
 });

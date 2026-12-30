@@ -146,8 +146,8 @@ function fill(sel, opts, cur) {
 // A card can serve several age groups: "U13-U14, U15-U19".
 const agesOf = c => String(c.age_group || "").split(/[,;]/).map(a => a.trim()).filter(Boolean);
 const forAge = (x, age) => agesOf(x).includes(age);
-function syncPickers(c) {
-  const curAge = $("pAge").value, want = agesOf(c).includes(curAge) ? curAge : (c.age_group && !agesOf(c).length ? c.age_group : agesOf(c)[0] || curAge);
+function syncPickers(c, preferred) {
+  const curAge = preferred || $("pAge").value, want = agesOf(c).includes(curAge) ? curAge : (c.age_group && !agesOf(c).length ? c.age_group : agesOf(c)[0] || curAge);
   const age = fill($("pAge"), uniq(CARDS.flatMap(agesOf)).sort(byAge), want);
   const fmts = uniq(CARDS.filter(x => forAge(x, age)).map(x => x.format || "—")).sort((a, b) => (parseInt(a) || 99) - (parseInt(b) || 99));
   $("pFormatWrap").hidden = fmts.length < 2;
@@ -174,20 +174,48 @@ $("moPick").addEventListener("change", e => {
 });
 
 /* ---------- Routing ---------- */
+// Shared URLs identify content and age only. A private return link can
+// additionally point to a local observation, never to a team name or notes.
+const cardLink = (v, id, age = curAgeOf()) =>
+  "#" + v + "/" + encodeURIComponent(id) + "?age=" + encodeURIComponent(age);
 function parseHash() {
-  const m = (location.hash || "").match(/^#(pre|post)(?:\/(.+))?$/);
-  return { view: m ? m[1] : "pre", id: m && m[2] ? decodeURIComponent(m[2]) : "" };
+  const [path, query] = location.hash.split("?");
+  const m = path.match(/^#(pre|post)(?:\/(.+))?$/);
+  const params = new URLSearchParams(query);
+  return { view: m ? m[1] : "pre", id: m && m[2] ? decodeURIComponent(m[2]) : "",
+    age: params.get("age"), ref: params.get("ref") };
 }
-function go(v, id) { const h = "#" + v + "/" + encodeURIComponent(id); if (location.hash !== h) location.hash = h; else route(); }
+function go(v, id) { const h = cardLink(v, id); if (location.hash !== h) location.hash = h; else route(); }
 function route() {
-  disarmClear(); suggNote = "";   // another card, age group or view, or back/forward: a pending Clear draft is cancelled
+  disarmClear(); suggNote = "";
   const h = parseHash();
   view = h.view;
-  card = CARDS.find(x => x.id === h.id) || CARDS.find(x => x.id === store.get("last")) || CARDS[0];
+  const requested = CARDS.find(x => x.id === h.id);
+  card = requested || CARDS.find(x => x.id === store.get("last")) || CARDS[0];
   if (!card) return;
-  if (h.id !== card.id) { history.replaceState(null, "", "#" + view + "/" + encodeURIComponent(card.id)); }
+  const validAge = agesOf(card).includes(h.age);
+  if (h.ref) {
+    const meta = store.keys("obs|").map(k => store.get(k)?.meta).find(m =>
+      m && m.ref === h.ref && m.card === h.id && m.age === h.age && m.club === ((window.CONFIG || {}).club || ""));
+    if (!requested || !validAge || !meta) {
+      card = null;
+      $("moMatch").hidden = $("moPick").hidden = $("moLegacy").hidden = true;
+      $("moPrint").innerHTML = "";
+      $("moCard").hidden = true;
+      $("moEmpty").hidden = false;
+      $("moEmpty").innerHTML = 'The original observation is unavailable on this device. <a href="#post">Choose a match</a>';
+      return;
+    }
+    match = { team: meta.team, date: meta.date, game: meta.game, opp: meta.opp };
+    store.set("match", match);
+  }
+  $("moMatch").hidden = $("moPick").hidden = $("moLegacy").hidden = false;
+  $("moEmpty").hidden = true;
+  const lastAge = store.get("last") === card.id ? store.get("age") : "";
   store.set("last", card.id);
-  syncPickers(card);           // first the age group, which is part of the observation
+  syncPickers(card, validAge ? h.age : lastAge);
+  store.set("age", curAgeOf());
+  if (!h.ref) { try { history.replaceState(null, "", cardLink(view, card.id)); } catch (e) {} }
   draft = draftOf();
   render();
   if (window.__moRouted) window.scrollTo(0, 0);
@@ -196,7 +224,8 @@ function route() {
 window.addEventListener("hashchange", route);
 let lastSaved = null;
 function save() {
-  const ok = hasContent(draft) ? store.set(obsKey(), { meta: { club: (window.CONFIG || {}).club || "", team: match.team, date: match.date, game: match.game, opp: match.opp,
+  const ref = store.get(obsKey())?.meta?.ref || Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
+  const ok = hasContent(draft) ? store.set(obsKey(), { meta: { ref, club: (window.CONFIG || {}).club || "", team: match.team, date: match.date, game: match.game, opp: match.opp,
     age: curAgeOf(), card: card.id, principle: card.principle }, data: draft, updated: Date.now() }) : (store.del(obsKey()), true);
   lastSaved = ok ? new Date() : null;
   saveState(ok);
@@ -221,6 +250,7 @@ $("moMatch").addEventListener("change", e => {
   disarmClear();   // another team, date or game is another draft
   match = { team: $("mTeam").value.trim(), date: $("mDate").value || localDay(), game: $("mGame").value || "1", opp: $("mOpp").value.trim() };
   store.set("match", match);
+  try { history.replaceState(null, "", cardLink(view, card.id)); } catch (err) {}
   if (e.target.id === "mOpp") { if (hasContent(draft)) save(); return; }   // the opponent is a label, not a new match
   lastSaved = null; draft = draftOf(); refreshDraftUI();
 });
@@ -293,7 +323,7 @@ function render() {
     : `<button type="button" class="btn ghost" data-act="print">Print card</button>
        <button type="button" class="btn ghost" data-act="share">Copy share link</button>
        <button type="button" class="btn ghost" data-act="clear">Clear draft</button>
-       <a class="btn monext" href="#post/${encodeURIComponent(card.id)}">After the game: Post-Game →</a>`;
+       <a class="btn monext" href="${esc(cardLink("post", card.id))}">After the game: Post-Game →</a>`;
   $("moStatus").textContent = "";
   $("moSource").textContent = card.source_reference ? "Source: " + card.source_reference : "";
 }
@@ -347,7 +377,7 @@ const cap1 = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 
 // Not enough opportunities: offer to keep watching it in the next game (the card and the notes stay as they are).
 const neHTML = f => draft.ratings[f] === "Not enough opportunities" && view === "post"
-  ? `<p class="moagain"><a href="#pre/${encodeURIComponent(card.id)}">Watch it again in the next game: back to Pre-Game →</a></p>` : "";
+  ? `<p class="moagain"><a href="${esc(cardLink("pre", card.id))}">Watch it again in the next game: back to Pre-Game →</a></p>` : "";
 function renderSugg() {
   const f = draft.focus, box = $("moSugg");
   if (f !== 0 && f !== 1) { box.hidden = true; box.innerHTML = ""; $("moUse").hidden = true; return; }
@@ -381,8 +411,8 @@ function renderSugg() {
     </dl>
     ${dr && dr.desc ? `<details class="modesc"><summary>How the drill works</summary><p>${esc(dr.desc)}</p></details>` : ""}
     ${n > 1 ? `<button type="button" class="btn ghost moalt" id="moAlt">Show another drill</button>` : ""}
-    ${dr && view === "post" ? `<button type="button" class="btn moadd" id="moAddNext">Add to next session</button>
-      <p class="mohint">Opens Build my session with this drill fixed, its rule and question. Your notes stay here.</p>` : ""}`;
+    ${dr && view === "post" ? `<button type="button" class="btn moadd" id="moAddNext">Plan next session</button>
+      <p class="mohint">Combine this drill with your weekly plan, train the match focus or keep the weekly plan. Your notes stay here.</p>` : ""}`;
     if (dr) window.FSCSheet.preparePrint([{ img: dr.img }]);   // the printed summary shows this drill too
   };
   paint();
@@ -413,12 +443,13 @@ function addToNextSession() {
   if (adding || view !== "post" || (draft.focus !== 0 && draft.focus !== 1)) return;   // a double click adds it once
   const f = draft.focus, cur = currentOpt(f), dr = cur && drillOf(cur.o.url);
   if (!dr || !dr.visible) return;
+  if (!save()) return;
   adding = true;
   const alts = optionsFor(card, f).filter(o => o !== cur.o).map(o => ({ o, d: drillOf(o.url) })).filter(x => x.d && x.d.visible && x.d.key !== dr.key)
     .map(x => ({ id: x.d.key, name: x.d.name, level: x.o.level, rule: cap1(x.o.rule), ask: x.o.ask }));
   const pin = { id: dr.key, name: dr.name, card: card.id, age: curAgeOf(), principle: card.principle, watch: String(f + 1),
-    behaviour: card["watch_" + (f + 1)], level: cur.o.level, rule: cap1(cur.o.rule), ask: cur.o.ask, alts, fresh: true, added: Date.now() };
-  try { localStorage.setItem("fsc-s-pin", JSON.stringify(pin)); } catch (e) { adding = false; status("Couldn't save the block on this device (storage blocked)."); return; }
+    behaviour: card["watch_" + (f + 1)], level: cur.o.level, rule: cap1(cur.o.rule), ask: cur.o.ask, alts, ref: store.get(obsKey())?.meta?.ref, added: Date.now() };
+  try { localStorage.setItem("fsc-s-offer", JSON.stringify(pin)); } catch (e) { adding = false; status("Couldn't save the block on this device (storage blocked)."); return; }
   location.href = "sessions.html#build";
 }
 $("moSugg").addEventListener("click", e => {
@@ -468,7 +499,7 @@ function armClear(b) {
   b.textContent = "Tap again to clear"; status(CLEAR_ASK);
 }
 const clearConfirmed = () => !!clearArm && clearArm.key === obsKey() && Date.now() < clearArm.until;
-window.addEventListener("pageshow", e => { if (e.persisted) disarmClear(); });   // back from another page (bfcache)
+window.addEventListener("pageshow", e => { if (e.persisted) { adding = false; disarmClear(); } });   // back from another page (bfcache)
 $("moActions").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const act = b.dataset.act;
@@ -483,7 +514,7 @@ $("moActions").addEventListener("click", e => {
 });
 let stT;
 function status(msg) { $("moStatus").textContent = msg; clearTimeout(stT); stT = setTimeout(() => { $("moStatus").textContent = ""; }, 5000); }
-function shareURL() { return location.origin + location.pathname + "#pre/" + encodeURIComponent(card.id); }
+function shareURL() { return location.origin + location.pathname + cardLink("pre", card.id); }
 function copy(text, ok) {
   const done = () => status(ok), fail = () => {
     const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
