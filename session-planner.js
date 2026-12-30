@@ -105,12 +105,15 @@ window.FSCPlanner = (() => {
   ].map(([name, roles, complexity, realism]) =>
     [window.FSCSheet.slug(name), { roles, complexity, realism }]));
 
-  function profile(e) {
+  function reviewedProfile(e) {
     for (const key of e.aliases) {
       if (profiles.has(key)) return profiles.get(key);
     }
+    return null;
+  }
+  function profile(e) {
     // A new drill needs a club review before it can open or close a session.
-    return { roles: "D", complexity: 2, realism: 2 };
+    return reviewedProfile(e) || { roles: "D", complexity: 2, realism: 2 };
   }
   function allows(e, role) {
     const p = profile(e);
@@ -279,5 +282,5 @@ window.FSCPlanner = (() => {
       return duration;
     });
   }
-  return { labels, profile, allows, restoreRoles, select, replacement, distribute };
+  return { labels, reviewedProfile, profile, allows, restoreRoles, select, replacement, distribute };
 })();
