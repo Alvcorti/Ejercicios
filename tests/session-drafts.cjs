@@ -84,10 +84,6 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, s
       buttons.forEach(b => b.selected = +b.dataset.n === n);
       ui.bForm.dispatchEvent(new Event("submit"));
     },
-    organise(value = "8 play, the other 4 rotate in every few minutes") {
-      ui.bBody.closest = selector => selector === "[data-org]" ? { dataset: { org: "0" }, value } : null;
-      ui.bBody.dispatchEvent(new Event("change"));
-    },
     async refresh(next) { csv = next; await window.FSCSheet.refreshLibrary(); },
     printButton() { printed = ""; ui.bPrint.dispatchEvent(new Event("click")); return printed; },
     route(hash) { location.hash = hash; window.dispatchEvent(new Event("hashchange")); },
@@ -138,9 +134,8 @@ test("weekly sheet failure has a retry and never prints an empty schedule as fac
 async function ready() {
   const page = await visit();
   page.build();
-  page.organise();
   assert.equal(page.ui.bPrint.disabled, false);
-  assert.match(page.print(), /8 play, the other 4 rotate/);
+  assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
   return page;
 }
 
@@ -155,17 +150,17 @@ test("filters, order, target time, requested count and no silent fillers", async
     assert.deepEqual(page.names(), ["Circle", "Final"]);
     assert.equal(page.saved().applied.n, n);
     assert.match(page.ui.bNote.innerHTML, /total 60 min.*target 60 min: on target/);
-    assert.equal(page.ui.bPrint.disabled, true);
-    assert.match(page.print(), /choose how all 12 players/);
+    assert.equal(page.ui.bPrint.disabled, false);
+    assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
   }
   page.build(3, "");
   assert.deepEqual(page.names(), ["Other", "Circle", "Final"]);
 });
-test("unchanged draft restores the organisation and current form separately", async () => {
+test("unchanged draft restores the reminder and current form separately", async () => {
   const page = await ready();
   const restored = await visit(library(), page.saved());
   assert.deepEqual(restored.saved(), page.saved());
-  assert.match(restored.print(), /8 play, the other 4 rotate/);
+  assert.match(restored.print(), /Adapt exercise 1 to include all 12 players/);
   restored.ui.bPlayers.value = "10";
   restored.ui.bForm.dispatchEvent(new Event("change"));
   const pending = await visit(library(), restored.saved());
@@ -174,33 +169,32 @@ test("unchanged draft restores the organisation and current form separately", as
   assert.equal(pending.ui.bPrint.disabled, true);
   assert.match(pending.print(), /filters changed/);
 });
-test("the compact list and wide menu share one choice per exercise", async () => {
-  const page = await visit(library("6"));
+test("one reminder for multiple exercises, no saved choices or print gate", async () => {
+  const csv = library("6").replace("Final,,Game,12", "Final,,Game,10");
+  const page = await visit(csv);
   page.build();
-  const body = page.ui.bBody;
-  const radios = [...body.innerHTML.matchAll(/type="radio" name="org-0" data-org="0" value="([^"]+)"/g)]
-    .map(([, value]) => ({ type: "radio", value, dataset: { org: "0" } }));
-  assert.equal(radios.length, 3);
-  const menu = { type: "select-one", value: "", dataset: { org: "0" } };
-  body.querySelectorAll = selector => selector === '[data-org="0"]' ? [menu, ...radios] : [];
-  function choose(control) {
-    body.closest = selector => selector === "[data-org]" ? control : null;
-    body.dispatchEvent(new Event("change"));
+  const old = page.saved();
+  old.items[0].org = "6 play, the other 6 work at another station";
+  const restored = await visit(csv, old);
+  for (const plan of [page, restored]) {
+    assert.equal(plan.ui.bPrint.disabled, false);
+    assert.doesNotMatch(plan.ui.bBody.innerHTML, /data-org|another station|rotate in/);
+    assert.ok(plan.saved().items.every(item => !("org" in item)));
+    for (const output of [plan.ui.bNote.innerHTML, plan.printButton(), plan.print()]) {
+      assert.equal(output.split("Adapt exercises 1 and 2 to include all 12 players.").length, 2);
+      assert.doesNotMatch(output, /another station|rotate in/);
+    }
   }
-  choose(radios[2]);
-  assert.equal(menu.value, "6 play, the other 6 work at another station");
-  assert.equal(page.saved().items[0].org, menu.value);
-  assert.match(page.print(), /6 play, the other 6 work at another station/);
-  menu.value = radios[0].value;
-  choose(menu);
-  assert.deepEqual(radios.map(r => r.checked), [true, false, false]);
-  const restored = await visit(library("6"), page.saved());
-  assert.match(restored.ui.bBody.innerHTML, /value="2 groups of 6 at the same time" checked/);
-  assert.match(restored.print(), /2 groups of 6 at the same time/);
-  menu.value = "";
-  choose(menu);
-  assert.ok(radios.every(r => !r.checked));
-  assert.equal(page.ui.bPrint.disabled, true);
+});
+test("any number only prompts for incompatible player ranges", async () => {
+  for (const players of ["8","8-12","8+"]) {
+    const page = await visit(library(players).replace(/^(Older|Large),.*$/gm, ""));
+    page.build();
+    page.ui.bPlayers.value = "";
+    page.ui.bForm.dispatchEvent(new Event("submit"));
+    for (const output of [page.print(), page.ui.bNote.innerHTML])
+      assert.equal(output.includes("Adapt them to your group size"), players === "8");
+  }
 });
 for (const mode of ["refresh", "restore"]) {
   async function change(csv) {
@@ -209,21 +203,18 @@ for (const mode of ["refresh", "restore"]) {
     await page.refresh(csv);
     return page;
   }
-  test(mode + " requires a new choice after 8 becomes 10", async () => {
+  test(mode + " updates the player count without requiring a decision", async () => {
     const page = await change(library("10"));
     assert.deepEqual(page.names(), ["Circle", "Final"]);
-    assert.equal(page.saved().items[0].org, "");
-    assert.equal(page.ui.bPrint.disabled, true);
-    assert.match(page.print(), /choose how all 12 players/);
-    page.organise("10 play, the other 2 rotate in every few minutes");
     assert.equal(page.ui.bPrint.disabled, false);
-    assert.match(page.print(), /10 play, the other 2 rotate/);
+    assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
+    assert.match(page.print(), /<b>Players<\/b> 10/);
   });
-  test(mode + " drops obsolete rotations when all 12 can play", async () => {
+  test(mode + " drops the reminder when all 12 can play", async () => {
     const page = await change(library("8-12"));
     assert.equal(page.ui.bPrint.disabled, false);
-    assert.doesNotMatch(page.print(), /8 play|Organisation/);
-    assert.equal(page.saved().items[0].org, "");
+    assert.doesNotMatch(page.print(), /Adapt exercise|Organisation/);
+    assert.doesNotMatch(page.ui.bNote.innerHTML, /Adapt exercise/);
   });
   for (const [label, csv] of [
     ["more players than available", library("14")],
@@ -242,9 +233,9 @@ for (const mode of ["refresh", "restore"]) {
       assert.equal(page.ui.bPrint.disabled, false);
     });
   }
-  test(mode + " preserves a choice that is still offered", async () => {
+  test(mode + " keeps a relevant reminder", async () => {
     const page = await change(library("6-8"));
-    assert.match(page.print(), /8 play, the other 4 rotate/);
+    assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
     assert.equal(page.ui.bPrint.disabled, false);
   });
   test(mode + " retires unpublished exercises from draft and print", async () => {
@@ -259,44 +250,39 @@ test("a refresh in the weekly view also updates the builder", async () => {
   page.route("#week-2");
   await page.refresh(library("10"));
   page.route("#build");
-  assert.match(page.ui.bBody.innerHTML, /Uses 10 of your 12/);
-  assert.equal(page.ui.bPrint.disabled, true);
-  assert.match(page.print(), /choose how all 12 players/);
+  assert.match(page.ui.bNote.innerHTML, /Adapt exercise 1 to include all 12 players/);
+  assert.equal(page.ui.bPrint.disabled, false);
+  assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
 });
 test("Post-Game block stays fixed through regeneration and refresh", async () => {
   const page = await visit(library(), null, { id: "circle", name: "Circle", principle: "Support", watch: "1", rule: "Look up" });
   page.build();
   page.ui.bAgain.dispatchEvent(new Event("click"));
-  page.organise();
   await page.refresh(library("10"));
   assert.deepEqual(page.names(), ["Circle", "Final"]);
   assert.equal(page.saved().items[0].kind, "pinned");
-  assert.equal(page.ui.bPrint.disabled, true);
-  page.organise("10 play, the other 2 rotate in every few minutes");
+  assert.equal(page.ui.bPrint.disabled, false);
   assert.match(page.print(), /Look up/);
 });
 
-test("a failed refresh keeps a good plan and its selected rotation", async () => {
+test("a failed refresh keeps a good plan and its reminder", async () => {
   const page = await ready();
   const before = page.saved();
   await page.refresh("invalid sheet");
   assert.match(page.ui.libSync.innerHTML, /Couldn't refresh/);
   assert.deepEqual(page.saved(), before);
-  assert.match(page.print(), /8 play, the other 4 rotate/);
+  assert.match(page.print(), /Adapt exercise 1 to include all 12 players/);
 });
-test("the button and browser print command both reject stale rotations", async () => {
+test("the button and browser print command show the same reminder", async () => {
   const page = await ready();
   assert.equal(page.printButton(), page.print());
   await page.refresh(library("10"));
-  assert.equal(page.printButton(), "");
-  assert.doesNotMatch(page.print(), /8 play/);
-  page.organise("10 play, the other 2 rotate in every few minutes");
+  assert.match(page.printButton(), /Adapt exercise 1 to include all 12 players/);
   assert.equal(page.printButton(), page.print());
 });
 test("a deliberately off-topic Post-Game block is still printable", async () => {
   const page = await visit(library(), null, { id: "other", name: "Other", principle: "Cover", watch: "2", rule: "Check behind" });
   page.build(3);
-  bodyEvent(page, "change", "org", 1, "8 play, the other 4 rotate in every few minutes");
   assert.deepEqual(page.names(), ["Other", "Circle", "Final"]);
   assert.equal(page.ui.bPrint.disabled, false);
   assert.match(page.print(), /Check behind/);
