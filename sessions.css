@@ -111,3 +111,17 @@
 #choiceError:empty,#libError:empty{display:none}
 #libStart:disabled{opacity:.5;cursor:not-allowed}
 #libPreview ol{margin:6px 0;padding-left:22px}
+
+/* Saved copies are separate from the editable session and the printed plan. */
+.savedTools{margin:0 0 10px}
+.savedTools .linkbtn,.savedActions .linkbtn{min-height:44px}
+.savedBox{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px;overflow-wrap:anywhere}
+.savedBox p{margin:0;color:var(--muted)}
+.savedBox .fsel{display:flex;flex-direction:column;min-width:0;gap:6px;overflow:hidden;padding:5px;margin:-5px}
+.savedBox :is(input,select){width:100%;min-width:0;max-width:36rem;font:500 16px Karla,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.savedActions{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.savedActions .btn{flex:0 1 auto}
+#savedPreview ol{margin:10px 0;padding-left:24px;line-height:1.55}
+#savedPreview strong{display:block;margin-top:8px}
+#savedStatus,#saveStatus{overflow-wrap:anywhere;font-weight:700;margin:0 0 14px}
+#savedStatus:empty,#saveStatus:empty{margin:0}
