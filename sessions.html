@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="sessions.css?v=15">
+<link rel="stylesheet" href="sessions.css?v=16">
 <link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
@@ -81,15 +81,20 @@
     <div class="savedTools noprint">
       <button type="button" class="linkbtn" id="savedToggle" aria-expanded="false" aria-controls="savedPanel">Saved sessions</button>
       <section id="savedPanel" class="savedBox" aria-label="Saved sessions" hidden>
-        <p>Saved in this browser on this device. Clearing site data removes these copies.</p>
-        <label class="fsel" id="savedLabel">Session<select id="savedPick"></select></label>
+        <p>Find your saved sessions and up to 10 recent drafts you replaced. Clearing site data removes both from this browser.</p>
+        <div class="savedFilters">
+          <label class="fsel" id="savedSearchLabel" hidden>Search sessions<input type="search" id="savedSearch" placeholder="Name, age, concept or exercise" autocomplete="off"></label>
+          <label class="fsel" id="savedLabel">Session<select id="savedPick"></select></label>
+        </div>
         <div id="savedPreview" aria-live="polite"></div>
         <div class="savedActions">
           <button type="button" class="btn" id="savedOpen" hidden>Open copy</button>
+          <button type="button" class="btn ghost" id="savedFavorite" hidden>Add to favorites</button>
           <button type="button" class="linkbtn" id="savedDelete" hidden>Delete saved copy</button>
           <button type="button" class="btn ghost" id="savedClose">Cancel</button>
         </div>
       </section>
+      <p id="historyWarning" role="status"></p>
       <p id="savedStatus" role="status"></p>
     </div>
     <form class="bform noprint" id="bForm">
@@ -137,8 +142,8 @@
 <script src="menu.js?v=9"></script>
 <script src="coach-ui.js?v=1"></script>
 <script src="session-planner.js?v=4"></script>
-<script src="saved-sessions.js?v=1"></script>
-<script src="sessions.js?v=27"></script>
+<script src="saved-sessions.js?v=2"></script>
+<script src="sessions.js?v=28"></script>
 <script src="zoom.js?v=7"></script>
 </body>
 </html>

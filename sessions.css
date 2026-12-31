@@ -123,5 +123,9 @@
 .savedActions .btn{flex:0 1 auto}
 #savedPreview ol{margin:10px 0;padding-left:24px;line-height:1.55}
 #savedPreview strong{display:block;margin-top:8px}
-#savedStatus,#saveStatus{overflow-wrap:anywhere;font-weight:700;margin:0 0 14px}
-#savedStatus:empty,#saveStatus:empty{margin:0}
+#historyWarning,#savedStatus,#saveStatus{overflow-wrap:anywhere;font-weight:700;margin:0 0 14px}
+#historyWarning:empty,#savedStatus:empty,#saveStatus:empty{margin:0}
+.savedFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:14px}
+.savedFilters:has(#savedLabel[hidden]):has(#savedSearchLabel[hidden]){display:none}
+.savedFilters :is(input,select){max-width:none}
+#savedPreview small{display:block;color:var(--muted);margin:3px 0 8px}
