@@ -32,11 +32,13 @@ class Field extends EventTarget {
   insertAdjacentHTML(where, html) { this.innerHTML += html; }
   contains() { return false; }
   setAttribute() {}
+  focus() {}
+  select() {}
   scrollIntoView() {}
   querySelector() { return null; }
   querySelectorAll() { return []; }
 }
-async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, search = "", hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
+async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, memory = new Map(), failCopySave, search = "", hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
   const ui = Object.fromEntries([...read("sessions.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
   const buttons = [2,3,4,5].map(n => ({
@@ -45,7 +47,6 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, s
   }));
   ui.bN.querySelectorAll = () => buttons;
   ui.bN.querySelector = () => buttons.find(b => b.selected);
-  const memory = new Map();
   if (draft) memory.set("fsc-s-build", JSON.stringify(draft));
   if (offer) memory.set("fsc-s-offer", JSON.stringify(offer));
   if (pin) memory.set("fsc-s-pin", JSON.stringify(pin));
@@ -60,7 +61,9 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, s
   let printed = "";
   Object.assign(window, { scrollTo() {}, requestIdleCallback() {}, print() { printed = ui.printSheet.innerHTML; } });
   const ctx = vm.createContext({ window, document, location, history, URLSearchParams, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
-    localStorage: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => {
+    localStorage: { get length() { return memory.size; }, key: i => [...memory.keys()][i],
+      getItem: k => memory.get(k) ?? null, setItem: (k,v) => {
+      if (failCopySave && k.startsWith("fsc-s-copy:")) throw new Error("storage full");
       if (failBuildSave && k === "fsc-s-build") throw new Error("storage full");
       memory.set(k,v);
     }, removeItem: k => memory.delete(k) },
@@ -73,6 +76,7 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, s
   vm.runInContext(read("sheet.js"), ctx, { filename: "sheet.js" });
   window.FSCSheet.preparePrint = list => previews.push(...list.map(x => x.name));
   vm.runInContext(read("session-planner.js"), ctx, { filename: "session-planner.js" });
+  vm.runInContext(read("saved-sessions.js"), ctx, { filename: "saved-sessions.js" });
   vm.runInContext(read("sessions.js"), ctx, { filename: "sessions.js" });
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
@@ -788,4 +792,178 @@ test("a newer draft or failed save leaves the library proposal and prior pin int
     assert.deepEqual(page.stored("pin"), suggestion);
     assert.equal(page.ui.bLibrary.hidden, false);
   }
+});
+
+// Saved sessions are immutable copies. The active draft remains separately editable.
+const press = (page, id) => page.ui[id].dispatchEvent(new Event("click"));
+function saveCopy(page, name = "Tuesday") {
+  press(page, "bSave");
+  page.ui.saveName.value = name;
+  page.ui.saveForm.dispatchEvent(new Event("submit", { cancelable: true }));
+}
+function previewCopy(page, key = "fsc-s-copy:tuesday") {
+  press(page, "savedToggle");
+  page.ui.savedPick.value = key;
+  page.ui.savedPick.dispatchEvent(new Event("change"));
+}
+test("save and reopen a named copy after reload without changing the original", async () => {
+  const memory = new Map();
+  const first = await visit(tuesday, finishing, null, { memory });
+  saveCopy(first);
+  const original = first.stored("copy:tuesday");
+  assert.ok(!("recent" in original.plan));
+  bodyEvent(first, "change", "minutes", 1, "18");
+  assert.equal(first.saved().items[1].minutes, 18);
+  const page = await visit(tuesday, undefined, null, { memory });
+  previewCopy(page);
+  assert.match(page.ui.savedPreview.innerHTML, /38 min/);
+  assert.match(page.ui.savedPreview.innerHTML, /replaces your current draft/);
+  press(page, "savedClose");
+  assert.equal(page.saved().items[1].minutes, 18);
+  previewCopy(page);
+  press(page, "savedOpen");
+  assert.deepEqual(page.saved().items, original.plan.items);
+  assert.deepEqual(page.saved().applied, finishing.applied);
+  assert.equal(page.ui.bTarget.value, "75");
+  assert.equal(page.ui.bGap.value, "2");
+  assert.match(page.print(), /38 min/);
+  press(page, "bAgain");
+  assert.deepEqual(page.stored("copy:tuesday"), original);
+});
+test("a duplicate name cannot overwrite a saved session and deleting a copy leaves the draft alone", async () => {
+  const page = await visit(tuesday, finishing);
+  saveCopy(page);
+  const original = page.stored("copy:tuesday");
+  bodyEvent(page, "change", "minutes", 1, "14");
+  saveCopy(page, " TUESDAY ");
+  assert.match(page.ui.saveStatus.textContent, /in use/);
+  assert.deepEqual(page.stored("copy:tuesday"), original);
+  press(page, "saveCancel");
+  saveCopy(page, "Thursday");
+  const draft = page.saved();
+  previewCopy(page);
+  press(page, "savedDelete");
+  assert.ok(page.stored("copy:tuesday"));
+  press(page, "savedDelete");
+  assert.equal(page.stored("copy:tuesday"), null);
+  assert.ok(page.stored("copy:thursday"));
+  assert.deepEqual(page.saved(), draft);
+});
+test("a partial copy skips unpublished and incompatible exercises, keeping the full original for later", async () => {
+  const page = await visit(tuesday, finishing);
+  saveCopy(page);
+  const full = page.stored("copy:tuesday");
+  await page.refresh(tuesday.replace("Yes,10", "No,10").replace("Technical,15", "Technical,18"));
+  previewCopy(page);
+  assert.match(page.ui.savedPreview.innerHTML, /Only 1 of 3/);
+  assert.match(page.ui.savedPreview.innerHTML, /player count/);
+  press(page, "savedOpen");
+  assert.deepEqual(page.names(), ["Game 7v7 Break the Line"]);
+  assert.doesNotMatch(page.print(), /Rondo 4v1|Individual Defense/);
+  assert.deepEqual(page.stored("copy:tuesday"), full);
+  await page.refresh(tuesday);
+  previewCopy(page);
+  press(page, "savedOpen");
+  assert.deepEqual(page.saved().items, full.plan.items);
+});
+test("copies with no available exercises cannot replace a current draft", async () => {
+  const memory = new Map();
+  saveCopy(await visit(tuesday, finishing, null, { memory }));
+  memory.delete("fsc-lib"); // Start the new visit with a fresh library.
+  const page = await visit(library(), { names: ["Circle"] }, null, { memory });
+  previewCopy(page);
+  assert.equal(page.ui.savedOpen.hidden, true, page.ui.savedPreview.innerHTML);
+  press(page, "savedOpen");
+  assert.deepEqual(page.names(), ["Circle"]);
+});
+test("copies preserve Post-Game cues and fixed exercises but never copy private notes", async () => {
+  const memory = new Map();
+  const page = await visit(tuesday, finishing, null, { memory, offer: { ...suggestion, notes: "Private data" } });
+  choose(page, "Mix");
+  saveCopy(page);
+  const key = "fsc-s-copy:tuesday";
+  assert.doesNotMatch(memory.get(key), /Private data/);
+  memory.delete("fsc-s-pin");
+  const next = await visit(tuesday, finishing, null, { memory });
+  previewCopy(next);
+  press(next, "savedOpen");
+  assert.equal(next.stored("pin").id, suggestion.id);
+  assert.equal(next.saved().items.length, 4);
+  assert.match(next.print(), /Where is the support/);
+  assert.match(next.print(), /38 min/);
+});
+test("a library hand-off retains the pin and wider player range when restored", async () => {
+  const memory = new Map();
+  const pin = { id: "circle", source: "library", name: "Circle" };
+  const seed = { applied: { age: "U11-U12", players: "28", obj: "Passing", n: 2 },
+    items: [{ id: "circle", role: "D", kind: "pinned", minutes: 32 }, { id: "final", role: "T", kind: "match", minutes: 19 }] };
+  saveCopy(await visit(library(), seed, pin, { memory }));
+  memory.delete("fsc-s-pin");
+  const next = await visit(library(), { names: ["Final"] }, null, { memory });
+  previewCopy(next);
+  press(next, "savedOpen");
+  assert.equal(next.stored("pin").source, "library");
+  assert.match(next.ui.bPlayers.innerHTML, /28 players/);
+  assert.equal(next.ui.bPlayers.value, "28");
+  assert.match(next.print(), /32 min/);
+});
+test("stale filters, unreadable copies and storage failure leave the draft intact", async () => {
+  const memory = new Map([["fsc-s-copy:broken", "{"]]);
+  const page = await visit(tuesday, finishing, null, { memory, failCopySave: true });
+  const initial = page.saved();
+  saveCopy(page);
+  assert.match(page.ui.saveStatus.textContent, /not saved/);
+  assert.equal(page.stored("copy:tuesday"), null);
+  assert.deepEqual(page.saved(), initial);
+  page.ui.bPlayers.value = "19";
+  page.ui.bForm.dispatchEvent(new Event("change"));
+  assert.equal(page.ui.bSave.disabled, true);
+  previewCopy(page, "fsc-s-copy:broken");
+  assert.equal(page.ui.savedOpen.hidden, true);
+});
+test("restoring never overwrites a newer draft or deletes another tab's new copy", async () => {
+  const memory = new Map();
+  const page = await visit(tuesday, finishing, null, { memory });
+  saveCopy(page);
+  previewCopy(page);
+  page.externalDraft({ names: ["Other"] });
+  press(page, "savedOpen");
+  assert.match(page.ui.savedStatus.textContent, /another tab/);
+  assert.deepEqual(page.saved().names, ["Other"]);
+  press(page, "savedDelete");
+  memory.set("fsc-s-copy:tuesday", JSON.stringify({ ...page.stored("copy:tuesday"), at: 1 }));
+  press(page, "savedDelete");
+  assert.equal(page.stored("copy:tuesday").at, 1);
+});
+test("restore rolls back the pin when writing the new draft fails", async () => {
+  const memory = new Map();
+  saveCopy(await visit(tuesday, finishing, null, { memory }));
+  const page = await visit(tuesday, finishing, suggestion, { memory, failBuildSave: true });
+  previewCopy(page);
+  press(page, "savedOpen");
+  assert.match(page.ui.savedStatus.textContent, /storage/);
+  assert.deepEqual(page.stored("pin"), suggestion);
+  assert.deepEqual(page.saved(), finishing);
+});
+test("named copies use exact IDs even when a different exercise acquires an old alias", async () => {
+  const page = await visit(library(), { names: ["Circle", "Final"] });
+  saveCopy(page);
+  await page.refresh(library().replace("Circle,,Rondo", "Renamed,,Rondo").replace("Pass and Move Squares", "Circle;Pass and Move Squares"));
+  previewCopy(page);
+  assert.match(page.ui.savedPreview.innerHTML, /Circle · 10 min — skipped/);
+  press(page, "savedOpen");
+  assert.deepEqual(page.names(), ["Final"]);
+  assert.match(page.ui.savedStatus.textContent, /1 skipped/);
+});
+test("saved names are escaped, and a refresh invalidates a previously reviewed selection", async () => {
+  const page = await visit(library(), { names: ["Circle", "Final"] });
+  saveCopy(page, "<b>Tuesday</b>");
+  previewCopy(page, "fsc-s-copy:<b>tuesday</b>");
+  assert.match(page.ui.savedPick.innerHTML, /&lt;b&gt;Tuesday/);
+  assert.match(page.ui.savedPreview.innerHTML, /&lt;b&gt;Tuesday/);
+  await page.refresh(library("8", "U11-U12", "Passing", "No"));
+  assert.ok(page.ui.savedPanel.hidden);
+  press(page, "savedOpen");
+  assert.deepEqual(page.names(), ["Final"]);
+  assert.equal(page.stored("copy:<b>tuesday</b>").plan.items.length, 2);
 });
