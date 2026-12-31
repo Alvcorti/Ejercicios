@@ -52,7 +52,7 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, m
   if (pin) memory.set("fsc-s-pin", JSON.stringify(pin));
   const window = new EventTarget();
   window.FSC_NOW = now;
-  const document = Object.assign(new Field(), { getElementById: id => ui[id] });
+  const document = Object.assign(new Field(), { title: "Sessions", getElementById: id => ui[id] });
   document.querySelectorAll = selector => selector.startsWith(".libsync") ? [ui.libSync] : [];
   const location = { hash, search, pathname: "/sessions.html" };
   const history = { replaceState(_data, _title, path) { location.search = new URL(path, "https://example.org").search; } };
@@ -83,7 +83,7 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, m
   assert.equal(ui.sEmpty.hidden, true, ui.sEmpty.innerHTML);
   const saved = () => JSON.parse(memory.get("fsc-s-build"));
   const names = () => saved().items.map(x => x.name);
-  return { ui, saved, names, requests, previews, location, externalDraft: draft => memory.set("fsc-s-build", JSON.stringify(draft)), stored: k => JSON.parse(memory.get("fsc-s-" + k) || "null"),
+  return { ui, document, window, printedHTML: () => printed, saved, names, requests, previews, location, externalDraft: draft => memory.set("fsc-s-build", JSON.stringify(draft)), stored: k => JSON.parse(memory.get("fsc-s-" + k) || "null"),
     build(n = 2, obj = "Passing") {
       ui.bAge.value = "U11-U12"; ui.bPlayers.value = "12"; ui.bObj.value = obj;
       buttons.forEach(b => b.selected = +b.dataset.n === n);
@@ -620,7 +620,7 @@ test("published club plan uses this week and observation age only, leaving priva
 test("Post-Game hand-off returns to the original team, game and shared age without sending notes", async () => {
   const ui = Object.fromEntries([...read("match-observation.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
-  const document = Object.assign(new Field(), { getElementById: id => ui[id], body: new Field() });
+  const document = Object.assign(new Field(), { title: "Sessions", getElementById: id => ui[id], body: new Field() });
   const window = Object.assign(new EventTarget(), { scrollTo() {}, FSCSheet: {
     rows: async tab => tab === "Match Observation" ? [{ id: "shared", age_group: "U13-U14, U15-U19",
       phase: "Attacking", principle: "Build play", watch_1: "Support", watch_2: "Move" }]
@@ -1149,4 +1149,60 @@ test("reordered history cannot silently replace or delete the wrong draft", asyn
   press(page, "savedDelete");
   assert.deepEqual(historyOf(page), [other]);
   assert.match(page.ui.savedStatus.textContent, /another tab/);
+});
+
+test("field and full print share edited intervals, respect breaks and restore the tab title", async () => {
+  const csv = tuesday.split("\n").map((line, i) => line + (i ? ",Play out wide. Coaching Points: Scan first." : ",Description")).join("\n");
+  const page = await visit(csv, finishing);
+  bodyEvent(page, "change", "minutes", 0, "14");
+  const draft = page.saved();
+  const full = page.printButton();
+  assert.match(full, /Play out wide/);
+  assert.match(full, /16–54 min/);
+  page.ui.bFormat.value = "field";
+  const brief = page.printButton();
+  assert.match(brief, /Field summary/);
+  assert.match(brief, /0–14 min/);
+  assert.match(brief, /56–77 min/);
+  assert.doesNotMatch(brief, /Play out wide|Scan first/);
+  assert.equal(page.print(), brief);
+  assert.match(page.document.title, /Field summary/);
+  page.window.dispatchEvent(new Event("afterprint"));
+  assert.equal(page.document.title, "Sessions");
+  assert.deepEqual(page.saved(), draft);
+});
+
+test("weekly summary keeps original step numbers, notes and known time without inferring breaks", async () => {
+  const page = await visit(library(), null, null, { hash: "#week-2/2025-01-06",
+    weekly: () => "Age,Date,Exercise 1,Exercise 2,Exercise 3,Title,Notes\nU11-U12,2025-01-06,Circle,Hidden,Final,Club plan,Bring bibs" });
+  page.ui.weekFormat.value = "field";
+  const brief = page.print();
+  for (const value of ["INCOMPLETE", "Field summary", "Known time", "Bring bibs", 'pnum">3']) assert.ok(brief.includes(value), value);
+  assert.doesNotMatch(brief, /pclock|pnum">2/);
+});
+
+test("leaving the builder cancels a pending diagram even if its load event is queued", async () => {
+  const page = await visit(tuesday, finishing);
+  const image = { complete: false };
+  page.ui.printSheet.querySelectorAll = () => [image];
+  page.printButton();
+  const loaded = image.onload;
+  assert.equal(page.ui.bPrint.disabled, true);
+  page.route("#week-2");
+  loaded();
+  assert.equal(page.printedHTML(), "");
+  assert.equal(page.document.title, "Sessions");
+});
+
+test("a failed image still prints the Post-Game coaching cues in field mode", async () => {
+  const page = await visit(tuesday, finishing, null, { offer: suggestion });
+  choose(page, "Mix");
+  page.ui.bFormat.value = "field";
+  const image = { complete: false };
+  page.ui.printSheet.querySelectorAll = () => [image];
+  page.printButton();
+  image.onerror();
+  assert.match(page.printedHTML(), /Start at the goalkeeper/);
+  assert.match(page.printedHTML(), /Where is the support/);
+  assert.equal(page.ui.bPrint.disabled, false);
 });
