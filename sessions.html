@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=7">
 <link rel="stylesheet" href="methodology.css?v=4">
-<link rel="stylesheet" href="sessions.css?v=14">
+<link rel="stylesheet" href="sessions.css?v=15">
 <link rel="stylesheet" href="coach-ui.css?v=1">
 </head>
 <body data-page="sessions">
@@ -78,6 +78,20 @@
       </div>
     </section>
     <div id="bEditor">
+    <div class="savedTools noprint">
+      <button type="button" class="linkbtn" id="savedToggle" aria-expanded="false" aria-controls="savedPanel">Saved sessions</button>
+      <section id="savedPanel" class="savedBox" aria-label="Saved sessions" hidden>
+        <p>Saved in this browser on this device. Clearing site data removes these copies.</p>
+        <label class="fsel" id="savedLabel">Session<select id="savedPick"></select></label>
+        <div id="savedPreview" aria-live="polite"></div>
+        <div class="savedActions">
+          <button type="button" class="btn" id="savedOpen" hidden>Open copy</button>
+          <button type="button" class="linkbtn" id="savedDelete" hidden>Delete saved copy</button>
+          <button type="button" class="btn ghost" id="savedClose">Cancel</button>
+        </div>
+      </section>
+      <p id="savedStatus" role="status"></p>
+    </div>
     <form class="bform noprint" id="bForm">
       <label class="fsel"><span>Age group</span><select id="bAge"></select></label>
       <label class="fsel"><span>I have</span><select id="bPlayers"></select></label>
@@ -92,8 +106,18 @@
       <p class="note" id="bNote" role="status"></p>
       <button type="button" class="btn ghost noprint" id="bReset">Reset timings</button>
       <button type="button" class="btn ghost noprint" id="bAgain">Generate again</button>
+      <button type="button" class="btn noprint" id="bSave" aria-controls="saveForm" aria-expanded="false">Save session</button>
       <button type="button" class="btn ghost noprint" id="bPrint">Print / Save as PDF</button>
     </div>
+    <form class="savedBox noprint" id="saveForm" hidden>
+      <label class="fsel">Session name<input id="saveName" maxlength="80" required autocomplete="off" aria-describedby="saveHint"></label>
+      <p id="saveHint">Keep a separate copy in this browser on this device. Clearing site data removes it.</p>
+      <div class="savedActions">
+        <button type="submit" class="btn">Save copy</button>
+        <button type="button" class="btn ghost" id="saveCancel">Cancel</button>
+      </div>
+    </form>
+    <p class="noprint" id="saveStatus" role="status"></p>
     <div id="bBody"></div>
     </div>
   </section>
@@ -113,7 +137,8 @@
 <script src="menu.js?v=9"></script>
 <script src="coach-ui.js?v=1"></script>
 <script src="session-planner.js?v=4"></script>
-<script src="sessions.js?v=26"></script>
+<script src="saved-sessions.js?v=1"></script>
+<script src="sessions.js?v=27"></script>
 <script src="zoom.js?v=7"></script>
 </body>
 </html>

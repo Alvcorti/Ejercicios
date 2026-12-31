@@ -8,7 +8,7 @@ if (C.club) { $("clubName").textContent = C.club; $("footClub").textContent = C.
 const AGES = window.FSCSheet.AGES;
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem("fsc-s-" + k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem("fsc-s-" + k, JSON.stringify(v)); } catch (e) {} },
+  set(k, v) { try { localStorage.setItem("fsc-s-" + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k) { try { localStorage.removeItem("fsc-s-" + k); } catch (e) {} },
 };
 
@@ -151,6 +151,7 @@ window.addEventListener("afterprint", () => clearSheet());
 
 /* ---------- Build my session ---------- */
 const TIMING_NOTE = "Suggested timings are flexible. Coaches are encouraged to adapt each activity through progressions, constraints and variations according to their players’ needs.";
+const targets = [45, 60, 75, 90, 105, 120];
 const validGap = n => Number.isInteger(n) && n >= 0 && n <= 5 ? n : 2;
 const SAVED = store.get("build") || {};
 const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
@@ -220,7 +221,11 @@ function repetitionCosts(filters = B) {
   return costs;
 }
 const draftState = (applied, items, form) => ({ recent, applied, items: items.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, role: x.role, minutes: x.minutes })), gap, form, target: TARGET });
-const saveBuild = () => store.set("build", draftState(B, built, readForm()));
+let lastDraft = JSON.stringify(store.get("build"));
+function saveBuild() {
+  const draft = draftState(B, built, readForm());
+  if (store.set("build", draft)) lastDraft = JSON.stringify(draft);
+}
 
 const { fitsPlayers, fitsAge, fitsObj, matching } = window.FSCSheet.filters;
 const fitsGroup = (e, b) => fitsPlayers(e, b) && fitsAge(e, b);
@@ -531,18 +536,28 @@ function chooseSession(mode) {
   }
   commitPlan(filters, pin, next, !useDraft && !useClub, fail);
 }
-function commitPlan(filters, pin, next, adjustTimes, fail) {
-  // Commit only after the incoming exercise and the whole candidate plan pass.
-  const priorPin = store.get("pin"), priorRecent = recent.slice();
-  remember(built);
-  if (adjustTimes) retime(next);
+// A failed draft write must also leave the previous fixed block in place.
+function writePlan(pin, draft) {
+  const priorPin = store.get("pin");
   try {
+    const json = JSON.stringify(draft);
     if (pin) localStorage.setItem("fsc-s-pin", JSON.stringify(pin));
     else localStorage.removeItem("fsc-s-pin");
-    localStorage.setItem("fsc-s-build", JSON.stringify(draftState(filters, next, filters)));
-  } catch (err) {
-    recent.splice(0, recent.length, ...priorRecent);
+    localStorage.setItem("fsc-s-build", json);
+    lastDraft = json;
+    return true;
+  } catch {
     if (priorPin) store.set("pin", priorPin); else store.del("pin");
+    return false;
+  }
+}
+function commitPlan(filters, pin, next, adjustTimes, fail) {
+  // Commit only after the incoming exercise and the whole candidate plan pass.
+  const priorRecent = recent.slice();
+  remember(built);
+  if (adjustTimes) retime(next);
+  if (!writePlan(pin, draftState(filters, next, filters))) {
+    recent.splice(0, recent.length, ...priorRecent);
     return fail("This browser could not save the plan. Check device storage and try again.");
   }
   B = filters; built = next; PIN = pin; MISS = null; REMOVED = [];
@@ -634,11 +649,11 @@ function timeInfo(list) {
 }
 // A published drill can keep its ID while its requirements change. Keep the
 // coach's plan visible, but apply the same checks as a new build before printing.
-function mismatch(x) {
-  if (!fitsPlayers(x.e, B)) return "player count";
-  if (!fitsAge(x.e, B)) return "age group";
+function mismatch(x, filters = B, libraryPin = fromLibrary()) {
+  if (!fitsPlayers(x.e, filters)) return "player count";
+  if (!fitsAge(x.e, filters)) return "age group";
   // A general exercise or a Post-Game block can intentionally be off topic.
-  if ((x.kind === "match" || (x.kind === "pinned" && fromLibrary())) && !fitsObj(x.e, B)) return "concept";
+  if ((x.kind === "match" || (x.kind === "pinned" && libraryPin)) && !fitsObj(x.e, filters)) return "concept";
   if (x.role && !planner.allows(x.e, x.role)) return "session role";
   return "";
 }
@@ -694,6 +709,7 @@ function showBuilt() {
 function prepareBuilderPrint() { window.FSCSheet.preparePrint(built.map(x => x.e)); }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
+  copies?.close();
   const stale = pending(), blocker = printBlocker(), cc = conceptCount(built, B);
   const short = !MISS && built.length > 0 && built.length < B.n;
   $("bBar").hidden = !built.length && !MISS && !REMOVED.length;
@@ -720,6 +736,7 @@ function refreshBuild() {
   $("bNote").classList.toggle("warn", stale || (!!built.length && !!blocker));
   $("bBody").classList.toggle("stale", stale);
   $("bPrint").disabled = !!blocker;
+  $("bSave").disabled = !!blocker;
   $("bBody").querySelectorAll("[data-swap],[data-fix],[data-minutes]").forEach(b => { b.disabled = stale; });
   if ($("bPin")) $("bPin").querySelectorAll("[data-pinfix]").forEach(b => { b.disabled = stale && !fromLibrary(); });
   $("bReset").disabled = stale || !built.length;
@@ -744,17 +761,103 @@ function fillObj() {
   $("bObj").innerHTML = opt("", "Any concept") + objs.map(o => opt(o, o)).join("");
   $("bObj").value = objs.includes(cur) ? cur : "";
 }
+// Store the plan the coach sees, without the recent-draw history, match
+// notes, exercise descriptions or media. Resolve IDs against today's library.
+function copyPin(pin) {
+  if (!pin) return null;
+  const drill = ({ id, name, level, rule, ask }) => ({ id, name, level, rule, ask });
+  const { source, card, age, principle, watch, behaviour, ref } = pin;
+  return { ...drill(pin), source, card, age, principle, watch, behaviour, ref,
+    alts: Array.isArray(pin.alts) ? pin.alts.filter(Boolean).map(drill) : [] };
+}
+function snapshot() {
+  if (offer || libraryId || printBlocker()) return null;
+  const { applied, items, target, gap } = draftState(B, built, B);
+  items.forEach((it, i) => { it.minutes = duration(built[i]) || null; });
+  return { applied, items, target, gap, pin: items.some(it => it.kind === "pinned") ? copyPin(PIN) : null };
+}
+function review(plan) {
+  const { applied, items, target, gap, pin } = plan;
+  if (!applied || typeof applied.age !== "string" || typeof applied.players !== "string" ||
+      !sameFilters(asFilters(applied), applied) ||
+      (applied.age && !AGES.some(a => a[0] === applied.age)) ||
+      (applied.players && !/^([2-9]|[12]\d|30)$/.test(applied.players)) ||
+      typeof applied.obj !== "string" || !Number.isInteger(applied.n) ||
+      typeof target !== "string" || (target && !targets.includes(+target)) || validGap(gap) !== gap ||
+      !Array.isArray(items) || !items.length || items.length > 6) return null;
+  const next = [], lines = [], ids = new Set();
+  let fixed = null;
+  for (const it of items) {
+    if (!it || typeof it.id !== "string" || !it.id || typeof it.name !== "string" ||
+        !["pinned","general","match","any"].includes(it.kind) ||
+        (it.role != null && !Object.hasOwn(planner.labels, it.role)) ||
+        (it.minutes !== null && (!Number.isSafeInteger(it.minutes) || it.minutes <= 0))) return null;
+    // Named copies always have stable IDs. An alias with the same text
+    // on a different drill is not a reason to silently substitute it.
+    const candidate = byName(it.id);
+    const e = candidate?.id === it.id ? candidate : null;
+    const isPin = it.kind === "pinned";
+    if (isPin && (!pin || pin.id !== it.id || fixed)) return null;
+    const reason = !e ? "unavailable" : ids.has(e.id) ? "duplicate" :
+      mismatch({ ...it, e }, applied, pin?.source === "library");
+    if (!reason) {
+      ids.add(e.id);
+      next.push({ e, role: it.role, kind: it.kind, minutes: it.minutes });
+      if (isPin) fixed = { ...copyPin(pin), id: e.id, name: e.name };
+    }
+    const detail = reason ? " — skipped (" + reason + ")" : isPin ? " · fixed" : "";
+    lines.push("<li>" + esc(e?.name || it.name) + (it.minutes ? " · " + it.minutes + " min" : "") + detail + "</li>");
+  }
+  const missing = items.length - next.length;
+  const replacing = !!(built.length || PIN || REMOVED.length);
+  let html = "<p>" + esc(filtersText({ ...applied, n: items.length })) + " · " + gap + " min breaks" +
+    (target ? " · " + target + " min target" : "") + "</p><ol>" + lines.join("") + "</ol>";
+  if (applied.obj && !EX.some(e => e.objs.includes(applied.obj))) {
+    html += "<strong>This concept is no longer available.</strong>";
+    next.length = 0;
+  } else if (missing) {
+    html += "<strong>" + (next.length ? "Only " + next.length + " of " + items.length + " exercises can be opened." :
+      "None of these exercises are available for this group.") + " The saved copy stays intact.</strong>";
+  }
+  if (next.length && replacing) html += "<strong>Opening this copy replaces your current draft and any fixed exercise. Save your draft first to keep it.</strong>";
+  return { html, skipped: missing, label: replacing ? "Replace draft" : "Open copy", applied, items: next, pin: fixed, target, gap };
+}
+function restore(plan) {
+  if (offer || libraryId) return "Finish the current selection first.";
+  const draft = { ...draftState(plan.applied, plan.items, plan.applied), target: plan.target, gap: plan.gap };
+  if (JSON.stringify(store.get("build")) !== lastDraft || JSON.stringify(store.get("pin")) !== JSON.stringify(PIN))
+    return "Your draft changed in another tab. Reload before opening this copy.";
+  if (!writePlan(plan.pin, draft)) return "Could not open this copy. Check browser storage and try again.";
+  B = plan.applied; built = plan.items; PIN = plan.pin; TARGET = plan.target; gap = plan.gap;
+  MISS = null; REMOVED = [];
+  fillPlayers();
+  setForm(B);
+  $("bTarget").value = TARGET;
+  $("bGap").value = String(gap);
+  showBuilt();
+  return "";
+}
+const copies = window.FSCSavedSessions?.({ snapshot, review, restore, esc });
+if (!copies) {
+  // A missing optional script must not disable the builder or weekly view.
+  $("bSave").hidden = $("savedToggle").hidden = true;
+  $("savedStatus").textContent = "Saved sessions unavailable. Reload to try again.";
+}
+
+function fillPlayers() {
+  // Keep the wider library range for a hand-off and its saved draft.
+  const wide = libraryId || fromLibrary() || [B.players, SAVED.form?.players].some(p => p && (+p < 4 || +p > 24));
+  let p = option("", "Any number");
+  for (let n = wide ? 2 : 4; n <= (wide ? 30 : 24); n++) p += option(n, n + " players");
+  $("bPlayers").innerHTML = p;
+}
 function initForm() {
   const opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   $("bAge").innerHTML = opt("", "All ages") + AGES.map(a => opt(a[0], a[0])).join("");
-  // Keep the wider library range for a hand-off and its saved draft.
-  const wide = libraryId || fromLibrary() || [B.players, SAVED.form?.players].some(p => p && (+p < 4 || +p > 24));
-  let p = opt("", "Any number");
-  for (let n = wide ? 2 : 4; n <= (wide ? 30 : 24); n++) p += opt(n, n + " players");
-  $("bPlayers").innerHTML = p;
+  fillPlayers();
   fillObj();
   $("bN").innerHTML = [2, 3, 4, 5].map(n => `<button type="button" role="radio" data-n="${n}" aria-checked="${n === +B.n}">${n}</button>`).join("");
-  $("bTarget").innerHTML = opt("", "No target") + [45, 60, 75, 90, 105, 120].map(m => opt(m, m + " min")).join("");
+  $("bTarget").innerHTML = opt("", "No target") + targets.map(m => opt(m, m + " min")).join("");
   $("bTarget").value = TARGET;
   $("bGap").value = String(gap);
   // Restore the last plan with the filters it was built with, and the form as the coach left it.
