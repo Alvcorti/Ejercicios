@@ -129,3 +129,31 @@
 .savedFilters:has(#savedLabel[hidden]):has(#savedSearchLabel[hidden]){display:none}
 .savedFilters :is(input,select){max-width:none}
 #savedPreview small{display:block;color:var(--muted);margin:3px 0 8px}
+
+.printTools{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.printTools .fsel{min-width:0}
+@media(max-width:480px){
+  .printTools{width:100%}
+  .printTools .fsel,.sbar .printTools .btn{flex:1 1 140px}
+}
+@media print{
+  .psheet{overflow-wrap:anywhere}
+  .pclock{font-weight:700;white-space:nowrap;margin-left:auto;border-left:2px solid #e10600;padding-left:7px}
+  .pdetails,.pnotes,.pmeta,.phead{break-inside:avoid;page-break-inside:avoid}
+  .pdetails,.phead,.ptitle{break-after:avoid;page-break-after:avoid}
+  .pbody{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}
+  .pbody:not(:has(img)){display:block}
+  .pbody img{max-height:84mm;object-fit:contain}
+  .ptext,.pside p{orphans:3;widows:3}
+  .pside li{break-inside:avoid}
+  .psheet:has(.pcompact) .pnotes{padding:4px 8px;margin:3px 0 5px}
+  .pcompact .pex{padding:4px 7px;margin-bottom:5px}
+  .pcompact .pexhead{margin-bottom:2px}
+  .pcompact .pex:has(.pdiagram){display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;gap:11px}
+  .pcompact .pdiagram{width:100%;height:22mm;object-fit:contain}
+  .pcompact .pexhead h2{font-size:11pt}
+  .pcompact .pfacts{margin-bottom:0;gap:2px 12px;font-size:8.5pt;line-height:1.23}
+  .pcompact .porg{margin-top:4px;margin-bottom:0}
+  .pcompact .pclock{font-size:10pt}
+  .pfoot{break-before:avoid}
+}

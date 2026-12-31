@@ -101,20 +101,20 @@ function weekPlan(ai, key) {
   const warn = missing.length ? `Incomplete plan: ${missing.length} of ${ex.length} exercises aren't available in the library right now (${missing.map(e => e.name).join(", ")}).` : "";
   return { age, list, s, ex, found, missing, current, isCurrent, thisMon, label, warn, linkGone,
     print: { kicker: `${age} · ${s.week ? "Week " + s.week + " · " : ""}${weekRange(s.mon)}${missing.length ? " · INCOMPLETE" : ""}`, title: s.title || "Session",
-      notes: [warn, s.notes].filter(Boolean).join("\n\n"), ex: found,
-      meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}${missing.length ? ` of ${ex.length}` : ""}</span>`, total(found) && `<span><b>Total</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
+      notes: [warn, s.notes].filter(Boolean).join("\n\n"), ex: ex.map((e, i) => ({ ...e, step: i + 1 })).filter(e => !e.missing),
+      meta: [s.obj && `<span><b>Objective</b> ${esc(s.obj)}</span>`, `<span><b>Exercises</b> ${found.length}${missing.length ? ` of ${ex.length}` : ""}</span>`, total(found) && `<span><b>${missing.length || found.some(e => !minutes(e.dur)) ? "Known time" : "Total"}</b> ${esc(total(found).replace(" · about ", ""))}</span>`].filter(Boolean).join("") } };
 }
 function renderWeek(ai, key) {
   const age = AGES[ai][0];
   $("weekTitle").textContent = `${age} · This week's session`;
   if (!weekReady) {
-    $("weekPick").parentElement.hidden = $("weekPrint").hidden = true;
+    $("weekPick").parentElement.hidden = $("weekTools").hidden = $("weekPrint").hidden = true;
     $("weekBody").innerHTML = '<p class="note" role="status">Loading weekly sessions…</p>';
     return;
   }
   const W = weekPlan(ai, key), list = W.list;
   $("weekPick").innerHTML = list.map(s => `<option value="${ymd(s.day)}">${s.mon === W.thisMon ? "This week" : "Week " + esc(s.week || "")} · ${weekRange(s.mon)}</option>`).join("");
-  $("weekPick").parentElement.hidden = $("weekPrint").hidden = !list.length;
+  $("weekPick").parentElement.hidden = $("weekTools").hidden = $("weekPrint").hidden = !list.length;
   // A network failure is not the same as "no session": say which one it is.
   if (SESS_ERR) { $("weekBody").innerHTML = `<div class="smiss"><h3>Couldn't load the weekly sessions</h3><p>${esc(window.FSCSheet.why(SESS_ERR).replace(/^./, c => c.toUpperCase()))}. Try again in a moment. This doesn't mean there is no session for ${esc(age)}.</p><div class="sfix"><button type="button" class="btn ghost" id="weekRetry">Try again</button></div></div>`; return; }
   if (!list.length) { $("weekBody").innerHTML = `<p class="note">There is no session published for ${esc(age)} yet.</p>`; return; }
@@ -146,7 +146,8 @@ $("weekBody").addEventListener("click", e => {
 });
 $("weekPrint").addEventListener("click", () => printSession($("weekPrint")));
 // The browser's own print (Cmd/Ctrl+P) uses the same source as the buttons: whatever this view shows now.
-window.addEventListener("beforeprint", () => fillSheet());
+window.addEventListener("beforeprint", beforePrint);
+for (const id of ["weekFormat", "bFormat"]) $(id).addEventListener("change", clearSheet);
 window.addEventListener("afterprint", () => clearSheet());
 
 /* ---------- Build my session ---------- */
@@ -712,6 +713,7 @@ function showBuilt() {
 function prepareBuilderPrint() { window.FSCSheet.preparePrint(built.map(x => x.e)); }
 // Note, buttons and saved state follow whether the plan on screen still matches the form and is complete.
 function refreshBuild() {
+  if (preparing) clearSheet();
   copies?.close();
   const stale = pending(), blocker = printBlocker(), cc = conceptCount(built, B);
   const short = !MISS && built.length > 0 && built.length < B.n;
@@ -750,12 +752,14 @@ function buildPrint() {
   const T = timeInfo(built), cc = conceptCount(built, B);
   return { kicker: [B.age || "All ages", B.players && B.players + " players"].filter(Boolean).join(" · "),
     title: B.obj ? B.obj + " session" : "Training session", notes: [playerNote(), TIMING_NOTE].filter(Boolean).join(" "), finish: gameNote(),
-    ex: built.map(x => Object.assign({}, x.e, { dur: duration(x) ? duration(x) + " min" : x.e.dur,
+    gap, shortNotes: [playerNote(), B.n === 2 && "Use your own activation before these exercises."].filter(Boolean).join(" "),
+    ex: built.map(x => Object.assign({}, x.e, { work: duration(x), dur: duration(x) ? duration(x) + " min" : x.e.dur,
       ptag: [planner.labels[x.role], tagFor(x)].filter(Boolean).join(" · "),
       prule: x.kind === "pinned" && PIN ? PIN.rule : "", pask: x.kind === "pinned" && PIN ? PIN.ask : "", pbeh: x.kind === "pinned" && PIN ? PIN.behaviour : "" })),
     meta: [B.obj && `<span><b>Concept</b> ${esc(B.obj)} (${cc.on} of ${built.length} exercises)</span>`, `<span><b>Work</b> ${T.work} min</span>`,
-      `<span><b>Breaks</b> ${T.breaks} min</span>`, `<span><b>Total</b> ${T.tot} min</span>`,
-      T.target && `<span><b>Target</b> ${T.target} min (${T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over"})</span>`].filter(Boolean).join("") };
+      `<span><b>Breaks</b> ${T.breaks} min${T.breaks ? " (" + gap + " min each)" : ""}</span>`,
+      T.unknown.length ? `<span><b>Time not set</b> ${esc(T.unknown.join(", "))}</span>` : `<span><b>Total</b> ${T.tot} min</span>`,
+      T.target && `<span><b>Target</b> ${T.target} min${T.unknown.length ? "" : " (" + (T.diff === 0 ? "on target" : T.diff > 0 ? T.diff + " min left" : -T.diff + " min over") + ")"}</span>`].filter(Boolean).join("") };
 }
 // Concepts offered in the form: the objectives of the published exercises.
 function fillObj() {
@@ -952,30 +956,50 @@ function splitDesc(d) {
   const text = (m[0] || "").trim(), pts = m.length > 1 ? m.slice(1).join("\n").split(/\n/).map(x => x.replace(/^\s*[-•*·]\s*/, "").trim()).filter(Boolean) : [];
   return { text, pts };
 }
-// Diagram large on the left, coaching points beside it, explanation across the full width underneath.
+// The field sheet keeps setup, timings, diagrams and match cues. The full
+// plan also includes the complete description and coaching points.
+function diagram(e) {
+  if (!imgSrc(e)) return "";
+  return `<img class="pdiagram" src="${esc(window.FSCSheet.printSrc(e))}" alt="Diagram unavailable">`;
+}
 function bodyHTML(e) {
   const { text, pts } = splitDesc(e.desc);
   const side = pts.length ? `<div class="pside"><h3>Coaching points</h3><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`
     : `<div class="pside">${text ? `<p>${esc(text)}</p>` : "<i>No description yet.</i>"}</div>`;
-  return `<div class="pbody">${imgSrc(e) ? `<img src="${esc(window.FSCSheet.printSrc(e))}" alt="">` : ""}${side}</div>${pts.length && text ? `<p class="ptext">${esc(text)}</p>` : ""}`;
+  return `<div class="pbody">${diagram(e)}${side}</div>${pts.length && text ? `<p class="ptext">${esc(text)}</p>` : ""}`;
 }
-function printHTML(p) {
+function printHTML(p, compact) {
   const club = esc(C.club || "Firebirds SC");
-  const facts = e => [["Players", e.players], ["Space", e.space], ["Time", e.dur], ["Equipment", e.equip]].filter(f => f[1])
+  const facts = e => [["Players", e.players], ["Space", e.space], ["Time", e.dur || "Not set"], ["Equipment", e.equip]].filter(f => f[1])
     .map(([k, v]) => `<span><b>${k}</b> ${esc(v)}</span>`).join("");
+  // Elapsed time includes breaks. A missing duration makes subsequent
+  // start times unknown. Weekly plans specify durations but no break policy.
+  let start = 0;
+  const blocks = p.ex.map((e, j) => {
+    const timed = p.gap != null && start != null && e.work > 0;
+    const end = timed ? start + e.work : null;
+    const clock = timed ? `<span class="pclock">${start}–${end} min</span>` : "";
+    start = timed ? end + p.gap : null;
+    const cues = [["Behaviour", e.pbeh], ["Rule", e.prule], ["Ask the players", e.pask]]
+      .filter(([, v]) => v).map(([key, value]) => `<p class="porg"><b>${key}</b> ${esc(value)}</p>`).join("");
+    return `<li class="pex">${compact ? diagram(e) : ""}
+      <div class="pdetails">
+        <div class="pexhead"><span class="pnum">${e.step || j + 1}</span><div><h2>${esc(e.name)}</h2>
+          ${!compact ? `<span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span>` : ""}
+          ${e.ptag ? `<span class="ptag">${esc(e.ptag)}</span>` : ""}</div>${clock}</div>
+        <div class="pfacts">${facts(e)}</div>${cues}
+      </div>${compact ? "" : bodyHTML(e)}
+    </li>`;
+  }).join("");
+  const notes = compact ? p.shortNotes ?? p.notes : p.notes;
   return `<header class="phead">
       <img src="${esc(window.FSCSheet.printLogo())}" alt="" class="plogo" onerror="this.remove()">
-      <div class="ptop"><span class="pclub">${club} · Session plan</span><span class="pkick">${esc(p.kicker)}</span></div>
+      <div class="ptop"><span class="pclub">${club} · ${compact ? "Field summary" : "Session plan"}</span><span class="pkick">${esc(p.kicker)}</span></div>
     </header>
     <h1 class="ptitle">${esc(p.title)}</h1>
     <div class="pmeta">${p.meta}</div>
-    ${p.notes ? `<p class="pnotes">${esc(p.notes)}</p>` : ""}
-    <ol class="plist">${p.ex.map((e, j) => `<li class="pex">
-      <div class="pexhead"><span class="pnum">${j + 1}</span><div><h2>${esc(e.name)}</h2><span class="pcat">${esc(e.cat)}${e.obj ? " · " + esc(e.obj) : ""}</span>${e.ptag ? `<span class="ptag">${esc(e.ptag)}</span>` : ""}</div></div>
-      ${e.pbeh ? `<p class="porg"><b>Behaviour</b> ${esc(e.pbeh)}</p>` : ""}${e.prule ? `<p class="porg"><b>Rule</b> ${esc(e.prule)}</p>` : ""}${e.pask ? `<p class="porg"><b>Ask the players</b> ${esc(e.pask)}</p>` : ""}
-      ${facts(e) ? `<div class="pfacts">${facts(e)}</div>` : ""}
-      ${bodyHTML(e)}
-    </li>`).join("")}</ol>
+    ${notes ? `<p class="pnotes">${esc(notes)}</p>` : ""}
+    <ol class="plist${compact ? " pcompact" : ""}">${blocks}</ol>
     ${p.finish ? `<p class="pnotes">${esc(p.finish)}</p>` : ""}
     <footer class="pfoot">${club} · Coaching Platform</footer>`;
 }
@@ -993,29 +1017,69 @@ function currentPrint() {
   }
   return { plan: null, empty: "There is no session to print on this page." };
 }
-function clearSheet() { $("printSheet").innerHTML = ""; }
-// Fills the print sheet from the current view; if there is nothing to print, the sheet says so instead of printing an old plan.
+// A print request belongs to one view, plan and format. A later edit or
+// navigation cancels the pending dialog, including when a diagram is slow.
+const pageTitle = document.title;
+let preparing = null;
+function stopPreparing() {
+  if (!preparing) return;
+  const { btn, label, cancel } = preparing;
+  preparing = null;
+  cancel();
+  btn.textContent = label;
+  btn.disabled = btn.id === "bPrint" && !!printBlocker();
+}
+function clearSheet() {
+  stopPreparing();
+  document.title = pageTitle;
+  $("printSheet").innerHTML = "";
+}
 function fillSheet() {
   const { plan, empty } = currentPrint();
-  $("printSheet").innerHTML = plan ? printHTML(plan) : `<p class="pempty">${esc(empty)}</p>`;
-  return plan;
+  const compact = $(isBuildRoute() ? "bFormat" : "weekFormat").value === "field";
+  $("printSheet").innerHTML = plan ? printHTML(plan, compact) : `<p class="pempty">${esc(empty)}</p>`;
+  if (!plan) return null;
+  const title = [C.club || "Firebirds SC", plan.kicker, plan.title, compact ? "Field summary" : "Session plan"];
+  return title.join(" - ").replace(/[\\/:*?"<>|]/g, "-");
+}
+function beforePrint() {
+  // Keep loaded images when the browser fires beforeprint after our button.
+  if (preparing?.printing) return;
+  stopPreparing();
+  document.title = fillSheet() || pageTitle;
 }
 function printSession(btn) {
-  const plan = fillSheet();
-  if (!plan) return;
+  if (preparing) return;
+  const title = fillSheet();
+  if (!title) return;
   const waiting = [...$("printSheet").querySelectorAll("img")].filter(i => !i.complete);
-  // Usually every picture is already loaded (sheet.js printSrc): print at once, still inside the click,
-  // which Safari needs to open its print window.
-  if (!waiting.length) return window.print();
-  // Otherwise wait for the diagrams so none is missing from the PDF, and show it on the button.
-  const label = btn ? btn.textContent : "";
-  if (btn) { btn.disabled = true; btn.textContent = "Preparing the PDF…"; }
-  Promise.race([Promise.all(waiting.map(i => new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 10000))]).then(() => {
-    if (btn) { btn.textContent = label; btn.disabled = false; if (btn.id === "bPrint") refreshBuild(); }
-    window.print();
-  });
+  let timeout;
+  const job = preparing = { btn, label: btn.textContent, cancel() {
+    clearTimeout(timeout);
+    waiting.forEach(i => { i.onload = i.onerror = null; });
+  }};
+  function print() {
+    if (preparing !== job || job.printing) return;
+    job.printing = true;
+    job.cancel();
+    btn.textContent = job.label;
+    btn.disabled = false;
+    document.title = title;
+    try { window.print(); }
+    finally {
+      // Safari can return before the dialog closes. Keep its print DOM
+      // available through afterprint, but never leave the tab renamed.
+      if (preparing === job) stopPreparing();
+      document.title = pageTitle;
+    }
+  }
+  if (!waiting.length) return print();
+  btn.disabled = true;
+  btn.textContent = "Preparing the PDF…";
+  let left = waiting.length;
+  for (const image of waiting) image.onload = image.onerror = () => { if (--left === 0) print(); };
+  timeout = setTimeout(print, 10000);
 }
-
 /* ---------- Routing: #week-<age index> or #build ---------- */
 // #week-<age index>[/<session date>]; #week alone opens the age group the coach used last.
 const curAge = () => { const m = location.hash.match(/^#week-(\d)/); const r = +(store.get("age") ?? 2); return m ? Math.min(+m[1], AGES.length - 1) : Math.min(Math.max(r, 0), AGES.length - 1); };
