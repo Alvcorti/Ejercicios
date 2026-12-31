@@ -560,6 +560,7 @@ function commitPlan(filters, pin, next, adjustTimes, fail) {
     recent.splice(0, recent.length, ...priorRecent);
     return fail("This browser could not save the plan. Check device storage and try again.");
   }
+  const previous = currentPlan();
   B = filters; built = next; PIN = pin; MISS = null; REMOVED = [];
   if (libraryId) {
     offer = null; // Keep any pending Post-Game suggestion in storage.
@@ -567,6 +568,7 @@ function commitPlan(filters, pin, next, adjustTimes, fail) {
   } else closeChoice();
   setForm(B);
   showBuilt();
+  rememberDraft(previous);
 }
 $("choiceDrill").addEventListener("change", () => { matchChoices(); choiceDetail(); });
 $("choiceWeek").addEventListener("change", choiceDetail);
@@ -583,7 +585,7 @@ function selectPlan(filters, pin, recentCosts = new Map()) {
   }
   return planner.select(pool, filters, recentCosts);
 }
-function build() {
+function build(previous = currentPlan()) {
   const filters = readForm();
   if (fromLibrary()) {
     const check = pinCheck(filters);
@@ -608,6 +610,7 @@ function build() {
   if (!built.length) MISS = diagnose(B);
   retime();
   showBuilt();
+  rememberDraft(previous);
 }
 // General exercises still require the coach's explicit choice. Preserve existing roles.
 function withGeneral() {
@@ -771,10 +774,21 @@ function copyPin(pin) {
     alts: Array.isArray(pin.alts) ? pin.alts.filter(Boolean).map(drill) : [] };
 }
 function snapshot() {
-  if (offer || libraryId || printBlocker()) return null;
+  return offer || libraryId || printBlocker() ? null : currentPlan();
+}
+// When a build replaces a draft the controls may already show the NEXT
+// setup. Capture the applied filters and effective timings of the old plan.
+function currentPlan() {
+  if (!built.length) return null;
   const { applied, items, target, gap } = draftState(B, built, B);
   items.forEach((it, i) => { it.minutes = duration(built[i]) || null; });
-  return { applied, items, target, gap, pin: items.some(it => it.kind === "pinned") ? copyPin(PIN) : null };
+  const fixed = items.find(it => it.kind === "pinned");
+  return { applied, items, target, gap, pin: fixed ? copyPin(PIN) : null };
+}
+// Only whole-plan replacements enter history. Swaps, timing edits, page
+// loads and library refreshes continue to update just the working draft.
+function rememberDraft(previous) {
+  if (previous && JSON.stringify(previous) !== JSON.stringify(currentPlan())) copies?.remember(previous);
 }
 function review(plan) {
   const { applied, items, target, gap, pin } = plan;
@@ -819,7 +833,7 @@ function review(plan) {
     html += "<strong>" + (next.length ? "Only " + next.length + " of " + items.length + " exercises can be opened." :
       "None of these exercises are available for this group.") + " The saved copy stays intact.</strong>";
   }
-  if (next.length && replacing) html += "<strong>Opening this copy replaces your current draft and any fixed exercise. Save your draft first to keep it.</strong>";
+  if (next.length && replacing) html += "<strong>Opening this copy replaces your current draft. Use Save session first to keep a named copy.</strong>";
   return { html, skipped: missing, label: replacing ? "Replace draft" : "Open copy", applied, items: next, pin: fixed, target, gap };
 }
 function restore(plan) {
@@ -828,6 +842,7 @@ function restore(plan) {
   if (JSON.stringify(store.get("build")) !== lastDraft || JSON.stringify(store.get("pin")) !== JSON.stringify(PIN))
     return "Your draft changed in another tab. Reload before opening this copy.";
   if (!writePlan(plan.pin, draft)) return "Could not open this copy. Check browser storage and try again.";
+  const previous = currentPlan();
   B = plan.applied; built = plan.items; PIN = plan.pin; TARGET = plan.target; gap = plan.gap;
   MISS = null; REMOVED = [];
   fillPlayers();
@@ -835,6 +850,7 @@ function restore(plan) {
   $("bTarget").value = TARGET;
   $("bGap").value = String(gap);
   showBuilt();
+  rememberDraft(previous);
   return "";
 }
 const copies = window.FSCSavedSessions?.({ snapshot, review, restore, esc });
@@ -890,7 +906,7 @@ $("bForm").addEventListener("change", e => {
 });
 $("bForm").addEventListener("submit", e => { e.preventDefault(); build(); $("bBar").scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
 $("bReset").addEventListener("click", () => { if (!pending()) { retime(); showBuilt(); } });
-$("bAgain").addEventListener("click", build);   // reads the four current values, like the main button
+$("bAgain").addEventListener("click", () => build());   // reads the four current values, like the main button
 $("bPrint").addEventListener("click", () => printSession($("bPrint")));
 $("bNote").addEventListener("click", e => { if (e.target.closest("#bFill") && !pending()) addGeneral(); });
 $("bBody").addEventListener("change", e => {
@@ -910,8 +926,9 @@ $("bPin") && $("bPin").addEventListener("click", e => {
   if (f.remove) return removePin();
   if (f.set) { setForm(Object.assign(readForm(), f.set)); build(); return; }
   // Another drill written for the same behaviour, with its own rule and question.
+  const previous = currentPlan();
   const a = PIN.alts[f.alt]; PIN = Object.assign({}, PIN, { id: a.id, name: a.name, level: a.level, rule: a.rule, ask: a.ask, alts: PIN.alts.filter((_, i) => i !== f.alt).concat([{ id: PIN.id, name: PIN.name, level: PIN.level, rule: PIN.rule, ask: PIN.ask }]) });
-  store.set("pin", PIN); build();
+  store.set("pin", PIN); build(previous);
 });
 $("bBody").addEventListener("click", e => {
   const f = e.target.closest("[data-fix]");

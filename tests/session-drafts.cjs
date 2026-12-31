@@ -38,7 +38,7 @@ class Field extends EventTarget {
   querySelector() { return null; }
   querySelectorAll() { return []; }
 }
-async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, memory = new Map(), failCopySave, search = "", hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
+async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, memory = new Map(), failCopySave, failHistory, search = "", hash = "#build", weekly = () => "Age,Date,Exercise 1" } = {}) {
   const ui = Object.fromEntries([...read("sessions.html").matchAll(/id="(\w+)"/g)]
     .map(([, id]) => [id, new Field(id)]));
   const buttons = [2,3,4,5].map(n => ({
@@ -63,6 +63,7 @@ async function visit(csv = library(), draft, pin, { offer, now, failBuildSave, m
   const ctx = vm.createContext({ window, document, location, history, URLSearchParams, requestIdleCallback: window.requestIdleCallback, CustomEvent, setTimeout, clearTimeout,
     localStorage: { get length() { return memory.size; }, key: i => [...memory.keys()][i],
       getItem: k => memory.get(k) ?? null, setItem: (k,v) => {
+      if (failHistory && k === "fsc-s-history-v1") throw new Error("storage full");
       if (failCopySave && k.startsWith("fsc-s-copy:")) throw new Error("storage full");
       if (failBuildSave && k === "fsc-s-build") throw new Error("storage full");
       memory.set(k,v);
@@ -966,4 +967,186 @@ test("saved names are escaped, and a refresh invalidates a previously reviewed s
   press(page, "savedOpen");
   assert.deepEqual(page.names(), ["Final"]);
   assert.equal(page.stored("copy:<b>tuesday</b>").plan.items.length, 2);
+});
+
+// Whole drafts have a separate history from the generator's repetition costs.
+const historyOf = page => page.stored("history-v1") || [];
+function searchCopies(page, text) {
+  page.ui.savedSearch.value = text;
+  page.ui.savedSearch.dispatchEvent(new Event("input"));
+  return page.ui.savedPick.innerHTML;
+}
+test("recent drafts recover the applied group and edited times after the filters change and the browser reloads", async () => {
+  const memory = new Map();
+  const page = await visit(tuesday, finishing, null, { memory });
+  bodyEvent(page, "change", "minutes", 1, "36");
+  const prior = page.saved();
+  changeSetting(page, "bObj", "Build-up");
+  assert.deepEqual(historyOf(page), []);
+  press(page, "bAgain");
+  const current = page.saved();
+  const [old] = historyOf(page);
+  assert.deepEqual(old.plan.applied, finishing.applied);
+  assert.deepEqual(old.plan.items, prior.items);
+  assert.equal(current.applied.obj, "Build-up");
+  const again = await visit(tuesday, undefined, null, { memory });
+  assert.equal(historyOf(again).length, 1);
+  previewCopy(again, "draft:" + old.at);
+  assert.match(again.ui.savedPreview.innerHTML, /36 min/);
+  assert.equal(again.ui.savedFavorite.hidden, true);
+  assert.deepEqual(again.saved(), current);
+  press(again, "savedOpen");
+  assert.deepEqual(again.saved().items, prior.items);
+  assert.deepEqual(historyOf(again)[0].plan.items, current.items);
+  assert.match(again.print(), /36 min/);
+  saveCopy(again, "Reused");
+  assert.deepEqual(again.stored("copy:reused").plan, old.plan);
+  assert.equal(historyOf(again).length, 1);
+});
+test("only the last ten distinct drafts are kept and named copies do not expire", async () => {
+  const page = await visit(library());
+  page.build();
+  saveCopy(page);
+  const copy = page.stored("copy:tuesday");
+  press(page, "bAgain");
+  assert.deepEqual(historyOf(page), []);
+  for (let i = 0; i < 13; i++) {
+    bodyEvent(page, "change", "minutes", 0, String(50+i));
+    press(page, "bAgain");
+  }
+  const rows = historyOf(page);
+  assert.equal(rows.length, 10);
+  assert.equal(new Set(rows.map(x => x.at)).size, 10);
+  assert.deepEqual(rows.map(x => x.plan.items[0].minutes), [62,61,60,59,58,57,56,55,54,53]);
+  bodyEvent(page, "change", "minutes", 0, "59");
+  press(page, "bAgain");
+  assert.equal(historyOf(page)[0].plan.items[0].minutes, 59);
+  assert.equal(historyOf(page).filter(x => x.plan.items[0].minutes === 59).length, 1);
+  assert.deepEqual(page.stored("copy:tuesday"), copy);
+});
+test("favorites are ordered first and searches combine name, exercise, age and objective without changing the editor", async () => {
+  const memory = new Map();
+  const page = await visit(tuesday, finishing, null, { memory });
+  saveCopy(page, "Álpha");
+  saveCopy(page, "Beta");
+  const draft = page.saved(), original = page.stored("copy:álpha");
+  previewCopy(page, "fsc-s-copy:álpha");
+  press(page, "savedFavorite");
+  assert.equal(page.stored("copy:álpha").favorite, true);
+  assert.deepEqual(page.stored("copy:álpha").plan, original.plan);
+  const reload = await visit(tuesday, undefined, null, { memory });
+  press(reload, "savedToggle");
+  const all = reload.ui.savedPick.innerHTML;
+  assert.ok(all.indexOf("Favorites") < all.indexOf("Saved sessions"));
+  assert.ok(all.indexOf("Álpha") < all.indexOf("Beta"));
+  const hits = searchCopies(reload, "ALPHA u15 defense finishing");
+  assert.match(hits, /Álpha/);
+  assert.doesNotMatch(hits, /Beta/);
+  searchCopies(reload, "missing");
+  assert.equal(reload.ui.savedLabel.hidden, true);
+  assert.match(reload.ui.savedStatus.textContent, /No matches/);
+  assert.match(searchCopies(reload, ""), /Beta/);
+  assert.deepEqual(reload.saved(), draft);
+  press(page, "savedFavorite");
+  assert.equal(page.stored("copy:álpha").favorite, false);
+});
+test("swaps, refresh and timing changes do not create copies, replacing a draft captures the final version", async () => {
+  const page = await visit(duels);
+  page.build(3, "1v1");
+  bodyEvent(page, "click", "swap", 0);
+  changeSetting(page, "bGap", 3);
+  changeSetting(page, "bTarget", 90);
+  bodyEvent(page, "change", "minutes", 1, "31");
+  await page.refresh(duels);
+  assert.deepEqual(historyOf(page), []);
+  const prior = page.saved();
+  page.build(2, "1v1");
+  const [old] = historyOf(page);
+  assert.deepEqual(old.plan.items, prior.items);
+  assert.equal(old.plan.target, "90");
+  assert.equal(old.plan.gap, 3);
+});
+test("failed or cancelled proposals leave no new history, confirmed hand-offs preserve the old plan", async () => {
+  for (const failBuildSave of [true, false]) {
+    const page = await visit(tuesday, finishing, null, { search: buildUpLink, failBuildSave });
+    assert.deepEqual(historyOf(page), []);
+    startLibrary(page);
+    assert.equal(historyOf(page).length, failBuildSave ? 0 : 1);
+    if (!failBuildSave) assert.equal(historyOf(page)[0].plan.items[1].minutes, 38);
+  }
+  const cancelled = await visit(tuesday, finishing, null, { offer: suggestion });
+  choose(cancelled, "Cancel");
+  assert.deepEqual(historyOf(cancelled), []);
+  const mixed = await visit(tuesday, finishing, null, { offer: { ...suggestion, notes: "private note" } });
+  choose(mixed, "Mix");
+  const previous = historyOf(mixed)[0];
+  previewCopy(mixed, "draft:" + previous.at);
+  press(mixed, "savedOpen");
+  assert.equal(mixed.stored("pin"), null);
+  const combined = historyOf(mixed)[0];
+  assert.equal(combined.plan.pin.id, suggestion.id);
+  assert.doesNotMatch(JSON.stringify(combined), /private note/);
+  previewCopy(mixed, "draft:" + combined.at);
+  press(mixed, "savedOpen");
+  assert.equal(mixed.saved().items.length, 4);
+  assert.match(mixed.print(), /Where is the support/);
+});
+test("a withdrawn exercise stays out when reopening a history entry; the stored draft stays intact", async () => {
+  const page = await visit(library());
+  page.build();
+  bodyEvent(page, "change", "minutes", 0, "26");
+  press(page, "bAgain");
+  const [old] = historyOf(page);
+  await page.refresh(library("8", "U11-U12", "Passing", "No"));
+  previewCopy(page, "draft:" + old.at);
+  assert.match(page.ui.savedPreview.innerHTML, /skipped \(unavailable\)/);
+  press(page, "savedOpen");
+  assert.deepEqual(page.names(), ["Final"]);
+  assert.doesNotMatch(page.print(), /Circle/);
+  assert.deepEqual(historyOf(page).find(x => x.at === old.at), old);
+});
+test("changing a search cancels deletion and a history removal never touches a named copy or the editor", async () => {
+  const page = await visit(tuesday, finishing);
+  changeSetting(page, "bObj", "Build-up");
+  press(page, "bAgain");
+  saveCopy(page);
+  const saved = page.saved(), named = page.stored("copy:tuesday");
+  const key = "draft:" + historyOf(page)[0].at;
+  previewCopy(page, key);
+  press(page, "savedDelete");
+  searchCopies(page, "Tuesday");
+  press(page, "savedDelete");
+  assert.equal(historyOf(page).length, 1);
+  press(page, "savedClose");
+  previewCopy(page, key);
+  press(page, "savedDelete");
+  press(page, "savedDelete");
+  assert.deepEqual(historyOf(page), []);
+  assert.deepEqual(page.saved(), saved);
+  assert.deepEqual(page.stored("copy:tuesday"), named);
+});
+test("storage errors in history do not prevent building or saving sessions", async () => {
+  const page = await visit(tuesday, finishing, null, { failHistory: true });
+  changeSetting(page, "bObj", "Build-up");
+  press(page, "bAgain");
+  assert.equal(page.saved().applied.obj, "Build-up");
+  assert.match(page.ui.historyWarning.textContent, /could not be added/);
+  assert.deepEqual(historyOf(page), []);
+  saveCopy(page);
+  assert.ok(page.stored("copy:tuesday"));
+});
+test("reordered history cannot silently replace or delete the wrong draft", async () => {
+  const memory = new Map();
+  const page = await visit(library(), null, null, { memory });
+  page.build();
+  bodyEvent(page, "change", "minutes", 0, "26");
+  press(page, "bAgain");
+  const [old] = historyOf(page);
+  previewCopy(page, "draft:" + old.at);
+  press(page, "savedDelete");
+  const other = { ...old, at: old.at + 1, name: "Another" };
+  memory.set("fsc-s-history-v1", JSON.stringify([other]));
+  press(page, "savedDelete");
+  assert.deepEqual(historyOf(page), [other]);
+  assert.match(page.ui.savedStatus.textContent, /another tab/);
 });
