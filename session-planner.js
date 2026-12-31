@@ -183,7 +183,7 @@ window.FSCPlanner = (() => {
   // backwards in complexity, especially within the same phase.
   function progression(left, right) {
     if (!left || !right) return 0;
-    const a = profile(left.e), b = profile(right.e);
+    const a = left.profile || profile(left.e), b = right.profile || profile(right.e);
     const repeat = left.e.cat === right.e.cat ? 2 : 0;
     const drop = Math.max(0, a.complexity - b.complexity);
     return repeat + (left.role === right.role ? 4 : 2) * drop;
@@ -203,48 +203,59 @@ window.FSCPlanner = (() => {
     return best;
   }
 
-  // At most five slots. Each mask records one candidate assignment to a subset of
-  // slots. Walk backwards so the same drill cannot be used twice. This keeps
-  // a flexible drill available for the one slot no other exercise can fill.
+  // One draw per unique drill, shared by all slots and progression patterns.
+  // Only the chosen steps will be copied into the coach's plan.
+  function prepare(candidate, filters, recent) {
+    const { e, offTopic } = candidate, p = profile(e);
+    const bonus = variety(e, recent), steps = {};
+    for (const role of p.roles) {
+      if (candidate.role && candidate.role !== role) continue;
+      if ((role === "T" && offTopic) || !allows(e, role)) continue;
+      steps[role] = { candidate, e, role, profile: p, weight: score(e, role, filters) + bonus };
+    }
+    return { candidate, steps };
+  }
+
+  // Each mask represents a subset of the (at most five) slots. Traverse
+  // backwards to avoid assigning a drill twice, even for repeated roles.
+  function assignments(pattern, prepared) {
+    const states = [{ score: 0, items: [] }], end = (1 << pattern.length) - 1;
+    for (const { candidate, steps } of prepared) {
+      for (let mask = end - 1; mask >= 0; mask--) {
+        const old = states[mask];
+        if (!old) continue;
+        for (let j = 0; j < pattern.length; j++) {
+          const bit = 1 << j, next = mask | bit;
+          if (mask & bit) continue;
+          const step = steps[pattern[j]];
+          if (!step) continue;
+          const value = old.score + step.weight
+            - progression(old.items[j - 1], step) - progression(step, old.items[j + 1]);
+          if (states[next] && states[next].score >= value) continue;
+          const items = old.items.slice();
+          items[j] = step;
+          states[next] = { score: value, items };
+        }
+      }
+      // A coach-selected block must survive every later assignment.
+      if (candidate.fixed) states.forEach((state, mask) => {
+        if (!state.items.some(step => step.candidate === candidate)) delete states[mask];
+      });
+    }
+    return states;
+  }
+
   function select(candidates, filters, recent = new Map()) {
     const unique = new Map();
     for (const x of candidates) {
       if (!unique.has(x.e.id) || x.fixed) unique.set(x.e.id, x);
     }
     const pool = [...unique.values()].sort((a, b) => Number(!!b.fixed) - Number(!!a.fixed));
-    const canClose = x => !x.offTopic && allows(x.e, "T");
-    const hasTransfer = pool.some(canClose);
-    const variation = new Map(pool.map(x => [x, variety(x.e, recent)]));
+    const hasTransfer = pool.some(x => !x.offTopic && allows(x.e, "T"));
+    const prepared = pool.map(x => prepare(x, filters, recent));
     let best = null;
     for (const pattern of patterns(filters.n, hasTransfer)) {
-      const states = [{ score: 0, items: [] }], end = (1 << pattern.length) - 1;
-      for (const x of pool) {
-        const weights = [...pattern].map(role => {
-          if (x.role && x.role !== role) return null;
-          if (role === "T" ? !canClose(x) : !allows(x.e, role)) return null;
-          return score(x.e, role, filters) + variation.get(x);
-        });
-        for (let mask = end - 1; mask >= 0; mask--) {
-          const old = states[mask];
-          if (!old) continue;
-          for (let j = 0; j < pattern.length; j++) {
-            const bit = 1 << j, next = mask | bit;
-            if ((mask & bit) || weights[j] === null) continue;
-            const item = { ...x, role: pattern[j] };
-            const value = old.score + weights[j]
-              - progression(old.items[j - 1], item) - progression(item, old.items[j + 1]);
-            if (states[next] && states[next].score >= value) continue;
-            const items = old.items.slice();
-            items[j] = item;
-            states[next] = { score: value, items };
-          }
-        }
-        // Keep coach-selected blocks in all subsequent assignments.
-        if (x.fixed) states.forEach((state, mask) => {
-          if (!state.items.some(item => item.e === x.e)) delete states[mask];
-        });
-      }
-      for (const state of states) {
+      for (const state of assignments(pattern, prepared)) {
         if (!state) continue;
         const items = state.items.filter(Boolean);
         const roles = items.map(x => x.role);
@@ -257,7 +268,7 @@ window.FSCPlanner = (() => {
         if (!best || (difference !== -1 && rank[difference] > best.rank[difference])) best = { items, rank };
       }
     }
-    const result = best ? best.items : [];
+    const result = best ? best.items.map(({ candidate, role }) => ({ ...candidate, role })) : [];
     // Only order new blocks within the same phase. Never move a saved draft
     // or rearrange the coach's existing blocks when filling a short session.
     if (!pool.some(x => x.role)) {
