@@ -154,7 +154,7 @@ const TIMING_NOTE = "Suggested timings are flexible. Coaches are encouraged to a
 const validGap = n => Number.isInteger(n) && n >= 0 && n <= 5 ? n : 2;
 const SAVED = store.get("build") || {};
 const asFilters = f => ({ age: String((f && f.age) || ""), players: String((f && f.players) || ""), obj: String((f && f.obj) || ""), n: [2, 3, 4, 5].includes(+(f && f.n)) ? +f.n : 3 });
-// Each draft slot keeps the chosen drill, source, role, minutes and participation plan.
+// Each draft slot keeps the chosen drill, source, role and minutes.
 let B = asFilters(SAVED.applied || SAVED), built = [], MISS = null, TARGET = String(SAVED.target || "");
 // Exercises taken out of the plan because the library no longer publishes them (shown until the next build).
 let REMOVED = [], gap = validGap(SAVED.gap);
@@ -222,11 +222,8 @@ function repetitionCosts(filters = B) {
 const draftState = (applied, items, form) => ({ recent, applied, items: items.map(x => ({ id: x.e.id, name: x.e.name, kind: x.kind, role: x.role, minutes: x.minutes })), gap, form, target: TARGET });
 const saveBuild = () => store.set("build", draftState(B, built, readForm()));
 
-/* Players: "10", "4-12", "12+". The coach gives how many players he has; the exercise says how many play in it. */
-const fitsPlayers = (e, b) => { if (!b.players) return true; const r = e.playerRange; return !!r && r[0] <= +b.players; };
-const fitsAge = (e, b) => { if (!b.age) return true; const r = e.ageRange, a = AGES.find(x => x[0] === b.age); return !!r && !(r[1] < a[1] || r[0] > a[2]); };
-const fitsObj = (e, b) => !b.obj || e.objs.some(o => fold(o) === fold(b.obj));
-const fits = (e, b, withObj) => fitsPlayers(e, b) && fitsAge(e, b) && (!withObj || fitsObj(e, b));
+const { fitsPlayers, fitsAge, fitsObj, matching } = window.FSCSheet.filters;
+const fitsGroup = (e, b) => fitsPlayers(e, b) && fitsAge(e, b);
 // Give one reminder for the plan. The coach decides how to adapt each exercise.
 function playerNote() {
   const ranges = built.map(x => x.e.playerRange);
@@ -242,11 +239,12 @@ function playerNote() {
   return `Adapt ${which} to include all ${B.players} players.`;
 }
 
-const poolFor = (kind, b) => kind === "match" ? EX.filter(e => fits(e, b, true))
-  : kind === "general" ? EX.filter(e => fits(e, b, false) && !fitsObj(e, b)) : EX.filter(e => fits(e, b, false));
-function alternatives(x) {
-  if (x.kind === "pinned") return [];
-  return poolFor(x.kind, B).filter(e => planner.allows(e, x.role) && !built.some(y => y.e.id === e.id));
+const poolFor = (kind, filters) => EX.filter(matching(filters, kind));
+// Show Swap as soon as one alternative qualifies. Score all the options
+// only when the coach actually requests a replacement.
+function swapCandidate(x) {
+  const matches = matching(B, x.kind);
+  return e => matches(e) && planner.allows(e, x.role) && !built.some(y => y.e.id === e.id);
 }
 
 /* ---------- Fixed exercise from Post-Game or the library ----------
@@ -270,7 +268,7 @@ function pinCheck(b, pin = PIN) {
     probs.push(pin.source === "library" ? "it does not cover this concept" : "its only role is transfer for a different concept");
     fixes.push({ label: "Use any concept", set: { obj: "" } });
   }
-  (pin.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fits(x, b, false)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
+  (pin.alts || []).forEach((a, i) => { const x = byName(a.id); if (x && x.id !== e.id && fitsGroup(x, b)) fixes.push({ label: `Use ${x.name} instead`, alt: i }); });
   fixes.push({ label: "Remove the block", remove: true });
   return { ok: !probs.length, e, why: probs.length ? `${e.name} can't go in this session: ${probs.join(" and ")}.` : "", fixes };
 }
@@ -518,7 +516,7 @@ function chooseSession(mode) {
     if (useDraft && (REMOVED.length || built.some(x => mismatch(x) || (x.kind === "pinned" && x.e.id !== drill.id))))
       return fail("The draft has an incompatible exercise or another fixed block. Review it before combining.");
     next = useDraft ? built.map(x => ({ ...x })) : club.ex.map(name => ({ e: byName(name), kind: "general" }));
-    if (!next.length || next.some(x => !x.e || !fits(x.e, filters, false)))
+    if (!next.length || next.some(x => !x.e || !fitsGroup(x.e, filters)))
       return fail("A weekly exercise is unavailable or does not fit this age or group size.");
     if (useClub) {
       next.forEach(x => { x.kind = fitsObj(x.e, filters) ? "match" : "general"; });
@@ -678,7 +676,7 @@ function showBuilt() {
       <div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>`;
   } else {
     $("bBody").innerHTML = (built.length ? built.map((x, j) => {
-      const alt = alternatives(x).length;
+      const alt = x.kind !== "pinned" && EX.some(swapCandidate(x));
       return exHTML(x.e, j + 1, true, itemExtra(x, j), x.kind === "pinned" ? (fromLibrary() ? "Fixed from Exercise Library" : "Fixed from your match") : alt ? "" : "No alternative for this role");
     }).join("") : `<p class="note">No exercises match these filters yet. Try another age group, more players or any concept.</p>`)
       + (MISS ? `<div class="smiss"><h3>${esc(MISS.title)}</h3>${MISS.lines.map(l => `<p>${l}</p>`).join("")}<div class="sfix">${MISS.fixes.map((f, i) => `<button type="button" class="btn ghost" data-fix="${i}">${esc(f.label)}</button>`).join("")}</div></div>` : "");
@@ -817,7 +815,7 @@ $("bBody").addEventListener("click", e => {
   if (f && MISS && !pending()) { setForm(Object.assign(readForm(), MISS.fixes[+f.dataset.fix].set)); build(); return; }
   const b = e.target.closest("[data-swap]"); if (!b || pending()) return;
   const k = +b.dataset.swap, old = built[k]; if (old.kind === "pinned") return;
-  const choices = alternatives(old);
+  const choices = EX.filter(swapCandidate(old));
   const next = planner.replacement(choices, built, k, B, repetitionCosts());
   if (next) {
     remember([old]);

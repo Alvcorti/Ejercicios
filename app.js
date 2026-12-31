@@ -33,13 +33,6 @@ const hasVideo = e => e.media?.type === "iframe" || e.media?.type === "video";
 // Ages and player numbers are read by the shared adapter, the same way on every page.
 const AGES = window.FSCSheet.AGES;
 const F = { players: "", age: "", obj: "", vid: false };
-function passes(e) {
-  if (F.players && (!e.playerRange || e.playerRange[0] > +F.players)) return false;
-  if (F.age) { const r = e.ageRange, a = AGES.find(x => x[0] === F.age); if (!r || r[1] < a[1] || r[0] > a[2]) return false; }
-  if (F.obj && !e.objs.some(o => fold(o) === fold(F.obj))) return false;
-  if (F.vid && !hasVideo(e)) return false;
-  return true;
-}
 function renderFilters() {
   const box = $("filters"), opt = (v, l) => `<option value="${esc(v)}">${esc(l)}</option>`;
   const sel = (id, label, first, opts) => `<label class="fsel"><span>${label}</span><select id="${id}">${opt("", first)}${opts}</select></label>`;
@@ -90,19 +83,57 @@ function renderChips() {
 
 function render() {
   const t = fold(q.value.trim());
-  const list = EX.filter(e => (!cat || e.cat === cat) && passes(e) && (!t || e.searchText.includes(t)));
+  const matches = window.FSCSheet.filters.matching(F);
+  const list = EX.filter(e => (!cat || e.cat === cat) && matches(e) &&
+    (!F.vid || hasVideo(e)) && (!t || e.searchText.includes(t)));
   const cl = $("fClear"); if (cl) cl.hidden = !(F.players || F.age || F.obj || F.vid);
   $("count").textContent = list.length + (list.length === 1 ? " exercise" : " exercises");
   $("empty").hidden = list.length > 0;
   $("empty").textContent = "No exercises match your search.";
-  grid.innerHTML = list.map(e => `<article class="card">
+  cards.show(list);
+}
+
+function cardHTML(e) {
+  return `<article class="card">
     <button type="button" class="thumb" data-view="${e.i}" aria-label="Preview ${esc(e.name)}">${imgSrc(e) ? `<img ${window.FSCSheet.pic(e, CARD_SIZES)} alt="${esc(e.name)}" loading="lazy" decoding="async">` : ""}</button>
     <div class="info"><h3 class="ttl">${esc(e.name)}</h3>
       <div class="tags"><span class="cat">${esc(e.cat)}</span>${hasVideo(e) ? '<span class="badge">▶ Video</span>' : ""}</div>
       ${e.players || e.dur ? `<p class="meta">${[e.players && esc(e.players) + " players", e.dur && esc(e.dur)].filter(Boolean).join(" · ")}</p>` : ""}
       <div class="acts"><button type="button" class="btn ghost" data-view="${e.i}" aria-label="View ${esc(e.name)}">View</button>${imgSrc(e) ? `<a class="btn" aria-label="Download ${esc(e.name)}" href="${esc(imgSrc(e))}" download="${esc(e.img.split("/").pop())}">Download</a>` : ""}</div>
-    </div></article>`).join("");
+    </div></article>`;
 }
+
+// Always search and count the entire library. Draw the first rows immediately,
+// then yield between batches. New results cancel the previous work.
+function cardGrid(element, batchSize) {
+  let current = [], cursor = 0, frame = null;
+  function append(end) {
+    element.insertAdjacentHTML("beforeend", current.slice(cursor, end).map(cardHTML).join(""));
+    cursor = end;
+  }
+  function next() {
+    append(Math.min(cursor + batchSize, current.length));
+    frame = cursor < current.length ? requestAnimationFrame(next) : null;
+  }
+  function show(list) {
+    // A refresh creates new records even if IDs are unchanged.
+    if (list.length === current.length && list.every((e, i) => e === current[i])) return;
+    if (frame !== null) cancelAnimationFrame(frame);
+    current = list;
+    cursor = 0;
+    element.textContent = "";
+    next();
+  }
+  function returnButton(id) {
+    // A direct or resumed link can target a card well below the first batch.
+    const index = current.findIndex(e => e.id === id);
+    if (index < 0) return null;
+    if (index >= cursor) append(index + 1);
+    return element.querySelector(`button.btn[data-view="${current[index].i}"]`);
+  }
+  return { show, returnButton };
+}
+const cards = cardGrid(grid, 36);
 
 // Keep the search in this tab only. Back also works without session storage.
 function libraryState(id) {
@@ -163,6 +194,7 @@ function openLb(e) {
 }
 function closeLb() {
   if (!lb.classList.contains("open")) return;
+  if (!opener || !document.contains(opener)) opener = cards.returnButton(shownId) || q;
   shownId = null;
   lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); $("lbVid").innerHTML = ""; document.body.style.overflow = "";
   setBackground(false);
@@ -229,7 +261,7 @@ function openFromHash(L) {
   const rec = L.resolve(h), hit = rec && rec.visible && EX.find(e => e.id === rec.id);
   if (hit) {
     openLb(hit);
-    opener = grid.querySelector(`button.btn[data-view="${hit.i}"]`);
+    opener = null; // Resolve the return target when closing, after cards have drawn.
     return;
   }
   const box = document.createElement("p");

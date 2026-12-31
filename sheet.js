@@ -101,9 +101,20 @@
 {
   const fold = s => String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
   const slug = s => fold(s).replace(/\.[a-z0-9]+$/i, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  // A column by the start of its header, in Spanish or English.
-  const pick = (r, ...names) => { for (const n of names) { const k = Object.keys(r).find(h => fold(h).startsWith(n)); if (k && r[k]) return String(r[k]).trim(); } return ""; };
-  const hasCol = (rows, n) => rows.length && Object.keys(rows[0]).some(h => fold(h).startsWith(n));
+  // One header per CSV. Resolve each prefix once, including missing columns.
+  // The lookup belongs to this import only, so a refresh can reorder columns.
+  function columnReader(first) {
+    const keys = Object.keys(first || {}), headers = keys.map(fold);
+    const fields = new Map();
+    return (row, ...prefixes) => {
+      for (const prefix of prefixes) {
+        if (!fields.has(prefix)) fields.set(prefix, keys[headers.findIndex(h => h.startsWith(prefix))]);
+        const key = fields.get(prefix);
+        if (key && row[key]) return String(row[key]).trim();
+      }
+      return "";
+    };
+  }
   const AGES = [["U7-U8", 7, 8], ["U9-U10", 9, 10], ["U11-U12", 11, 12], ["U13-U14", 13, 14], ["U15-U19", 15, 19]];
   // "U9-U12", "U11", "U9+", "All" -> [from, to]; null when not set.
   const ageRange = s => { s = fold(s); if (!s) return null; if (/all|todas|todos/.test(s)) return [0, 99];
@@ -115,7 +126,7 @@
   // References used in links and other tabs: "library.html#3v2-build-up", "#3v2-build-up", "3v2-build-up.jpg", "3v2 Build Up" or an ID.
   const refKey = ref => { ref = String(ref || "").trim(); const h = ref.indexOf("#"); if (h >= 0) ref = ref.slice(h + 1);
     try { ref = decodeURIComponent(ref); } catch (e) {} ref = ref.split("/").pop(); return slug(ref); };
-  const toRecord = (r, i, idCol) => {
+  const toRecord = (r, i, pick) => {
     const name = pick(r, "ejercicio", "exercise"), img = pick(r, "imagen", "image"), key = slug(String(img).split("/").pop());
     const obj = pick(r, "objetivo", "objective");
     const rec = { i, name, cat: pick(r, "categor", "category") || "Other", img, key, desc: pick(r, "descrip"), vid: pick(r, "video", "vídeo"),
@@ -124,7 +135,7 @@
       visible: visibleCell(pick(r, "visible")) };
     rec.ageRange = ageRange(rec.age); rec.playerRange = playerRange(rec.players);
     // Stable ID: the ID column when the sheet has one; until then the image name, which is what links already use.
-    rec.id = (idCol && slug(pick(r, "id"))) || key || slug(name);
+    rec.id = slug(pick(r, "id")) || key || slug(name);
     rec.aliases = [...new Set([rec.id, key, slug(name), ...pick(r, "alias").split(/[,;]/).map(slug)].filter(Boolean))];
     return rec;
   };
@@ -132,10 +143,32 @@
   const isVideo = u => { u = String(u || "").trim(); return /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)[\w-]{11}/i.test(u)
     || /drive\.google\.com\/(?:file\/d\/|open\?id=)[\w-]+/i.test(u) || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u); };
   // Also used before the library drops unnamed rows, for internal content checks.
-  window.FSCSheet.exerciseRecord = (row, i) => toRecord(row, i, true);
+  window.FSCSheet.exerciseRecord = (row, i) => toRecord(row, i, columnReader(row));
   window.FSCSheet.isVideo = isVideo;
   window.FSCSheet.AGES = AGES; window.FSCSheet.ageRange = ageRange; window.FSCSheet.playerRange = playerRange;
   window.FSCSheet.fold = fold; window.FSCSheet.slug = slug; window.FSCSheet.refKey = refKey;
+
+  // Shared eligibility. Search, category and video are library-only, while
+  // exercise roles belong to the planner. The coach may adapt smaller drills.
+  const ageGroups = new Map(AGES.map(a => [a[0], a]));
+  const fitsPlayers = (e, b) => !b.players || !!e.playerRange && e.playerRange[0] <= +b.players;
+  function fitsAge(e, b) {
+    if (!b.age) return true;
+    const a = ageGroups.get(b.age), r = e.ageRange;
+    return !!a && !!r && r[1] >= a[1] && r[0] <= a[2];
+  }
+  const hasObjective = (e, key) => !key || e.objs.some(o => fold(o) === key);
+  const fitsObj = (e, b) => hasObjective(e, fold(b.obj));
+  function matching(filters, kind = "match") {
+    const objective = fold(filters.obj);
+    return e => {
+      if (!fitsPlayers(e, filters) || !fitsAge(e, filters)) return false;
+      if (kind === "any") return true;
+      const match = hasObjective(e, objective);
+      return kind === "general" ? !match : match;
+    };
+  }
+  window.FSCSheet.filters = { fitsPlayers, fitsAge, fitsObj, matching };
 
   // Weekly sessions ("Sesiones" tab): one row read the same way by Sessions and the content check.
   // Coaches only see a row when it is Visible, its optional Estado / Status column doesn't mark it as a draft or an
@@ -151,6 +184,7 @@
   // { age, week, day, title, obj, notes, ex, visible, estado, status, template, state }; state is "shown" or why not:
   // "hidden" (Visible = No), "draft" or "example" (Estado), "template" (title prefix), "no-date", "no-exercises".
   const sessionRow = r => {
+    const pick = columnReader(r);
     const estado = pick(r, "estado", "status"), title = pick(r, "titulo", "title");
     const s = { age: pick(r, "edad", "age"), week: pick(r, "semana", "week"), day: parseDay(pick(r, "fecha", "date", "start")), title,
       obj: pick(r, "objetivo", "objective"), notes: pick(r, "notas", "notes"),
@@ -169,8 +203,8 @@
   const saved = () => { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.v === 1 && s.src === source() && Array.isArray(s.rows) && s.at > 0 ? s : null; } catch (e) { return null; } };
   const keep = (rows, at) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 1, src: source(), at, rows })); } catch (e) {} };
   const make = (rows, meta) => {
-    const idCol = hasCol(rows, "id");
-    const all = rows.map((r, i) => toRecord(r, i, idCol)).filter(e => e.name);
+    const pick = columnReader(rows[0]);
+    const all = rows.map((r, i) => toRecord(r, i, pick)).filter(e => e.name);
     const index = new Map();
     // First come first served: an ID wins over an alias that happens to be the same text.
     all.forEach(e => { if (!index.has(e.id)) index.set(e.id, e); });
@@ -188,6 +222,7 @@
     const p = !opts.fresh && copy && now >= copy.at && now - copy.at < KEEP
       ? Promise.resolve(make(copy.rows, { at: copy.at, source: "device", stale: false, error: null }))
       : this.rows(C.sheetName || "Ejercicios", { need: ["ejercicio|exercise", "imagen|image"], fresh: opts.fresh }).then(rows => {
+          const pick = columnReader(rows[0]);
           if (!rows.some(r => pick(r, "ejercicio", "exercise"))) throw window.FSCSheet.fail("empty");
           const at = Date.now(); keep(rows, at);
           return make(rows, { at, source: "sheet", stale: false, error: null });
